@@ -1,6 +1,6 @@
 (() => {
   const items = Array.isArray(window.TUTORIALS) ? window.TUTORIALS : [];
-  const names = {all:'全部教程',software:'海外软件教程',accounts:'账号注册指南',security:'账号安全',games:'游戏教程',tools:'实用工具',faq:'常见问题'};
+  const names = {all:'全部教程',software:'海外软件教程',accounts:'账号注册指南',security:'账号安全',tools:'实用工具',faq:'常见问题'};
   const params = new URLSearchParams(location.search);
   let active = names[params.get('category')] ? params.get('category') : 'all';
   const list = document.getElementById('article-list');
