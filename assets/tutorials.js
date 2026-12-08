@@ -30,4 +30,13 @@ window.TUTORIALS = [
   {"title":"Apple 账户创建与安全设置教程：官方注册、双重认证和设备检查","description":"按照 Apple 官方流程创建个人 Apple 账户，核对地区信息，开启双重认证并检查受信任设备。","category":"accounts","date":"2026-12-08","readTime":"约 8 分钟","keywords":["Apple账户注册","Apple ID注册","Apple双重认证","Apple账户安全","受信任设备"],"url":"/articles/apple-account-create-security/"},
   {"title":"Chrome 浏览器安全设置教程：安全浏览、下载检查与网站权限","description":"逐步检查 Chrome 安全浏览保护级别、下载风险提示、扩展程序和网站权限，降低钓鱼与恶意下载风险。","category":"software","date":"2026-12-08","readTime":"约 7 分钟","keywords":["Chrome安全设置","Chrome安全浏览","浏览器下载安全","网站权限管理","Chrome扩展程序"],"url":"/articles/chrome-safe-browsing-downloads/"},
   {"title":"Windows 软件下载与安装安全教程：官网核验、SmartScreen 与安装检查","description":"从确认软件来源、检查发布者和数字签名，到理解 Microsoft Defender SmartScreen 提示，建立安全下载与安装流程。","category":"software","date":"2026-12-08","readTime":"约 8 分钟","keywords":["Windows软件下载","软件安装安全","Microsoft SmartScreen","数字签名","官网下载安装"],"url":"/articles/windows-safe-software-install/"}
+  ,{
+    title: "ChatGPT 下载教程：安卓、iPhone、Windows 和 Mac 官方安装步骤",
+    description: "分设备介绍 ChatGPT 官方下载入口、Android 安卓、iPhone/iPad、Windows 和 Mac 安装步骤，以及应用发布者核验和常见问题。",
+    category: "software",
+    date: "2026-12-08",
+    readTime: "约 10 分钟",
+    keywords: ["ChatGPT下载","ChatGPT电脑版","ChatGPT安卓版","ChatGPT苹果版","OpenAI官方App","ChatGPT安装"],
+    url: "/articles/chatgpt-download/"
+  }
 ];
