@@ -14,7 +14,8 @@
 - `articles/<文章目录>/index.html`：每篇教程的独立页面
 - `assets/tutorials.js`：教程目录数据，首页和教程中心读取此文件
 - `assets/articles.js`：教程中心搜索与分类筛选
-- `assets/article.js`：文章目录自动生成
+- `assets/article.js`：文章目录自动生成、教程截图点击放大
+- `assets/images/`：教程真实截图与配图，按文章短路径分目录保存
 - `assets/style.css`：全站样式
 - `templates/article-template.html`：新文章页面模板
 - `robots.txt`：搜索引擎抓取规则
@@ -42,6 +43,28 @@
 - 涉及注册、下载、验证和地区支持时，优先引用平台官方资料，并提醒读者核对实际居住地规则。
 - 不发布未经核验的返利、收益或下载承诺；商业合作或推广内容如未来启用，须明确标识并另行审核。
 - 不收集或要求读者提供密码、验证码、私钥、助记词等敏感凭据。
+
+## 文章发布标准（每篇文章都按此执行）
+1. **标题**：准确描述文章解决的问题，不堆砌关键词。
+2. **摘要**：用 1–2 句话说明适用对象、内容范围和读者能获得什么。
+3. **分类**：从 `software`、`accounts`、`security`、`tools`、`faq`、`exchanges` 中选择一个；交易所文章额外填写 `platform`（`okx`、`binance`、`htx`、`gateio`）。
+4. **正文**：说明适用地区、系统/应用版本、准备事项、分步操作、常见问题、安全提醒和官方参考资料。
+5. **关键词**：添加读者实际会搜索的 4–8 个短语；不要重复堆砌。
+6. **图片**：每个关键操作步骤尽量配真实截图；每张图必须有描述性 `alt` 和 `figcaption`。截图先遮挡姓名、邮箱、手机号、用户 ID、订单号、余额、二维码、验证码等隐私或安全信息。
+7. **图片路径**：按 `assets/images/文章短路径/` 存放，建议使用 WebP，文件名按 `step-01.webp`、`step-02.webp` 顺序命名。
+8. **放大查看**：正文截图使用 `<figure class="tutorial-figure">...</figure>` 结构，点击图片可放大，按 Esc 或点击遮罩可关闭。
+9. **核验**：发布前检查链接、截图与当前界面是否一致；过时内容应更新或明确标注。
+10. **收录**：只有完成核验、具备实际帮助价值的文章才加入 `assets/tutorials.js` 和 `sitemap.xml`。
+
+### 截图 HTML 示例
+```html
+<figure class="tutorial-figure">
+  <img src="/assets/images/example-guide/step-01.webp" alt="账户安全页面中双重验证设置入口">
+  <figcaption>图 1：在账户安全页面找到双重验证设置入口。</figcaption>
+</figure>
+```
+
+**重要：** 不得伪造第三方软件界面、编造操作截图或把概念示意图标注为真实页面截图。无法取得真实截图时，应使用明确标注的原创示意图，或暂不发布该步骤的配图。
 
 ## SEO 发布检查
 - 每篇文章使用唯一、准确的 `title` 和 `description`。
