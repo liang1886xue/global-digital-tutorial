@@ -11,6 +11,7 @@
   const count = document.getElementById('listing-count');
   const filters = document.getElementById('category-filters');
   const platformFilters = document.getElementById('platform-filters');
+  const platformFeaturedLink = document.getElementById('platform-featured-link');
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const card = item => `<article class="article-card"><div class="article-meta"><span>${esc(item.category==='exchanges' ? (platforms[item.platform]||'交易所教程') : (names[item.category]||'教程'))}</span><span>${esc(item.date||'')}</span></div><h2><a href="${esc(item.url)}">${esc(item.title)}</a></h2><p>${esc(item.description)}</p><div class="article-card-foot"><span>${esc(item.readTime||'教程')}</span><a href="${esc(item.url)}">阅读教程 →</a></div></article>`;
   function drawFilters(){
@@ -26,6 +27,7 @@
   function drawPlatformFilters(){
     const show = active === 'exchanges';
     platformFilters.hidden = !show;
+    if (platformFeaturedLink) platformFeaturedLink.hidden = !(show && activePlatform === 'okx');
     if (!show) { platformFilters.innerHTML = ''; return; }
     platformFilters.innerHTML = Object.entries(platforms).map(([key,label])=>`<button class="filter-chip" type="button" data-platform="${key}" aria-pressed="${activePlatform===key}">${label}</button>`).join('');
     platformFilters.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
