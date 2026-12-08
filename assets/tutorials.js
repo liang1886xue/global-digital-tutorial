@@ -63,4 +63,18 @@ window.TUTORIALS = [
   {"title":"ChatGPT 下载教程：iPhone、安卓、Windows、Mac 官方安装步骤","description":"按设备介绍 ChatGPT 官方下载中心、iPhone/iPad、Android、Windows、Mac 和网页版入口，核验 OpenAI 发布者并排查下载问题。","category":"software","date":"2026-12-08","readTime":"约 8–10 分钟","keywords":["ChatGPT下载","ChatGPT官方安装","ChatGPT iPhone下载","ChatGPT安卓下载","ChatGPT Windows下载","ChatGPT Mac下载","OpenAI官方App"],"url":"/articles/overseas-apps/chatgpt/download/"},
   {"title":"ChatGPT 注册教程：邮箱、Google、Apple 账户创建步骤","description":"从 OpenAI 官方入口创建 ChatGPT 账户，介绍邮箱和 Google、Apple、Microsoft 注册方式、验证流程、地区要求、账户安全与常见问题。","category":"software","date":"2026-12-08","readTime":"约 8–10 分钟","keywords":["ChatGPT注册","ChatGPT邮箱注册","ChatGPT Google注册","ChatGPT Apple注册","ChatGPT Microsoft注册","OpenAI账户","注册验证"],"url":"/articles/overseas-apps/chatgpt/register/"},
   {"title":"ChatGPT 登录教程：手机、电脑、网页登录及常见问题","description":"介绍 ChatGPT 网页、iPhone、Android、Windows 和 Mac 登录方式，邮箱与 Google、Apple、Microsoft 登录、验证码及登录失败排查。","category":"software","date":"2026-12-08","readTime":"约 10 分钟","keywords":["ChatGPT登录","ChatGPT无法登录","ChatGPT验证码","ChatGPT账号登录","OpenAI登录"],"url":"/articles/overseas-apps/chatgpt/login/"}
+  ,{
+    title: "如何创建其他国家或地区的 Apple Account：官方流程与安全注意事项",
+    description: "介绍 Apple Account 官方创建入口、真实资料与验证要求、App Store 下载账户切换方式，以及共享 Apple ID 的安全风险。",
+    category: "software", date: "2026-12-09", readTime: "约 7 分钟",
+    keywords: ["海外Apple ID","Apple Account注册","苹果账号创建","App Store下载","Apple账户安全"],
+    url: "/articles/apple-overseas-account-create/"
+  },
+  {
+    title: "iPhone App Store 更改国家或地区教程：切换前检查与官方步骤",
+    description: "说明更改 Apple Account 商店地区前需要处理的余额、订阅、家庭共享和付款信息，并整理 iPhone 官方操作路径。",
+    category: "software", date: "2026-12-09", readTime: "约 7 分钟",
+    keywords: ["App Store切换地区","Apple ID更改地区","苹果商店地区","iPhone地区设置"],
+    url: "/articles/apple-appstore-change-region/"
+  }
 ];
