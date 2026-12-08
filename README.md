@@ -1,28 +1,49 @@
-# 全球数字教程网（首页初版）
+# 全球数字教程网
 
-这是一个纯静态网站起步模板，适合部署到 Cloudflare Pages 等支持静态站点的托管服务。
+面向中文读者的数字工具、软件使用、账号安全与游戏知识教程网站。本站以原创、可验证、遵守平台规则的内容为主。
 
-## 文件结构
-- `index.html`：首页
-- `assets/style.css`：样式
-- `assets/site.js`：首页分类搜索
-- `assets/favicon.svg`：网站图标
-- `privacy.html`：隐私政策初稿
-- `disclaimer.html`：免责声明初稿
+## 网站技术
+- 纯静态 HTML、CSS、JavaScript
+- GitHub 作为代码仓库
+- Cloudflare Pages 自动部署
+- 无需数据库或服务器端运行环境
+
+## 主要目录
+- `index.html`：网站首页
+- `articles/index.html`：教程中心
+- `articles/<文章目录>/index.html`：每篇教程的独立页面
+- `assets/tutorials.js`：教程目录数据，首页和教程中心读取此文件
+- `assets/articles.js`：教程中心搜索与分类筛选
+- `assets/article.js`：文章目录自动生成
+- `assets/style.css`：全站样式
+- `templates/article-template.html`：新文章页面模板
+- `robots.txt`：搜索引擎抓取规则
+- `sitemap.xml`：网站地图
+- `privacy.html`、`disclaimer.html`：隐私政策与免责声明
+
+## 发布新教程
+1. 复制 `templates/article-template.html`，新建 `articles/<英文短路径>/index.html`。
+2. 替换页面标题、摘要、分类、发布日期、更新时间、规范网址和正文。
+3. 将文章中的 `noindex,follow` 改为 `index,follow,max-image-preview:large`，仅在文章完成审核并准备公开收录时操作。
+4. 在 `assets/tutorials.js` 的 `window.TUTORIALS` 数组中添加文章对象，字段包括 `title`、`description`、`category`、`date`、`readTime`、`keywords` 和 `url`。
+5. 在 `sitemap.xml` 中增加文章的规范网址，并更新 `lastmod`。
+6. 提交到 GitHub 的 `main` 分支，等待 Cloudflare Pages 部署完成后检查页面、链接和移动端显示。
+
+## 分类代码
+- `software`：海外软件教程
+- `accounts`：账号注册指南
+- `security`：账号安全
+- `games`：游戏教程
+- `tools`：实用工具
+- `faq`：常见问题
+
+## SEO 发布检查
+- 每篇文章使用唯一、准确的 `title` 和 `description`。
+- 每篇文章使用唯一规范网址（canonical）。
+- 只对原创、完整、已核验的正式文章开放索引。
+- 检查 `https://global-digital-tutorial.pages.dev/robots.txt` 和 `/sitemap.xml` 是否可访问。
+- 搜索引擎收录不保证即时发生，也不保证排名。
+- 文章引用第三方资料时应优先链接官方来源，并注明适用版本或日期。
 
 ## 本地预览
-直接用浏览器打开 `index.html` 即可预览。
-
-## 发布到 Cloudflare Pages
-1. 将本目录内的所有文件上传到 GitHub 仓库根目录。
-2. 登录 Cloudflare，进入 Workers & Pages，选择 Create application / Pages。
-3. 连接 GitHub，并选择你的仓库。
-4. Framework preset 选择 None；Build command 留空；Build output directory 填 `/` 或 `.`（按界面要求）。
-5. 部署成功后使用 Cloudflare 提供的预览域名访问。
-
-## 发布前请修改
-- 将 `mailto:contact@example.com` 换成真实联系邮箱。
-- 完善隐私政策、免责声明及运营主体信息。
-- 确认商业推广内容、商品资质及链接合规；推广内容应清楚标注。
-- 只有真实原创文章完成后，才添加文章链接、结构化数据和 sitemap。
-- 绑定自有域名后，再把域名写入 sitemap.xml 与 canonical 标签。
+直接用浏览器打开 `index.html` 即可预览首页；文章页可直接打开相应目录中的 `index.html`。
