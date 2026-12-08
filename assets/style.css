@@ -93,3 +93,10 @@
 .image-viewer-close{align-self:flex-end;border:1px solid #ffffff55;border-radius:8px;padding:8px 13px;background:#172b4d;color:#fff;font:inherit;font-size:13px;cursor:pointer}
 .article-content figure.tutorial-figure img:focus-visible,.image-viewer-close:focus-visible{outline:3px solid #80b8ff;outline-offset:3px}
 @media(max-width:600px){.image-viewer{padding:10px}.image-viewer-panel img{max-height:78vh}.article-content figure.tutorial-figure{padding:8px}}
+
+/* 海外 App 教程目录 */
+.app-group{margin:0 0 42px}
+.app-group .section-heading{margin-bottom:18px}
+.app-group .section-heading h2{font-size:24px}
+.app-group .article-card{min-height:205px}
+.app-group .article-card h3{margin-top:14px}
