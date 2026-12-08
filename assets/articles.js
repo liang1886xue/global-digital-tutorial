@@ -9,7 +9,7 @@
   const count = document.getElementById('listing-count');
   const filters = document.getElementById('category-filters');
   const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const card = item => `<article class="article-card"><div class="article-meta"><span>${esc(names[item.category]||'教程')}</span><span>${esc(item.date||'')}</span></div><h2><a href="../${esc(item.url)}">${esc(item.title)}</a></h2><p>${esc(item.description)}</p><div class="article-card-foot"><span>${esc(item.readTime||'教程')}</span><a href="../${esc(item.url)}">阅读教程 →</a></div></article>`;
+  const card = item => `<article class="article-card"><div class="article-meta"><span>${esc(names[item.category]||'教程')}</span><span>${esc(item.date||'')}</span></div><h2><a href="${esc(item.url)}">${esc(item.title)}</a></h2><p>${esc(item.description)}</p><div class="article-card-foot"><span>${esc(item.readTime||'教程')}</span><a href="${esc(item.url)}">阅读教程 →</a></div></article>`;
   function drawFilters(){
     filters.innerHTML = Object.entries(names).map(([key,label])=>`<button class="filter-chip" type="button" data-category="${key}" aria-pressed="${active===key}">${label}</button>`).join('');
     filters.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{active=btn.dataset.category;const url=new URL(location.href);if(active==='all')url.searchParams.delete('category');else url.searchParams.set('category',active);history.replaceState({},'',url);drawFilters();render();}));
