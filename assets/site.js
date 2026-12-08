@@ -8,7 +8,7 @@
   const results = document.getElementById('home-search-results');
   const latestGrid = document.getElementById('home-latest-grid');
   const latestEmpty = document.getElementById('home-empty-articles');
-  const categoryNames = {software:'海外软件教程',accounts:'账号注册指南',security:'账号安全',games:'游戏教程',tools:'实用工具',faq:'常见问题'};
+  const categoryNames = {software:'海外软件教程',accounts:'账号注册指南',security:'账号安全',tools:'实用工具',faq:'常见问题'};
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const articleCard = item => `<article class="article-card">
     <div class="article-meta"><span>${esc(categoryNames[item.category] || '教程')}</span><span>${esc(item.date || '')}</span></div>
