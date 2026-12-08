@@ -79,3 +79,17 @@
 .platform-disclaimer{margin:20px 0 0;padding:13px 15px;border-radius:10px;background:#f6f8fb;color:#68788b;font-size:11px;line-height:1.8}
 @media(max-width:760px){.platform-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.platform-heading h2{font-size:25px}}
 @media(max-width:480px){.platform-section{padding:48px 0}.platform-grid{gap:10px}.platform-card{padding:18px 12px}.platform-card p{min-height:0}}
+
+
+/* 教程截图、图片说明与放大查看 */
+.article-content figure.tutorial-figure{margin:26px 0 30px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe}
+.article-content figure.tutorial-figure img{display:block;width:100%;max-height:680px;object-fit:contain;margin:0 auto;border-radius:8px;cursor:zoom-in;background:#eef2f7}
+.article-content figure.tutorial-figure figcaption{padding:10px 4px 2px;color:var(--muted);font-size:13px;line-height:1.65;text-align:center}
+.article-content figure.tutorial-figure .figure-note{display:block;color:#8492a4;font-size:11px;margin-top:3px}
+.image-viewer{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,18,32,.88)}
+.image-viewer-panel{position:relative;max-width:min(1100px,96vw);max-height:94vh;display:flex;flex-direction:column;align-items:center;gap:10px}
+.image-viewer-panel img{display:block;max-width:100%;max-height:82vh;object-fit:contain;background:#fff;border-radius:8px}
+.image-viewer-panel p{margin:0;color:#fff;font-size:13px;text-align:center}
+.image-viewer-close{align-self:flex-end;border:1px solid #ffffff55;border-radius:8px;padding:8px 13px;background:#172b4d;color:#fff;font:inherit;font-size:13px;cursor:pointer}
+.article-content figure.tutorial-figure img:focus-visible,.image-viewer-close:focus-visible{outline:3px solid #80b8ff;outline-offset:3px}
+@media(max-width:600px){.image-viewer{padding:10px}.image-viewer-panel img{max-height:78vh}.article-content figure.tutorial-figure{padding:8px}}
