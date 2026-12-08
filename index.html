@@ -19,6 +19,7 @@
       </a>
       <nav class="main-nav" aria-label="主导航">
         <a href="#categories">教程分类</a>
+        <a href="articles/index.html">教程中心</a>
         <a href="#latest">最新教程</a>
         <a href="#about">关于我们</a>
       </nav>
@@ -37,7 +38,8 @@
           <input id="site-search" type="search" placeholder="搜索：软件教程、账号安全、游戏攻略…" autocomplete="off">
           <button type="button" id="clear-search" aria-label="清除搜索">清除</button>
         </form>
-        <p class="search-hint" id="search-status" aria-live="polite">输入关键词，快速查找相关教程分类</p>
+        <p class="search-hint" id="search-status" aria-live="polite">输入关键词，搜索教程标题、分类和关键词</p>
+        <div class="search-results" id="home-search-results" aria-live="polite" hidden></div>
       </div>
       <div class="hero-orb orb-one"></div>
       <div class="hero-orb orb-two"></div>
@@ -52,32 +54,32 @@
         <p>按主题查找你需要的内容</p>
       </div>
       <div class="category-grid" id="category-grid">
-        <a class="category-card" href="#latest" data-search="海外软件 软件应用 ChatGPT Telegram TikTok YouTube Google">
+        <a class="category-card" href="articles/index.html?category=software" data-category="software" data-search="海外软件 软件应用 ChatGPT Telegram TikTok YouTube Google">
           <span class="category-icon blue">▣</span><span class="card-arrow">↗</span>
           <h3>海外软件教程</h3><p>软件安装、功能介绍、使用技巧与常见问题。</p>
           <span class="tag">软件应用</span>
         </a>
-        <a class="category-card" href="#latest" data-search="账号注册 登录 注册流程 验证 邮箱">
+        <a class="category-card" href="articles/index.html?category=accounts" data-category="accounts" data-search="账号注册 登录 注册流程 验证 邮箱">
           <span class="category-icon violet">＋</span><span class="card-arrow">↗</span>
           <h3>账号注册指南</h3><p>了解正规注册流程、资料设置和登录问题。</p>
           <span class="tag">注册指南</span>
         </a>
-        <a class="category-card" href="#latest" data-search="账号安全 密码 双重验证 隐私 防盗">
+        <a class="category-card" href="articles/index.html?category=security" data-category="security" data-search="账号安全 密码 双重验证 隐私 防盗">
           <span class="category-icon green">◇</span><span class="card-arrow">↗</span>
           <h3>账号安全</h3><p>密码管理、双重验证、隐私保护与风险防范。</p>
           <span class="tag">安全防护</span>
         </a>
-        <a class="category-card" href="#latest" data-search="游戏教程 游戏攻略 设置 入门">
+        <a class="category-card" href="articles/index.html?category=games" data-category="games" data-search="游戏教程 游戏攻略 设置 入门">
           <span class="category-icon orange">⌘</span><span class="card-arrow">↗</span>
           <h3>游戏教程</h3><p>游戏入门、基础设置、玩法说明与问题排查。</p>
           <span class="tag">游戏指南</span>
         </a>
-        <a class="category-card" href="#latest" data-search="实用工具 效率工具 在线工具 文件 图片">
+        <a class="category-card" href="articles/index.html?category=tools" data-category="tools" data-search="实用工具 效率工具 在线工具 文件 图片">
           <span class="category-icon cyan">⚒</span><span class="card-arrow">↗</span>
           <h3>实用工具</h3><p>精选数字工具介绍，提升日常学习与工作效率。</p>
           <span class="tag">效率提升</span>
         </a>
-        <a class="category-card" href="#latest" data-search="常见问题 故障 登录失败 验证码 错误">
+        <a class="category-card" href="articles/index.html?category=faq" data-category="faq" data-search="常见问题 故障 登录失败 验证码 错误">
           <span class="category-icon pink">?</span><span class="card-arrow">↗</span>
           <h3>常见问题</h3><p>针对常见报错提供排查思路和解决步骤。</p>
           <span class="tag">问题解答</span>
@@ -92,11 +94,14 @@
           <div><p class="eyebrow dark">LATEST ARTICLES</p><h2>最新教程</h2></div>
           <span class="coming-label">内容持续更新</span>
         </div>
-        <div class="empty-articles">
+        <div class="article-grid" id="home-latest-grid"></div>
+        <div class="empty-articles" id="home-empty-articles">
           <div class="empty-icon">✎</div>
           <h3>教程内容正在整理中</h3>
           <p>我们会优先发布原创、可验证、步骤清晰的实用教程。</p>
+          <a class="text-link" href="articles/index.html">进入教程中心，查看全部分类 →</a>
         </div>
+        <div class="section-more"><a class="text-link" href="articles/index.html">浏览全部教程 →</a></div>
       </div>
     </section>
 
@@ -128,6 +133,7 @@
       <p class="footer-note">本站为教程与知识分享网站；涉及第三方产品时，请以其官方规则为准。</p>
     </div>
   </footer>
+  <script src="assets/tutorials.js"></script>
   <script src="assets/site.js"></script>
 </body>
 </html>
