@@ -118,3 +118,15 @@
 @media(max-width:760px){.topic-directory-grid,.topic-app-grid{grid-template-columns:1fr}.topic-directory-card,.topic-app-card{min-height:92px}}
 @media(min-width:761px) and (max-width:980px){.topic-directory-grid,.topic-app-grid{gap:12px}.topic-directory-card,.topic-app-card{padding:15px;column-gap:12px}}
 
+
+
+/* 单个 App 专题页：下载、注册、登录入口卡片 */
+.topic-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.topic-article-card{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;gap:12px;min-width:0;min-height:104px;padding:17px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:0 7px 22px #142d4a08;transition:transform .2s,border-color .2s,box-shadow .2s}
+.topic-article-card:hover{transform:translateY(-2px);border-color:#bfd0ee;box-shadow:0 12px 28px #1d3b6612}
+.topic-article-number{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:#eef4fc;color:#3567b4;font-size:12px;font-weight:800}
+.topic-article-card>span:nth-child(2){display:flex;flex-direction:column;gap:5px;min-width:0}
+.topic-article-card strong{font-size:14px;line-height:1.5;color:var(--ink)}
+.topic-article-card small{font-size:11px;line-height:1.55;color:var(--muted)}
+.topic-article-card>b{justify-self:end;color:#8b9bb0;font-size:18px}
+@media(max-width:760px){.topic-article-grid{grid-template-columns:1fr;gap:11px}.topic-article-card{min-height:88px;padding:15px}}
