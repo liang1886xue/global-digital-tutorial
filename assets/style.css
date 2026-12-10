@@ -148,3 +148,24 @@
 .quick-app-more{text-align:center;margin-top:25px}
 @media(max-width:800px){.quick-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-apps-section{padding:48px 0}}
 @media(max-width:520px){.quick-app-grid{grid-template-columns:1fr}.quick-app-card{padding:14px}.quick-app-card small{font-size:12px}.quick-apps-section .section-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+
+/* 软件专题页：突出下载、注册、登录三个直接操作入口 */
+.topic-action-heading{margin:0 0 17px}
+.topic-action-heading h2{margin:0 0 5px;font-size:22px;line-height:1.35;color:var(--ink);font-weight:800}
+.topic-action-heading p{margin:0;color:var(--muted);font-size:13px}
+.topic-article-grid{margin-top:0;margin-bottom:28px;gap:16px}
+.topic-article-card{min-height:118px;padding:20px 18px;border:1px solid #dfe7f1;border-radius:15px;box-shadow:0 5px 18px #142d4a07}
+.topic-article-card:hover{border-color:#9db9ee;box-shadow:0 13px 30px #1d3b6614}
+.topic-article-number{width:38px;height:38px;border-radius:12px;background:#eaf1ff;color:#2459b8;font-size:13px}
+.topic-article-card strong{font-size:15px}
+.topic-article-card small{font-size:12px}
+.topic-article-card>b{font-size:21px;color:var(--blue)}
+.article-page-head .breadcrumbs{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.article-page-head .page-intro{max-width:780px;line-height:1.8}
+@media(max-width:760px){
+ .article-page-head{padding:32px 0 25px}
+ .page-title{font-size:29px}
+ .topic-action-heading h2{font-size:20px}
+ .topic-article-grid{gap:11px}
+ .topic-article-card{min-height:92px;padding:15px}
+}
