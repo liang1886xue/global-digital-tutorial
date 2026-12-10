@@ -169,3 +169,39 @@
  .topic-article-grid{gap:11px}
  .topic-article-card{min-height:92px;padding:15px}
 }
+
+/* 教程正文阅读体验：准备清单、步骤、提示与移动端目录 */
+.article-main{max-width:100%;min-width:0}
+.article-main>.article-notice:first-child{margin-top:0}
+.article-content{font-size:16px;line-height:1.9;overflow-wrap:anywhere}
+.article-content h2{margin-top:34px;padding:0 0 11px 13px;border-bottom:1px solid var(--line);border-left:4px solid var(--blue);font-size:23px;line-height:1.45}
+.article-content h3{margin-top:25px;font-size:18px;line-height:1.5}
+.article-content p{margin-bottom:16px}
+.article-content ul,.article-content ol{margin-bottom:22px}
+.article-content li{margin:9px 0;padding-left:5px;line-height:1.85}
+.article-content ol>li::marker{font-weight:800;color:var(--blue)}
+.article-content .article-notice{margin:20px 0;padding:16px 18px;line-height:1.8}
+.article-content .article-notice strong{color:#243b5a}
+.article-content figure.tutorial-figure{margin:24px auto;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;max-width:760px}
+.article-content figure.tutorial-figure img{display:block;width:100%;height:auto;object-fit:contain;border-radius:8px}
+.article-content figure.tutorial-figure figcaption{padding:10px 4px 2px;color:var(--muted);font-size:12px;line-height:1.65}
+.article-content table{display:block;width:100%;overflow-x:auto;border-collapse:collapse}
+.article-content th,.article-content td{padding:10px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+.article-toc{max-height:calc(100vh - 120px);overflow:auto}
+.article-toc a{line-height:1.65}
+.article-footer-nav a{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px}
+.article-footer-nav a:hover{border-color:#9db9ee;background:#f5f8ff}
+@media(max-width:800px){
+ .article-layout{gap:18px}
+ .article-toc{max-height:none;padding:14px 16px}
+ .article-toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}
+ .article-page-head .page-title{font-size:27px}
+ .article-byline{gap:8px 12px;margin:13px 0 18px}
+ .article-content{font-size:15px;line-height:1.85}
+ .article-content h2{font-size:20px;margin-top:29px}
+ .article-content h3{font-size:17px}
+ .article-content .article-notice{padding:13px 14px}
+ .article-content figure.tutorial-figure{margin:18px 0;padding:8px}
+ .article-footer-nav{justify-content:flex-start}
+}
+@media(max-width:420px){.article-toc ol{grid-template-columns:1fr}.article-page-head .page-title{font-size:24px}}
