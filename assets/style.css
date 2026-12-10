@@ -130,3 +130,21 @@
 .topic-article-card small{font-size:11px;line-height:1.55;color:var(--muted)}
 .topic-article-card>b{justify-self:end;color:#8b9bb0;font-size:18px}
 @media(max-width:760px){.topic-article-grid{grid-template-columns:1fr;gap:11px}.topic-article-card{min-height:88px;padding:15px}}
+
+/* 首页热门软件直达：缩短用户进入具体教程的点击路径 */
+.quick-apps-section{padding:64px 0 70px;background:#f7f9fc;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.quick-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.quick-app-card{display:flex;align-items:center;gap:13px;min-width:0;padding:16px 17px;background:#fff;border:1px solid var(--line);border-radius:14px;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.quick-app-card:hover{transform:translateY(-3px);border-color:#b8cdf6;box-shadow:0 10px 26px #1d3b660e}
+.quick-app-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:19px;font-weight:800}
+.quick-app-icon.app-ai{background:#eaf1ff;color:#315fc2}
+.quick-app-icon.app-social{background:#e9f7f5;color:#177c70}
+.quick-app-icon.app-media{background:#fff0ed;color:#cf5546}
+.quick-app-icon.app-work{background:#f2edff;color:#7653ba}
+.quick-app-card>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.quick-app-card strong{font-size:15px;color:var(--ink)}
+.quick-app-card small{font-size:11px;line-height:1.5;color:var(--muted)}
+.quick-app-card>b{margin-left:auto;color:#7890ad;font-size:19px;font-weight:500}
+.quick-app-more{text-align:center;margin-top:25px}
+@media(max-width:800px){.quick-app-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick-apps-section{padding:48px 0}}
+@media(max-width:520px){.quick-app-grid{grid-template-columns:1fr}.quick-app-card{padding:14px}.quick-app-card small{font-size:12px}.quick-apps-section .section-heading{align-items:flex-start;flex-direction:column;gap:8px}}
