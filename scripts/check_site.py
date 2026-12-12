@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 import sys
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +88,8 @@ for page in sorted(ROOT.rglob("*.html")):
         continue
     if not parser.title_seen:
         errors.append(f"{page.relative_to(ROOT)}: missing title")
+    if not parser.description_seen:
+        errors.append(f"{page.relative_to(ROOT)}: missing meta description")
     if parser.h1_count != 1:
         errors.append(f"{page.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
     for raw in parser.links:
@@ -146,6 +149,28 @@ else:
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML ({exc})")
 
+# Every published software guide must be discoverable through the XML sitemap.
+if sitemap.is_file():
+    try:
+        sitemap_root = ET.parse(sitemap).getroot()
+        sitemap_paths = set()
+        for loc in sitemap_root.findall('.//{*}loc'):
+            parsed = urlparse((loc.text or '').strip())
+            if parsed.netloc and parsed.netloc not in {'misheng88.cn', 'www.misheng88.cn'}:
+                continue
+            path = unquote(parsed.path or '/')
+            if not path.endswith('/') and not Path(path).suffix:
+                path += '/'
+            sitemap_paths.add(path)
+        for page in sorted(tutorial_root.glob('*/**/index.html')):
+            rel = page.relative_to(ROOT).as_posix()
+            if not re.fullmatch(r'articles/overseas-apps/[^/]+/(download|register|login)/index[.]html', rel):
+                continue
+            expected_url_path = '/' + rel.rsplit('index.html', 1)[0]
+            if expected_url_path not in sitemap_paths:
+                errors.append(f'sitemap.xml: missing software guide URL {expected_url_path}')
+    except ET.ParseError:
+        pass
 robots = ROOT / "robots.txt"
 if robots.is_file() and "sitemap:" not in robots.read_text(encoding="utf-8").lower():
     errors.append("robots.txt: Sitemap directive missing")
