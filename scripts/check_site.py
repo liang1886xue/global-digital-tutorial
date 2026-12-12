@@ -74,7 +74,7 @@ def resolve_local(source: Path, raw_url: str) -> Path | None:
 for page in sorted(ROOT.rglob("*.html")):
     if any(part.startswith(".") for part in page.relative_to(ROOT).parts):
         continue
-    if page.parts[0] == "templates" or page.name.startswith("baidu_verify_"):
+    if page.relative_to(ROOT).parts[0] == "templates" or page.name.startswith("baidu_verify_"):
         continue
     checked_pages += 1
     parser = LinkParser()
