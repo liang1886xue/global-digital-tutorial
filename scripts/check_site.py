@@ -21,6 +21,7 @@ class LinkParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
         self.anchors: list[str] = []
+        self.images_without_alt: int = 0
         self.title_seen = False
         self.description_seen = False
         self.h1_count = 0
@@ -31,6 +32,8 @@ class LinkParser(HTMLParser):
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
             self.anchors.append(attrs["href"])
+        if tag == "img" and not attrs.get("alt", "").strip():
+            self.images_without_alt += 1
         if tag in {"img", "script", "iframe", "source", "link"}:
             key = "src" if tag in {"img", "script", "iframe", "source"} else "href"
             if attrs.get(key):
@@ -92,6 +95,8 @@ for page in sorted(ROOT.rglob("*.html")):
         errors.append(f"{page.relative_to(ROOT)}: missing meta description")
     if parser.h1_count != 1:
         errors.append(f"{page.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
+    if parser.images_without_alt:
+        errors.append(f"{page.relative_to(ROOT)}: {parser.images_without_alt} image(s) missing alt text")
     for raw in parser.links:
         target = resolve_local(page, raw)
         if target is None:
