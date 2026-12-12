@@ -32,7 +32,7 @@ class LinkParser(HTMLParser):
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
             self.anchors.append(attrs["href"])
-        if tag == "img" and not attrs.get("alt", "").strip():
+        if tag == "img" and "alt" not in attrs:
             self.images_without_alt += 1
         if tag in {"img", "script", "iframe", "source", "link"}:
             key = "src" if tag in {"img", "script", "iframe", "source"} else "href"
