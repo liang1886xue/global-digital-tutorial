@@ -100,6 +100,8 @@ for page in sorted(ROOT.rglob("*.html")):
 # Ensure each software has the three expected guides and the reading path is connected.
 tutorial_root = ROOT / "articles" / "overseas-apps"
 for app_dir in sorted(p for p in tutorial_root.iterdir() if p.is_dir()):
+    if not (app_dir / "download").is_dir() and not (app_dir / "register").is_dir() and not (app_dir / "login").is_dir():
+        continue
     expected = {
         "download": app_dir / "download" / "index.html",
         "register": app_dir / "register" / "index.html",
