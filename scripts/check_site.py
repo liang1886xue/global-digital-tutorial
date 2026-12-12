@@ -19,6 +19,7 @@ class LinkParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.anchors: list[str] = []
         self.title_seen = False
         self.description_seen = False
         self.h1_count = 0
@@ -28,6 +29,7 @@ class LinkParser(HTMLParser):
         attrs = dict(attrs)
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            self.anchors.append(attrs["href"])
         if tag in {"img", "script", "iframe", "source", "link"}:
             key = "src" if tag in {"img", "script", "iframe", "source"} else "href"
             if attrs.get(key):
@@ -94,6 +96,33 @@ for page in sorted(ROOT.rglob("*.html")):
         checked_links += 1
         if not target.is_file():
             errors.append(f"{page.relative_to(ROOT)}: broken local link/resource {raw!r}")
+
+# Ensure each software has the three expected guides and the reading path is connected.
+tutorial_root = ROOT / "articles" / "overseas-apps"
+for app_dir in sorted(p for p in tutorial_root.iterdir() if p.is_dir()):
+    expected = {
+        "download": app_dir / "download" / "index.html",
+        "register": app_dir / "register" / "index.html",
+        "login": app_dir / "login" / "index.html",
+    }
+    for kind, target in expected.items():
+        if not target.is_file():
+            errors.append(f"{app_dir.name}: missing {kind} guide")
+    transitions = {"download": "register", "register": "login", "login": "download"}
+    for kind, next_kind in transitions.items():
+        source = expected[kind]
+        target = expected[next_kind].resolve()
+        if not source.is_file():
+            continue
+        parser = LinkParser()
+        parser.feed(source.read_text(encoding="utf-8"))
+        linked_targets = {
+            resolved
+            for href in parser.anchors
+            if (resolved := resolve_local(source, href)) is not None
+        }
+        if target not in linked_targets:
+            errors.append(f"{source.relative_to(ROOT)}: missing link to {next_kind} guide")
 
 sitemap = ROOT / "sitemap.xml"
 if not sitemap.is_file():
