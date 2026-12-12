@@ -154,26 +154,41 @@ else:
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML ({exc})")
 
-# Every published software guide must be discoverable through the XML sitemap.
+# Sitemap URLs must be unique, and all three guide pages for each software must be present.
 if sitemap.is_file():
     try:
         sitemap_root = ET.parse(sitemap).getroot()
+        sitemap_urls = [
+            (loc.text or "").strip()
+            for loc in sitemap_root.findall(".//{*}loc")
+        ]
+        seen_urls = set()
+        for url in sitemap_urls:
+            if url in seen_urls:
+                errors.append(f"sitemap.xml: duplicate URL {url}")
+            seen_urls.add(url)
         sitemap_paths = set()
-        for loc in sitemap_root.findall('.//{*}loc'):
-            parsed = urlparse((loc.text or '').strip())
-            if parsed.netloc and parsed.netloc not in {'misheng88.cn', 'www.misheng88.cn'}:
+        for url in sitemap_urls:
+            parsed = urlparse(url)
+            if parsed.netloc and parsed.netloc not in {"misheng88.cn", "www.misheng88.cn"}:
                 continue
-            path = unquote(parsed.path or '/')
-            if not path.endswith('/') and not Path(path).suffix:
-                path += '/'
+            path = unquote(parsed.path or "/")
+            if not path.endswith("/") and not Path(path).suffix:
+                path += "/"
             sitemap_paths.add(path)
-        for page in sorted(tutorial_root.glob('*/**/index.html')):
-            rel = page.relative_to(ROOT).as_posix()
-            if not re.fullmatch(r'articles/overseas-apps/[^/]+/(download|register|login)/index[.]html', rel):
-                continue
-            expected_url_path = '/' + rel.rsplit('index.html', 1)[0]
-            if expected_url_path not in sitemap_paths:
-                errors.append(f'sitemap.xml: missing software guide URL {expected_url_path}')
+        app_dirs = [
+            p for p in tutorial_root.iterdir()
+            if p.is_dir() and any((p / kind).is_dir() for kind in ("download", "register", "login"))
+        ]
+        if len(app_dirs) != 21:
+            errors.append(f"Expected 21 software tutorial directories, found {len(app_dirs)}")
+        for app_dir in sorted(app_dirs):
+            for kind in ("download", "register", "login"):
+                expected_url_path = f"/articles/overseas-apps/{app_dir.name}/{kind}/"
+                if not (app_dir / kind / "index.html").is_file():
+                    errors.append(f"{app_dir.name}: missing {kind} guide")
+                if expected_url_path not in sitemap_paths:
+                    errors.append(f"sitemap.xml: missing software guide URL {expected_url_path}")
     except ET.ParseError:
         pass
 robots = ROOT / "robots.txt"
