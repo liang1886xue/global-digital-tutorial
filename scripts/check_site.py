@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Validate local links and sitemap entries for this static website."""
+from __future__ import annotations
+
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlparse
+import sys
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+SKIP_SCHEMES = {"http", "https", "mailto", "tel", "javascript", "data"}
+errors: list[str] = []
+checked_links = 0
+checked_pages = 0
+
+
+class LinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[str] = []
+        self.title_seen = False
+        self.description_seen = False
+        self.h1_count = 0
+        self.in_title = False
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
+        if tag in {"img", "script", "iframe", "source", "link"}:
+            key = "src" if tag in {"img", "script", "iframe", "source"} else "href"
+            if attrs.get(key):
+                self.links.append(attrs[key])
+        if tag == "title":
+            self.in_title = True
+        if tag == "h1":
+            self.h1_count += 1
+        if tag == "meta" and attrs.get("name", "").lower() == "description":
+            self.description_seen = bool(attrs.get("content", "").strip())
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title and data.strip():
+            self.title_seen = True
+
+
+def resolve_local(source: Path, raw_url: str) -> Path | None:
+    parsed = urlparse(raw_url.strip())
+    if parsed.scheme.lower() in SKIP_SCHEMES or parsed.netloc:
+        return None
+    raw_path = unquote(parsed.path)
+    if not raw_path:
+        return source
+    target = (ROOT / raw_path.lstrip("/")) if raw_path.startswith("/") else (source.parent / raw_path)
+    target = target.resolve()
+    try:
+        target.relative_to(ROOT.resolve())
+    except ValueError:
+        return None
+    if target.is_dir():
+        target = target / "index.html"
+    elif not target.suffix:
+        if (target / "index.html").is_file():
+            target = target / "index.html"
+        elif not target.exists():
+            target = target.with_suffix(".html")
+    return target
+
+
+for page in sorted(ROOT.rglob("*.html")):
+    if any(part.startswith(".") for part in page.relative_to(ROOT).parts):
+        continue
+    checked_pages += 1
+    parser = LinkParser()
+    try:
+        parser.feed(page.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, OSError) as exc:
+        errors.append(f"{page.relative_to(ROOT)}: cannot read HTML ({exc})")
+        continue
+    if not parser.title_seen:
+        errors.append(f"{page.relative_to(ROOT)}: missing title")
+    if parser.h1_count != 1:
+        errors.append(f"{page.relative_to(ROOT)}: expected exactly one h1, found {parser.h1_count}")
+    for raw in parser.links:
+        target = resolve_local(page, raw)
+        if target is None:
+            continue
+        checked_links += 1
+        if not target.is_file():
+            errors.append(f"{page.relative_to(ROOT)}: broken local link/resource {raw!r}")
+
+sitemap = ROOT / "sitemap.xml"
+if not sitemap.is_file():
+    errors.append("sitemap.xml: missing")
+else:
+    try:
+        root = ET.parse(sitemap).getroot()
+        for loc in root.findall(".//{*}loc"):
+            parsed = urlparse((loc.text or "").strip())
+            if parsed.netloc and parsed.netloc not in {"misheng88.cn", "www.misheng88.cn"}:
+                continue
+            target = ROOT / unquote(parsed.path.lstrip("/"))
+            if parsed.path.endswith("/") or not parsed.path:
+                target = target / "index.html"
+            elif not target.suffix:
+                target = target / "index.html"
+            if not target.is_file():
+                errors.append(f"sitemap.xml: URL has no matching file: {loc.text}")
+    except ET.ParseError as exc:
+        errors.append(f"sitemap.xml: invalid XML ({exc})")
+
+robots = ROOT / "robots.txt"
+if robots.is_file() and "sitemap:" not in robots.read_text(encoding="utf-8").lower():
+    errors.append("robots.txt: Sitemap directive missing")
+
+print(f"Checked {checked_pages} HTML pages and {checked_links} local links/resources.")
+if errors:
+    print(f"Found {len(errors)} issue(s):")
+    for error in errors:
+        print(f" - {error}")
+    sys.exit(1)
+print("Site validation passed.")
