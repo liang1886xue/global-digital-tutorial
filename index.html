@@ -17,7 +17,9 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"全球数字教程网","url":"https://misheng88.cn/","description":"提供海外软件使用、账号安全与数字工具基础知识的中文教程。"},{"@context":"https://schema.org","@type":"WebSite","name":"全球数字教程网","url":"https://misheng88.cn/","inLanguage":"zh-CN"}]</script>
-</head>
+<style>
+#focus{padding:36px 0 10px}.focus-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.focus-list>*{padding:18px;border:1px solid #dce6f2;border-radius:14px;background:white;line-height:1.6}.focus-list strong{display:block;color:#102a43;margin-bottom:5px}.focus-list span{color:#52667d;font-size:14px}.focus-list a{color:#1954bd}.focus-list>*:hover,.focus-list>*:focus-within{border-color:#2463eb;background:#f5f9ff}@media(max-width:720px){.focus-list{grid-template-columns:1fr}}
+</style></head>
 <body>
   <header class="site-header">
     <div class="container nav-wrap">
@@ -26,7 +28,7 @@
         <span>全球数字教程网</span>
       </a>
       <nav class="main-nav" aria-label="主导航">
-        <a href="#categories">教程分类</a>
+        <a href="#focus">重点教程</a>
         <a href="#quick-apps">热门软件</a>
         <a href="articles/overseas-apps/">海外 App</a>
         <a href="articles/index.html">教程中心</a>
@@ -45,7 +47,7 @@
         <form class="search-box" role="search" onsubmit="return false">
           <label class="sr-only" for="site-search">搜索教程分类</label>
           <span aria-hidden="true">⌕</span>
-          <input id="site-search" type="search" placeholder="搜索：软件教程、账号安全、实用工具…" autocomplete="off">
+          <input id="site-search" type="search" placeholder="搜索 ChatGPT、Gmail、苹果下载…" autocomplete="off">
           <button type="button" id="clear-search" aria-label="清除搜索">清除</button>
         </form>
         <p class="search-hint" id="search-status" aria-live="polite">可搜索教程标题、分类与关键词；内容以公开资料和实际核验为基础</p>
@@ -55,6 +57,19 @@
       <div class="hero-orb orb-two"></div>
     </section>
 
+    <section class="section container" id="focus">
+      <div class="section-heading"><div><p class="eyebrow dark">QUICK GUIDES</p><h2>常用软件与问题排查</h2></div></div>
+      <div class="focus-list">
+        <div><strong>ChatGPT 入门</strong><div><a href="/articles/overseas-apps/chatgpt/download/">下载 →</a>　<a href="/articles/overseas-apps/chatgpt/register/">注册 →</a>　<a href="/articles/overseas-apps/chatgpt/login/">登录 →</a></div></div>
+        <a href="/articles/iphone-app-download/"><strong>苹果手机怎么下载软件？</strong><span>从 App Store 找到正确的应用，分清获取、价格和云朵图标。</span></a>
+        <a href="/articles/gmail-signup-login/"><strong>Gmail 怎么注册和登录？</strong><span>先判断是否已有 Google 账号，再创建邮箱或登录已有地址。</span></a>
+        <a href="/articles/telegram-login-code/"><strong>Telegram 收不到验证码怎么办？</strong><span>先查旧设备的 Telegram 消息，再判断是否需要等短信。</span></a>
+        <a href="/articles/tiktok-wont-open/"><strong>TikTok 打不开怎么办？</strong><span>区分闪退、空白加载和账号提示，避免误删本机草稿。</span></a>
+        <a href="/articles/gemini-first-chat/"><strong>Gemini 怎么用？从第一次提问开始</strong><span>用一段会议记录练习提问、追问和核对结果。</span></a>
+        <a href="/articles/gmail-missing-mail/"><strong>Gmail 收不到邮件怎么办？</strong><span>用一封测试邮件区分未送达、自动归档和手机不同步。</span></a>
+        <a href="/articles/app-store-download-fix/"><strong>App Store 无法下载或更新怎么办？</strong><span>按等待中、付款验证和兼容性提示分别处理。</span></a>
+      </div>
+    </section>
     <section class="section container" id="categories">
       <div class="section-heading">
         <div>

@@ -1,5 +1,12 @@
 // 教程目录数据：发布新教程时，在此数组中登记文章信息。
 window.TUTORIALS = [
+  {"title":"苹果手机怎么下载软件？","description":"从 App Store 找到正确的应用，分清获取、价格和云朵图标。","category":"software","date":"2026-12-17","readTime":"约 2 分钟","keywords":["iPhone下载","苹果手机软件下载","苹果下载","苹果下载软件","iOS"],"url":"/articles/iphone-app-download/"},
+  {"title":"Gmail 怎么注册和登录？","description":"先判断是否已有 Google 账号，再创建邮箱或登录已有地址。","category":"accounts","date":"2026-12-17","readTime":"约 2 分钟","keywords":["Google邮箱","谷歌邮箱注册","Gmail注册","Gmail登录","谷歌邮箱登录"],"url":"/articles/gmail-signup-login/"},
+  {"title":"Telegram 收不到验证码怎么办？","description":"先查旧设备的 Telegram 消息，再判断是否需要等短信。","category":"faq","date":"2026-12-17","readTime":"约 2 分钟","keywords":["Telegram收不到验证码","电报验证码","Telegram验证码","短信"],"url":"/articles/telegram-login-code/"},
+  {"title":"TikTok 打不开怎么办？","description":"区分闪退、空白加载和账号提示，避免误删本机草稿。","category":"faq","date":"2026-12-17","readTime":"约 2 分钟","keywords":["TikTok无法打开","TikTok打不开","黑屏","闪退","加载失败"],"url":"/articles/tiktok-wont-open/"},
+  {"title":"Gemini 怎么用？从第一次提问开始","description":"用一段会议记录练习提问、追问和核对结果。","category":"software","date":"2026-12-17","readTime":"约 2 分钟","keywords":["Gemini使用教程","谷歌AI","Gemini怎么用","提示词"],"url":"/articles/gemini-first-chat/"},
+  {"title":"Gmail 收不到邮件怎么办？","description":"用一封测试邮件区分未送达、自动归档和手机不同步。","category":"faq","date":"2026-12-17","readTime":"约 2 分钟","keywords":["Gmail收不到邮件","谷歌邮箱收不到验证码","邮箱同步"],"url":"/articles/gmail-missing-mail/"},
+  {"title":"App Store 无法下载或更新怎么办？","description":"按等待中、付款验证和兼容性提示分别处理。","category":"faq","date":"2026-12-17","readTime":"约 2 分钟","keywords":["App","Store下载异常","App","Store无法下载","苹果安装失败","一直转圈"],"url":"/articles/app-store-download-fix/"},
   {
     title: "账号安全基础：建立更可靠的账号保护习惯",
     description: "从独立密码、双重验证、恢复方式、登录提醒和防钓鱼检查入手，了解保护常见在线账号的实用方法。",
