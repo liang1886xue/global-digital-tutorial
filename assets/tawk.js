@@ -20,3 +20,34 @@
     }
   })();
 })();
+
+/* Attribute store arrivals using fixed labels only. No storage or extra requests. */
+(function () {
+  const channels = {
+    zhihu: ['zhihu.com'], xiaohongshu: ['xiaohongshu.com','xhslink.com'],
+    baidu: ['baidu.com'], google: ['google.com','google.com.hk','google.cn'],
+    bing: ['bing.com']
+  };
+  let host = '';
+  try { host = new URL(document.referrer).hostname; } catch {}
+  const query = new URLSearchParams(location.search);
+  const tag = query.get('utm_source') === 'xhs' ? 'xiaohongshu' : query.get('utm_source');
+  const source = Object.keys(channels).find(k => k === tag) ||
+    Object.keys(channels).find(k => channels[k].some(h => host === h || host.endsWith('.' + h))) ||
+    (host === location.hostname ? 'internal' : host ? 'other' : 'unknown');
+  const topic = location.pathname === '/' ? 'home' :
+    ['gmail','iphone','chatgpt','telegram','gemini','tiktok','google'].find(k =>
+      location.pathname.split('/').some(part => part === k || part.startsWith(k + '-'))) || 'other';
+  document.querySelectorAll('a.ms-shop[href], a.ms-go[href]').forEach(a => {
+    const url = new URL(a.href);
+    if (url.origin !== 'https://haiwaizhanghao.cn') return;
+    url.searchParams.set('ms_from', source);
+    url.searchParams.set('ms_topic', topic);
+    a.href = url.href;
+    if (!a.classList.contains('ms-go')) return;
+    a.textContent = '查看商品与服务 ↗';
+    const box = a.closest('.ms-promo');
+    const footer = box && box.previousElementSibling;
+    if (footer && footer.matches('article > footer')) footer.before(box);
+  });
+})();
