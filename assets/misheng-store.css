@@ -1,0 +1,9 @@
+.ms-promo{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin:28px auto;padding:20px 22px;border:1px solid #c9def4;border-radius:16px;background:#f1f7ff;color:#14345c;text-align:left;font:15px/1.65 system-ui,sans-serif}
+.ms-promo.ms-home{width:min(1120px,90%)}
+.ms-promo strong{font-size:18px;color:#122f54}
+.ms-promo small{display:inline-block;margin-left:10px;padding:1px 7px;border:1px solid #adc7e3;border-radius:6px;font-size:12px;color:#385678;vertical-align:2px}
+.ms-promo .ms-note{display:block;color:#415c76;margin-top:4px;font-size:14px}
+.ms-promo a.ms-go,.ms-promo a.ms-go:hover{background:#155aca;color:white;text-decoration:none;display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600}
+.ms-promo a.ms-go:hover{background:#103f98}
+.main-nav a.ms-shop{color:#1656b7;font-weight:600;white-space:nowrap}
+@media(max-width:600px){.ms-promo{padding:16px}.ms-promo a.ms-go{width:100%;text-align:center;box-sizing:border-box}}
