@@ -1,5 +1,6 @@
 // 教程目录数据：发布新教程时，在此数组中登记文章信息。
 window.TUTORIALS = [
+  {"title":"Telegram 邀请链接失效、进不去群、申请加入没反应怎么办？","description":"排查邀请链接过期或撤销、次数用完、管理员审批、公开用户名变更和账号权限问题。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram邀请链接失效","Telegram进不去群","Telegram申请加入","Telegram群组链接","Telegram入群问题"],"url":"/articles/telegram-invite-link-not-working/"},
   {"title":"ChatGPT 提示登录方式不对，怎么找回原账号？","description":"看到 Wrong authentication method 时，先核对注册入口，避免误建第二个账号。","keywords":["ChatGPT登录失败","登录方式错误","Apple登录","Wrong authentication method"],"category":"faq","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/chatgpt-login-method/"},
   {"title":"iPhone 已安装的 App 找不到图标，怎么放回主屏幕？","description":"App Store 显示“打开”时，先查 App 资源库和隐藏页面，避免删除本机数据。","keywords":["苹果手机找不到软件","图标不见了","App资源库","隐藏的App"],"category":"software","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/iphone-find-installed-app/"},
   {"title":"忘了 Gmail 邮箱地址，只有手机号怎么找回？","description":"先在已登录设备中找完整地址，再用辅助手机号或邮箱和账号姓名查找用户名。","keywords":["忘记谷歌邮箱","Gmail忘记账号","Google找回用户名"],"category":"accounts","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/gmail-forgot-address/"},
