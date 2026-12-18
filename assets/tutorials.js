@@ -1,5 +1,6 @@
 // 教程目录数据：发布新教程时，在此数组中登记文章信息。
 window.TUTORIALS = [
+  {"title":"Telegram 群主怎么从频道身份切回个人？匿名管理员与头像显示排查","description":"区分频道发送身份、匿名管理员和频道评论区，排查群主发言显示频道名、群名或没有个人头像的问题。","category":"faq","date":"2026-12-19","readTime":"约 6 分钟","keywords":["Telegram发送身份","Telegram匿名管理员","Telegram群主头像","Telegram频道身份","Telegram切换个人发言"],"url":"/articles/telegram-send-as-personal-profile/"},
   {"title":"ChatGPT 提示登录方式不对，怎么找回原账号？","description":"看到 Wrong authentication method 时，先核对注册入口，避免误建第二个账号。","keywords":["ChatGPT登录失败","登录方式错误","Apple登录","Wrong authentication method"],"category":"faq","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/chatgpt-login-method/"},
   {"title":"iPhone 已安装的 App 找不到图标，怎么放回主屏幕？","description":"App Store 显示“打开”时，先查 App 资源库和隐藏页面，避免删除本机数据。","keywords":["苹果手机找不到软件","图标不见了","App资源库","隐藏的App"],"category":"software","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/iphone-find-installed-app/"},
   {"title":"忘了 Gmail 邮箱地址，只有手机号怎么找回？","description":"先在已登录设备中找完整地址，再用辅助手机号或邮箱和账号姓名查找用户名。","keywords":["忘记谷歌邮箱","Gmail忘记账号","Google找回用户名"],"category":"accounts","date":"2026-12-17","readTime":"约 2 分钟","url":"/articles/gmail-forgot-address/"},
