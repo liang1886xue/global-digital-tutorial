@@ -229,3 +229,6 @@
 
 /* Related tutorial links across channel landing pages */
 .article-related{margin:28px 0;padding:22px;border:1px solid #e5ebf3;border-radius:16px;background:#f7f9fc}.article-related h2{margin:0 0 14px;font-size:20px;color:#172b4d}.article-related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.article-related-grid a{display:block;padding:12px 14px;border:1px solid #e5ebf3;border-radius:10px;background:#fff;color:#2459b7;font-size:14px;font-weight:650}.article-related-grid a:hover{border-color:#9bbcf5;background:#f8fbff}@media(max-width:520px){.article-related{padding:16px}.article-related-grid{grid-template-columns:1fr}}
+
+/* Homepage simplified software groups */
+.ms-app-groups{display:flex;flex-direction:column;gap:30px}.ms-app-group{padding:0}.ms-app-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:0 0 12px}.ms-app-group-head h3{margin:0;color:#172b4d;font-size:18px;font-weight:800}.ms-app-group-head p{margin:0;color:#64748b;font-size:13px}.ms-app-group .quick-app-grid{margin:0}.quick-apps-section{padding-top:28px;padding-bottom:38px}.quick-app-card{min-height:76px}@media(max-width:640px){.ms-app-groups{gap:22px}.ms-app-group-head{display:block}.ms-app-group-head p{margin-top:3px}.quick-apps-section .section-heading>p{max-width:100%}}
