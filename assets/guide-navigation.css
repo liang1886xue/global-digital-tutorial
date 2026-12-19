@@ -1,0 +1,31 @@
+/* 软件直达入口和文章导航，独立样式避免影响旧版页面 */
+.ms-direct-card{min-width:0;overflow:hidden;border:1px solid #dce5f1;border-radius:14px;background:#fff;box-shadow:0 4px 15px #182f4d08}
+.ms-direct-card>.quick-app-card,.ms-direct-card>.topic-app-card{min-height:70px;border:0;border-radius:0;box-shadow:none;transform:none}
+.ms-direct-card>.quick-app-card:hover,.ms-direct-card>.topic-app-card:hover{background:#f6f9fd;transform:none;box-shadow:none}
+.ms-direct-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #e3eaf3;gap:0}
+.ms-direct-actions a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 3px;font-size:13px;font-weight:650;color:#2459b7;text-decoration:none}
+.ms-direct-actions a+a{border-left:1px solid #e3eaf3}
+.ms-direct-actions .ms-direct-all{color:#536780}
+.ms-direct-actions a:hover,.ms-direct-actions a:focus-visible{background:#eef4fe;color:#174eac}
+.ms-direct-card:focus-within{border-color:#87aceb}
+.ms-direct-actions a:focus-visible,.ms-guide-nav a:focus-visible,.ms-guide-outline a:focus-visible,.ms-guide-outline summary:focus-visible{outline:2px solid #2459b7;outline-offset:-3px}
+.ms-direct-directory{margin-bottom:30px}.ms-directory-title{font-size:22px;margin:20px 0}
+.ms-app-hub .topic-article-card{grid-template-columns:minmax(0,1fr) 20px;min-height:86px}
+.ms-app-hub .topic-article-card>span:first-child{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ms-topic-issues{margin:20px 0 26px}.ms-topic-issues a{min-height:44px;display:flex;align-items:center;line-height:1.5}
+.ms-guide-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin:0 0 12px;border:1px solid #d9e4f2;border-radius:12px;background:#f7faff;font-size:14px}
+.ms-guide-hub{font-weight:700;color:#2459b7;flex:0 0 auto;padding:8px 4px}
+.ms-guide-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;max-width:400px;min-width:0}
+.ms-guide-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px 8px;background:#fff;border:1px solid #dbe5f2;border-radius:8px;color:#2459b7;text-decoration:none;font-weight:650}
+.ms-guide-links a[aria-current="page"]{background:#2459b7;color:#fff;border-color:#2459b7}
+.ms-guide-links a:not([aria-current="page"]):hover{background:#edf4ff}
+.ms-guide-outline{margin:0 0 18px;border:1px solid #dbe5f2;border-radius:12px;background:#fff;padding:0 14px}
+.ms-guide-outline summary{cursor:pointer;padding:13px 0;color:#254363;font-size:14px;font-weight:700}
+.ms-guide-outline ol{margin:0;padding:0 0 10px 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px}
+.ms-guide-outline li{padding:4px 0;line-height:1.5;font-size:13px}
+.ms-guide-outline a{color:#2459b7;display:block;padding:6px 0}
+.ms-guide-outline-mobile{display:none}
+.article-main h2[id]{scroll-margin-top:105px}
+@media(max-width:800px){.ms-guide-sidebar{display:none}.ms-guide-outline-mobile{display:block}}
+@media(max-width:640px){.ms-app-group .quick-app-grid,.ms-direct-directory .quick-app-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ms-direct-card>.quick-app-card{min-height:66px;gap:7px;padding:11px 8px}.ms-direct-card .quick-app-icon{flex:0 0 32px;width:32px;height:32px;font-size:17px}.ms-direct-card .quick-app-card strong{font-size:13px;overflow-wrap:anywhere}.ms-direct-card .quick-app-card small{font-size:10px;line-height:1.35}.ms-direct-card .quick-app-card>b{display:none}.ms-direct-actions a{font-size:12px}.ms-guide-outline ol{grid-template-columns:1fr}.ms-guide-nav{padding:8px;gap:6px}.ms-guide-hub{font-size:12px}.ms-guide-links a{padding:7px 4px;font-size:13px}.ms-topic-issues{margin:16px 0}.ms-topic-issues a{font-size:13px}}
+@media(max-width:340px){.ms-app-group .quick-app-grid,.ms-direct-directory .quick-app-grid{grid-template-columns:1fr}}
