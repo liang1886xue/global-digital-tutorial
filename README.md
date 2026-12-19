@@ -84,3 +84,9 @@
 ## 自动通知搜索引擎（IndexNow）
 
 `scripts/submit_indexnow.py` 和 `.github/workflows/indexnow.yml` 在主分支正式页面更新时，先核对站点公开的 IndexNow 验证文件及 Sitemap，再仅通知参与 IndexNow 的搜索引擎本次新增、修改或移除的规范网址。验证文件为公开所有权标识，不能用于登录任何账户。可在 GitHub Actions 查看 HTTP 200（已接收）或 202（等待验证）；被接受不等于已收录。没有新变化时不会重复提交。Google 与百度仍通过各自的站长平台和 Sitemap 处理，不由 IndexNow 代替。失败时应检查部署、配额或验证状态后再处理。
+
+## 账号专题目录
+
+- `articles/gmail/` 整理 Gmail 邮箱和 Google 账号的注册、收信、恢复与安全教程。
+- `articles/apple-id/` 整理 Apple ID / Apple Account 创建、App Store 地区、验证码、下载更新及故障排查。
+- 首页保留直达原教程的入口，专题页仅作为额外浏览入口。相关专题和实际收录文章之间使用静态链接，并同步维护目录数据与 sitemap。

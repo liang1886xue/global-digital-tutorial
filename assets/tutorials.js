@@ -70,7 +70,10 @@ window.TUTORIALS = [
       "Google两步验证旧手机丢失",
       "谷歌账号换手机登录失败",
       "Gmail验证器丢了",
-      "Google备用验证码"
+      "Google备用验证码",
+      "Google 验证器换手机",
+      "谷歌两步验证手机丢了",
+      "Google 账号收不到验证码"
     ],
     "url": "/articles/google-account-2step-lost-phone/"
   },
@@ -85,7 +88,11 @@ window.TUTORIALS = [
       "苹果账号受信任号码丢失",
       "Apple ID换手机号验证",
       "苹果账号恢复等待",
-      "Apple Account双重认证"
+      "Apple Account双重认证",
+      "苹果 ID 收不到验证码",
+      "Apple ID 旧号码停用",
+      "Apple ID 受信任号码",
+      "苹果账号恢复"
     ],
     "url": "/articles/apple-account-verification-code-lost-number/"
   },
@@ -797,7 +804,9 @@ window.TUTORIALS = [
       "苹果手机找不到软件",
       "图标不见了",
       "App资源库",
-      "隐藏的App"
+      "隐藏的App",
+      "iPhone 找不到已安装软件",
+      "苹果手机找不到应用图标"
     ],
     "category": "software",
     "date": "2026-12-17",
@@ -813,7 +822,10 @@ window.TUTORIALS = [
       "Google找回用户名",
       "Gmail忘记邮箱地址",
       "谷歌账号找回手机号",
-      "Google忘记用户名"
+      "Google忘记用户名",
+      "谷歌邮箱忘记地址",
+      "Gmail 忘了账号",
+      "Gmail 忘记用户名"
     ],
     "category": "accounts",
     "date": "2026-12-19",
@@ -886,7 +898,9 @@ window.TUTORIALS = [
     "keywords": [
       "苹果手机更新软件",
       "App Store手动更新",
-      "更新按钮不见了"
+      "更新按钮不见了",
+      "iPhone 单独更新软件",
+      "苹果手机 App 更新"
     ],
     "category": "software",
     "date": "2026-12-17",
@@ -921,7 +935,11 @@ window.TUTORIALS = [
       "Gmail 手机号无法验证",
       "Google 验证码收不到",
       "Gmail 用户名被占用",
-      "Gmail 账号恢复"
+      "Gmail 账号恢复",
+      "谷歌邮箱怎么注册",
+      "Gmail 邮箱注册登录",
+      "Google 邮箱注册教程",
+      "Gmail 手机验证失败"
     ],
     "url": "/articles/gmail-signup-login/"
   },
@@ -983,7 +1001,10 @@ window.TUTORIALS = [
     "keywords": [
       "Gmail收不到邮件",
       "谷歌邮箱收不到验证码",
-      "邮箱同步"
+      "邮箱同步",
+      "Gmail 邮件收不到",
+      "谷歌邮箱收不到邮件",
+      "Gmail 邮件不显示"
     ],
     "url": "/articles/gmail-missing-mail/"
   },
@@ -997,7 +1018,10 @@ window.TUTORIALS = [
       "App Store 无法下载",
       "App Store 无法更新",
       "苹果软件下载卡住",
-      "App Store 付款验证"
+      "App Store 付款验证",
+      "App Store 下载不了",
+      "苹果商店下载卡住",
+      "App Store 等待中"
     ],
     "url": "/articles/app-store-download-fix/"
   },
@@ -1159,7 +1183,11 @@ window.TUTORIALS = [
       "Apple ID注册",
       "Apple双重认证",
       "Apple账户安全",
-      "受信任设备"
+      "受信任设备",
+      "苹果 ID 注册",
+      "苹果账号怎么注册",
+      "Apple ID 怎么注册",
+      "Apple Account 注册"
     ],
     "url": "/articles/apple-account-create-security/"
   },
@@ -1576,7 +1604,10 @@ window.TUTORIALS = [
       "Apple ID 创建",
       "Apple Account 注册",
       "Apple ID 国家或地区",
-      "Apple ID 安全"
+      "Apple ID 安全",
+      "海外 Apple ID 注册",
+      "外区 Apple ID 创建",
+      "海外苹果账号注册"
     ],
     "url": "/articles/apple-overseas-account-create/"
   },
@@ -1593,7 +1624,10 @@ window.TUTORIALS = [
       "iPhone地区设置",
       "App Store怎么切换国家",
       "苹果商店切换地区失败",
-      "Apple Account国家地区设置"
+      "Apple Account国家地区设置",
+      "App Store 地区怎么切换",
+      "Apple ID 更改国家或地区",
+      "苹果商店切换地区"
     ],
     "url": "/articles/apple-appstore-change-region/"
   },
@@ -2548,5 +2582,39 @@ window.TUTORIALS = [
       "Telegram 申请加入没反应"
     ],
     "url": "/articles/telegram-invite-link-not-working/"
+  },
+  {
+    "title": "Gmail 邮箱教程大全：注册、登录、验证码与账号恢复",
+    "description": "Gmail、谷歌邮箱与 Google 账号完整教程目录，按注册登录、手机验证、收不到邮件、忘记邮箱地址、两步验证和账号恢复快速找到具体操作。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "专题指南",
+    "keywords": [
+      "Gmail 教程",
+      "Gmail 邮箱教程",
+      "谷歌邮箱教程",
+      "谷歌 Gmail 教程",
+      "Google 账号教程",
+      "Gmail 使用指南",
+      "Google 邮箱教程"
+    ],
+    "url": "/articles/gmail/"
+  },
+  {
+    "title": "Apple ID 教程大全：苹果账号、App Store 地区与账号恢复",
+    "description": "Apple ID（Apple Account）与 iPhone App Store 教程目录，覆盖苹果账号创建、国家或地区切换、双重验证、旧号码恢复、应用下载和更新故障。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "专题指南",
+    "keywords": [
+      "Apple ID 教程",
+      "苹果 ID 教程",
+      "苹果账号教程",
+      "Apple Account 教程",
+      "App Store 教程",
+      "苹果账户指南",
+      "Apple ID 使用指南"
+    ],
+    "url": "/articles/apple-id/"
   }
 ];
