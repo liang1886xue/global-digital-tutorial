@@ -1,0 +1,601 @@
+{
+  "sourceCount": 82,
+  "originalGuidePages": 52,
+  "mappedSources": 82,
+  "notes": "Topics were independently rewritten, merged when duplicative, and replaced with safety-oriented guidance where the original topic directed users toward unauthorized content or high-risk practices. Source files are reference material only and must not be included in the production deployment. Existing primary download, registration and invite-link pages are retained.",
+  "mapping": [
+    {
+      "source": "2023-08-26-pay-bot-en.md",
+      "targets": [
+        "/articles/telegram/telegram-paid-channel/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-08-26-telegram-begain.md",
+      "targets": [
+        "/articles/telegram/telegram-begain/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-09-01-telegram-mb.md",
+      "targets": [
+        "/articles/telegram/telegram-mb/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-09-11-telegram-desktop.md",
+      "targets": [
+        "/articles/telegram/telegram-desktop/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-09-13-telegram-start.md",
+      "targets": [
+        "/articles/telegram/telegram-start/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-09-15-pay-bot-cn.md",
+      "targets": [
+        "/articles/telegram/telegram-paid-channel/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-09-23-telegram-deive-code.md",
+      "targets": [
+        "/articles/telegram/telegram-deive-code/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-09-25-telegram-android.md",
+      "targets": [
+        "/articles/telegram/telegram-android/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-10-14-telegram-account.md",
+      "targets": [
+        "/articles/telegram/telegram-account/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-10-16-telegram-search.md",
+      "targets": [
+        "/articles/telegram/telegram-search/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-10-17-telegram-group-spc.md",
+      "targets": [
+        "/articles/telegram/telegram-group-spc/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-10-19-telegram-apk.md",
+      "targets": [
+        "/articles/telegram/telegram-apk/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-06-telegram-bot.md",
+      "targets": [
+        "/articles/telegram/telegram-bot/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-06-telegram-premium.md",
+      "targets": [
+        "/articles/telegram/telegram-premium/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-08-telegram-luo.md",
+      "targets": [
+        "/articles/telegram/telegram-scam/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-11-09-telegram-ios.md",
+      "targets": [
+        "/articles/telegram/telegram-ios/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-12-telegram-cn.md",
+      "targets": [
+        "/articles/telegram/telegram-cn/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-12-telegram-group.md",
+      "targets": [
+        "/articles/telegram/telegram-group/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-13-telegram-not-join.md",
+      "targets": [
+        "/articles/telegram/telegram-not-join/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-14-telegram-account-buy.md",
+      "targets": [
+        "/articles/telegram/telegram-account-buy/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-14-telegram-add-friends.md",
+      "targets": [
+        "/articles/telegram/telegram-add-friends/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-14-telegram-scam.md",
+      "targets": [
+        "/articles/telegram/telegram-scam-guide/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-11-15-telegram-driver-bus.md",
+      "targets": [
+        "/articles/telegram/telegram-driver-bus/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-15-telegram-file.md",
+      "targets": [
+        "/articles/telegram/telegram-file/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-15-telegram-group-index.md",
+      "targets": [
+        "/articles/telegram/telegram-group-index/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-15-telegram-no-sms-code.md",
+      "targets": [
+        "/articles/telegram/telegram-no-sms-code/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-15-telegram-not-send-msg.md",
+      "targets": [
+        "/articles/telegram/telegram-not-send-msg/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-20-telegram-chat.md",
+      "targets": [
+        "/articles/telegram/telegram-group/",
+        "/articles/telegram/telegram-group-create/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-11-23-telegramx.md",
+      "targets": [
+        "/articles/telegram/telegramx/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2023-11-24-telegram-download.md",
+      "targets": [
+        "/articles/overseas-apps/telegram/download/",
+        "/articles/telegram/telegram-can-not-download/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2023-11-29-telegram-group-limit.md",
+      "targets": [
+        "/articles/telegram/telegram-group-limit/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-01-04-telegram-bot.md",
+      "targets": [
+        "/articles/telegram/telegram-bot/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-01-08-telegram-web.md",
+      "targets": [
+        "/articles/telegram/telegram-web/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-01-18-telegram-gsearch.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/",
+        "/articles/telegram/telegram-search-posts/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-01-26-telegram-how-to-play.md",
+      "targets": [
+        "/articles/telegram/telegram-begain/",
+        "/articles/telegram/telegram-resource-safety/",
+        "/articles/telegram/telegram-scam-guide/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-01-31-telegram-media-downloader.md",
+      "targets": [
+        "/articles/telegram/telegram-file/",
+        "/articles/telegram/telegram-protected-media/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-02-18-telegram-cn-version.md",
+      "targets": [
+        "/articles/telegram/telegram-cn/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-02-28-telegram-high-quality-group.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/",
+        "/articles/telegram/telegram-group-index/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-03-16-telegram-coins-group.md",
+      "targets": [
+        "/articles/telegram/telegram-transaction-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-03-27-telegram-guarantee.md",
+      "targets": [
+        "/articles/telegram/telegram-transaction-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-04-05-telegram-delete-account.md",
+      "targets": [
+        "/articles/telegram/telegram-delete-account/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-04-10-telegram-no-chinese.md",
+      "targets": [
+        "/articles/telegram/telegram-cn/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-04-10-telegram-sms-code-nan.md",
+      "targets": [
+        "/articles/telegram/telegram-no-sms-code/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-04-15-telegram-nan-send-msg.md",
+      "targets": [
+        "/articles/telegram/telegram-not-send-msg/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-04-23-telegram-qrcode.md",
+      "targets": [
+        "/articles/telegram/telegram-qrcode/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-04-26-telegram-email.md",
+      "targets": [
+        "/articles/telegram/telegram-email/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-05-12-telegram-safety-phone.md",
+      "targets": [
+        "/articles/telegram/telegram-safety-phone/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-05-17-telegram-logout.md",
+      "targets": [
+        "/articles/telegram/telegram-logout/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-05-23-telegram-permium-question.md",
+      "targets": [
+        "/articles/telegram/telegram-premium-question/",
+        "/articles/telegram/telegram-premium-payment/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-05-23-telegram-permium-usdt.md",
+      "targets": [
+        "/articles/telegram/telegram-premium-payment/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-05-30-telegram-cn-app.md",
+      "targets": [
+        "/articles/telegram/telegram-cn/",
+        "/articles/telegram/telegramx/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-06-02-telegram-dev.md",
+      "targets": [
+        "/articles/telegram/telegram-dev/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-06-07-telegram-require.md",
+      "targets": [
+        "/articles/telegram/telegram-group-create/",
+        "/articles/telegram/telegram-transaction-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-07-02-telegram-social-work-lib.md",
+      "targets": [
+        "/articles/telegram/telegram-data-leak/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-08-14-telegram-fans.md",
+      "targets": [
+        "/articles/telegram/telegram-channel-growth/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-08-16-telegram-account-stolen.md",
+      "targets": [
+        "/articles/telegram/telegram-account-stolen/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-08-18-telegram-mini-game.md",
+      "targets": [
+        "/articles/telegram/telegram-mini-game/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-08-20-telegram-has-no-sms-code.md",
+      "targets": [
+        "/articles/telegram/telegram-no-sms-code/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-09-18-telegram-can-not-download.md",
+      "targets": [
+        "/articles/telegram/telegram-can-not-download/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-10-14-haoyangmao.md",
+      "targets": [
+        "/articles/telegram/telegram-transaction-safety/",
+        "/articles/telegram/telegram-mini-game/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-11-29-telegram-tmp-account.md",
+      "targets": [
+        "/articles/telegram/telegram-must-phone-number/",
+        "/articles/telegram/telegram-account-buy/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-12-18-telegram-buy.md",
+      "targets": [
+        "/articles/telegram/telegram-account-buy/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2024-12-18-telegram-must-phone-number.md",
+      "targets": [
+        "/articles/telegram/telegram-must-phone-number/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-12-30-telegram-can-not-regist.md",
+      "targets": [
+        "/articles/telegram/telegram-can-not-regist/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2024-12-30-telegram-no-search.md",
+      "targets": [
+        "/articles/telegram/telegram-no-search/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2025-01-06-telegram-how-to-register.md",
+      "targets": [
+        "/articles/overseas-apps/telegram/register/",
+        "/articles/telegram/telegram-can-not-regist/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-02-25-telegram-how-to-search.md",
+      "targets": [
+        "/articles/telegram/telegram-search-posts/",
+        "/articles/telegram/telegram-search/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-06-09-telegram-api-id-and-api-hash.md",
+      "targets": [
+        "/articles/telegram/telegram-api-id-and-api-hash/"
+      ],
+      "disposition": "original-topic-guide"
+    },
+    {
+      "source": "2025-07-04-no-telegram-code.md",
+      "targets": [
+        "/articles/telegram/telegram-no-sms-code/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-07-04-telegram-no-search-gorup.md",
+      "targets": [
+        "/articles/telegram/telegram-no-search/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-07-07-telegram-send-device-code-to-other.md",
+      "targets": [
+        "/articles/telegram/telegram-deive-code/",
+        "/articles/telegram/telegram-no-sms-code/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-07-10-telegram-email-login-step.md",
+      "targets": [
+        "/articles/telegram/telegram-email/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-07-15-how-to-find-group-telegram.md",
+      "targets": [
+        "/articles/telegram/telegram-group/",
+        "/articles/telegram/telegram-no-search/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2025-07-20-why-telegram-so-fun.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/",
+        "/articles/telegram/telegram-scam-guide/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-10-telegram-200-visit-limit.md",
+      "targets": [
+        "/articles/telegram/telegram-group-limit/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-10-telegram-ready-made-account-buy.md",
+      "targets": [
+        "/articles/telegram/telegram-account-buy/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-10-telegram-super-index-bot-ai-resources.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-10-telegram-super-index-bot-fun-resources.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-10-telegram-super-index-bot-interest-communities.md",
+      "targets": [
+        "/articles/telegram/telegram-resource-safety/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-11-telegram-invite-link-not-working.md",
+      "targets": [
+        "/articles/telegram-invite-link-not-working/",
+        "/articles/telegram/telegram-group-limit/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-11-telegram-no-verification-code-2027.md",
+      "targets": [
+        "/articles/telegram/telegram-no-sms-code/",
+        "/articles/telegram/telegram-email/"
+      ],
+      "disposition": "consolidated-or-original-safe-rewrite"
+    },
+    {
+      "source": "2026-12-11-telegram-send-as-personal-profile.md",
+      "targets": [
+        "/articles/telegram/telegram-send-as-personal-profile/"
+      ],
+      "disposition": "original-topic-guide"
+    }
+  ]
+}
