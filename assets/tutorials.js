@@ -1,5 +1,10 @@
 // 教程目录数据：发布新教程时，在此数组中登记文章信息。
 window.TUTORIALS = [
+  {"title":"Telegram 兴趣群组怎么筛选？社群搜索与安全避坑指南","description":"学习通过公开来源筛选兴趣社群，识别诈骗和仿冒邀请链接风险。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram兴趣群","Telegram社群搜索","Telegram群组安全"],"url":"/articles/telegram/telegram-driver-bus/"},
+  {"title":"Telegram 无法给陌生人发消息？双向限制与 SpamBot 官方核查","description":"了解 Telegram 无法联系非联系人的常见原因，使用官方 SpamBot 查询限制状态。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram双向限制","Telegram无法发消息","SpamBot"],"url":"/articles/telegram/telegram-not-send-msg/"},
+  {"title":"Telegram 收不到验证码怎么办？短信、应用内代码与设备确认排查","description":"区分应用内登录代码、短信验证码和设备确认，逐项检查号码、设备与安全状态。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram收不到验证码","Telegram短信验证码","Telegram应用内代码"],"url":"/articles/telegram/telegram-no-sms-code/"},
+  {"title":"Telegram 群组导航与目录：如何筛选公开社群","description":"通过可信来源寻找 Telegram 公开群组，核对主题、群规和管理员。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram群组导航","Telegram群组目录","Telegram公开群"],"url":"/articles/telegram/telegram-group-index/"},
+  {"title":"Telegram 图片、视频和文件怎么下载？保存位置在哪里？","description":"介绍 Telegram 媒体下载、保存到相册和文件管理器查找方法。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram下载文件","Telegram保存图片","Telegram文件位置"],"url":"/articles/telegram/telegram-file/"},
   {"title":"Telegram 常见诈骗识别：假客服、验证码、投资与隐私勒索","description":"识别 Telegram 假客服、验证码收集、投资返利和隐私勒索骗局。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram诈骗","Telegram假客服","Telegram防骗"],"url":"/articles/telegram/telegram-scam-guide/"},
   {"title":"Telegram 怎么添加好友？用户名、联系人和二维码方法","description":"通过公开用户名、已有聊天或个人二维码添加 Telegram 联系人。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram添加好友","Telegram二维码","Telegram用户名"],"url":"/articles/telegram/telegram-add-friends/"},
   {"title":"购买 Telegram 账号前的风险：账户归属、实名与安全检查","description":"了解购买或接手 Telegram 账号的控制权、隐私和平台规则风险。","category":"faq","date":"2026-12-19","readTime":"约 5 分钟","keywords":["Telegram账号购买风险","Telegram成品号","Telegram账号安全"],"url":"/articles/telegram/telegram-account-buy/"},
