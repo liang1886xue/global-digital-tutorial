@@ -51,6 +51,8 @@
     count.textContent=`共 ${shown.length} 篇教程`;
   }
   if (search) { search.disabled = false; search.addEventListener('input',render); }
-  drawFilters();drawPlatformFilters();render();
+  drawFilters();drawPlatformFilters();
+  if (active !== 'all' || activePlatform !== 'all' || (search && search.value.trim()) ||
+      list.querySelectorAll('.article-card').length !== items.length) render();
   document.getElementById('year').textContent=new Date().getFullYear();
 })();

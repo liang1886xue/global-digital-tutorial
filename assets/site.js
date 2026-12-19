@@ -17,7 +17,11 @@
     <div class="article-card-foot"><span>${esc(item.readTime || '阅读时间以正文为准')}</span><a href="${esc(item.url)}">阅读教程 →</a></div>
   </article>`;
   if (latestGrid && tutorials.length) {
-    latestGrid.innerHTML = tutorials.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6).map(articleCard).join('');
+    const latest = tutorials.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+    const existing = [...latestGrid.querySelectorAll('.article-card h3 a')];
+    if (existing.length !== latest.length || existing.some((a,i)=>a.getAttribute('href') !== latest[i].url)) {
+      latestGrid.innerHTML = latest.map(articleCard).join('');
+    }
     latestEmpty.hidden = true;
   }
   function filterCards() {

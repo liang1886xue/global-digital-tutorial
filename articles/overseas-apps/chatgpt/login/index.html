@@ -20,7 +20,7 @@
 <h3>如果页面要求邮箱验证码，按这几步做</h3>
 <ol><li>先在 ChatGPT 登录页面输入原账户邮箱，并完成原本的登录方式。</li><li>看到“Check your email”“Enter code”或类似提示后，再打开注册时绑定的邮箱收件箱。</li><li>查找 OpenAI 发来的最新六位验证码邮件；检查垃圾邮件/垃圾箱，并确认没有把官方发件地址加入黑名单。</li><li>回到刚才的登录页面，输入最新验证码。验证码通常有时效，旧码或之前申请的验证码可能失效。</li><li>如果同时收到 ChatGPT 手机应用的登录批准通知，只在确实是本人发起登录时点“是我”；不是本人操作就拒绝。</li></ol>
 <p><strong>重要区别：</strong>邮箱登录验证码（OTP）是系统在特定登录情形下发出的额外验证；它不等同于每次注册都必须收到的注册验证邮件，也不等同于你自己设置的 MFA 验证器、短信或通行密钥。</p>
-<h3>收不到登录验证码怎么办</h3>
+<h3>收不到登录验证码怎么办</h3><p>先看页面要求哪一种验证：邮箱 OTP 使用注册邮箱，身份验证器代码则来自已经设置的验证器。若是更换设备后验证器不可用，请看<a href="/articles/chatgpt-mfa-lost-authenticator/">MFA 验证器丢失与账户恢复</a>。</p>
 <ul><li>确认查看的是 ChatGPT 账户绑定邮箱，而不是另一个常用邮箱。</li><li>检查垃圾邮件、垃圾箱、邮箱过滤器和被屏蔽发件人。</li><li>重新请求验证码后，只输入最新收到的那一封，不要反复使用旧码。</li><li>如果页面提供“Try with email”或其他验证方式，按页面选项操作。</li><li>仍然收不到时，查看 <a href="https://help.openai.com/en/articles/9889414-why-am-i-being-asked-to-verify-my-login" target="_blank" rel="noopener noreferrer">OpenAI 登录验证说明</a>，或联系 OpenAI 官方支持。</li></ul>
 <p>验证码只用于你本人当前发起的登录。任何网站客服、代注册人员或其他人都不应该向你索取验证码。</p><aside class="article-notice"><strong>大陆用户登录和使用前要知道：</strong>登录时使用注册账户原来的邮箱/Google/Apple 等方式。不是每次登录都需要邮箱验证码；如果 OpenAI 判定需要额外验证，页面可能要求去注册邮箱收取一次性验证码，或通过已登录的 ChatGPT 手机应用批准登录。<br><strong>关于 VPN/加速器：</strong>大陆网络环境可能出现无法连接或登录的情况，但 VPN/加速器不是官方服务资格，也不能保证持续可用。OpenAI 当前支持地区名单不包括中国大陆，从不支持地区访问可能导致账户被封禁或暂停。本文不提供绕过地区限制的配置方法；请先阅读<a href="https://help.openai.com/en/articles/7947663-chatgpt-and-openai-api-supported-countries-and-territories" target="_blank" rel="noopener noreferrer">官方支持地区说明</a>。</aside><h2 id="guide-section-1">验证循环和异常登录</h2><p>出现“Checking your browser”循环时，检查 Cookie（包括第三方 Cookie）和 JavaScript，再排除扩展程序、个人代理或 VPN 的干扰。公司或学校网络应先咨询管理员。出现可疑登录提示时，不要连续重复尝试，按页面提示等待并查看服务状态。<a href="https://help.openai.com/en/articles/7426629-why-cant-i-log-in-to-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI 登录排查指南</a>。</p>
 <h2 id="section-1">一、登录前先确认账户和登录入口</h2>
@@ -43,7 +43,7 @@
 <h3>收不到验证码或验证邮件</h3><p>确认邮箱地址或第三方账户正确，检查垃圾邮件、拦截规则和网络连接。重新发送后使用最新验证码或链接；验证码过期时不要反复输入旧码。</p>
 <h3>一直出现“Checking your browser”或 Cloudflare 验证循环</h3><p>先更新浏览器并开启 Cookie、JavaScript；暂时排除会拦截脚本的扩展程序，使用无痕窗口测试。若使用个人 VPN、代理或隐私工具，可暂时关闭后再试；公司或学校网络应联系管理员，不要擅自更改受管理设备配置。</p>
 <h3>提示可疑登录行为</h3><p>停止连续重复尝试，检查账户安全通知，确认是否为本人操作。按页面提示等待后再试，并在必要时更换浏览器或网络。若怀疑账户被盗，优先保护邮箱和账户凭据，再联系 OpenAI 官方支持。</p>
-<h3>登录后显示 Free 或看不到原有订阅</h3><p>先核对是否登录了购买订阅时使用的同一个 ChatGPT 账户。若通过 Apple 或 Google Play 购买，也检查对应商店账户和官方恢复购买说明；不要在未确认账户前再次购买，以免重复扣费。</p>
+<h3>登录后显示 Free 或看不到原有订阅</h3><p>先看 <a href="/articles/chatgpt-subscription-shows-free/">已扣费却显示 Free：苹果恢复购买、Google Play 和网页方案排查</a>。</p><p>先核对是否登录了购买订阅时使用的同一个 ChatGPT 账户。若通过 Apple 或 Google Play 购买，也检查对应商店账户和官方恢复购买说明；不要在未确认账户前再次购买，以免重复扣费。</p>
 <h3>怀疑是服务故障</h3><p>查看 <a href="https://status.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI 服务状态页</a>是否有登录或 ChatGPT 服务事件。若服务正常，再按本页逐项排查浏览器、网络和认证方式。</p>
 <h2 id="section-7">七、登录安全与截图说明</h2>
 <ul><li>只在 chatgpt.com、OpenAI 官方域名或官方应用中输入密码和验证码。</li><li>不要把一次性验证码、恢复码、密码或 API 密钥发给任何人，包括自称平台客服的人。</li><li>不要安装陌生人要求安装的远程控制软件，也不要共享屏幕展示密码或验证码。</li><li>怀疑账户异常时，先保护邮箱账户，再检查 ChatGPT 的安全设置和会话。</li></ul>
