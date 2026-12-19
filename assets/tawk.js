@@ -46,7 +46,9 @@
     url.searchParams.set('ms_topic', topic);
     a.href = url.href;
     if (!a.classList.contains('ms-go')) return;
-    a.textContent = '查看商品与服务 ↗';
+    if (a.textContent.trim() !== '点击进入商城购买') {
+      a.textContent = '查看商品与服务 ↗';
+    }
     const box = a.closest('.ms-promo');
     const footer = box && box.previousElementSibling;
     if (footer && footer.matches('article > footer')) footer.before(box);
