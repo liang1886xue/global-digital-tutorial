@@ -28,6 +28,9 @@ class LinkParser(HTMLParser):
         self.description_seen = False
         self.title_parts: list[str] = []
         self.description = ""
+        self.open_graph: dict[str, list[str]] = {}
+        self.h1_parts: list[str] = []
+        self.in_h1 = False
         self.h1_count = 0
         self.in_title = False
         self.canonicals: list[str] = []
@@ -59,6 +62,9 @@ class LinkParser(HTMLParser):
             self.in_title = True
         if tag == "h1":
             self.h1_count += 1
+            self.in_h1 = True
+        if tag == "meta" and attrs.get("property", "").startswith("og:"):
+            self.open_graph.setdefault(attrs["property"], []).append(attrs.get("content", "").strip())
         if tag == "meta" and attrs.get("name", "").lower() == "description":
             self.description = attrs.get("content", "").strip()
             self.description_seen = bool(self.description)
@@ -66,8 +72,12 @@ class LinkParser(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
+        if tag == "h1":
+            self.in_h1 = False
 
     def handle_data(self, data: str) -> None:
+        if self.in_h1:
+            self.h1_parts.append(data)
         if self.in_title:
             self.title_parts.append(data)
             if data.strip():
@@ -206,11 +216,43 @@ else:
                 errors.append("sitemap.xml: do not include the error page")
                 continue
             parser = LinkParser()
-            parser.feed(target.read_text(encoding="utf-8"))
+            source = target.read_text(encoding="utf-8")
+            parser.feed(source)
             if parser.canonicals != [url]:
                 errors.append(f"{relative}: canonical {parser.canonicals!r} must match sitemap URL {url}")
             if "noindex" in parser.robots_directives or "none" in parser.robots_directives:
                 errors.append(f"{relative}: noindex page must not appear in sitemap")
+            # Keep search and sharing metadata consistent with the public page.
+            for key in ("og:title", "og:description", "og:type", "og:url"):
+                values = parser.open_graph.get(key, [])
+                if len(values) != 1 or not values[0]:
+                    errors.append(f"{relative}: expected exactly one nonempty {key}")
+            if parser.open_graph.get("og:url") != [url]:
+                errors.append(f"{relative}: og:url must match sitemap URL {url}")
+            schemas = re.findall(
+                r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>',
+                source, flags=re.IGNORECASE | re.DOTALL,
+            )
+            def schema_nodes(value):
+                if isinstance(value, list):
+                    return [node for item in value for node in schema_nodes(item)]
+                if isinstance(value, dict):
+                    return schema_nodes(value["@graph"]) if "@graph" in value else [value]
+                raise ValueError("structured data must be an object or array")
+            nodes = []
+            for schema in schemas:
+                try:
+                    nodes.extend(schema_nodes(json.loads(schema)))
+                except (ValueError, TypeError) as exc:
+                    errors.append(f"{relative}: invalid JSON-LD ({exc})")
+            if not nodes:
+                errors.append(f"{relative}: missing structured data")
+            for node in nodes:
+                if node.get("@type") == "Article":
+                    if " ".join(str(node.get("headline", "")).split()) != " ".join("".join(parser.h1_parts).split()):
+                        errors.append(f"{relative}: Article headline differs from visible heading")
+                    if " ".join(str(node.get("description", "")).split()) != " ".join(parser.description.split()):
+                        errors.append(f"{relative}: Article description differs from meta description")
             for label, value, seen in (
                 ("title", "".join(parser.title_parts), sitemap_titles),
                 ("description", parser.description, sitemap_descriptions),
