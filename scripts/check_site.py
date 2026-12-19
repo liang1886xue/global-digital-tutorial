@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 import sys
 import re
+import json
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,6 +25,8 @@ class LinkParser(HTMLParser):
         self.images_without_alt: int = 0
         self.title_seen = False
         self.description_seen = False
+        self.title_parts: list[str] = []
+        self.description = ""
         self.h1_count = 0
         self.in_title = False
         self.canonicals: list[str] = []
@@ -52,15 +55,18 @@ class LinkParser(HTMLParser):
         if tag == "h1":
             self.h1_count += 1
         if tag == "meta" and attrs.get("name", "").lower() == "description":
-            self.description_seen = bool(attrs.get("content", "").strip())
+            self.description = attrs.get("content", "").strip()
+            self.description_seen = bool(self.description)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
             self.in_title = False
 
     def handle_data(self, data: str) -> None:
-        if self.in_title and data.strip():
-            self.title_seen = True
+        if self.in_title:
+            self.title_parts.append(data)
+            if data.strip():
+                self.title_seen = True
 
 
 def resolve_local(source: Path, raw_url: str) -> Path | None:
@@ -144,6 +150,8 @@ for app_dir in sorted(p for p in tutorial_root.iterdir() if p.is_dir()):
             errors.append(f"{source.relative_to(ROOT)}: missing link to {next_kind} guide")
 
 sitemap = ROOT / "sitemap.xml"
+sitemap_titles: dict[str, str] = {}
+sitemap_descriptions: dict[str, str] = {}
 if not sitemap.is_file():
     errors.append("sitemap.xml: missing")
 else:
@@ -180,6 +188,18 @@ else:
                 errors.append(f"{relative}: canonical {parser.canonicals!r} must match sitemap URL {url}")
             if "noindex" in parser.robots_directives or "none" in parser.robots_directives:
                 errors.append(f"{relative}: noindex page must not appear in sitemap")
+            for label, value, seen in (
+                ("title", "".join(parser.title_parts), sitemap_titles),
+                ("description", parser.description, sitemap_descriptions),
+            ):
+                normalized = " ".join(value.casefold().split())
+                if not normalized:
+                    errors.append(f"{relative}: missing sitemap page {label}")
+                    continue
+                if normalized in seen:
+                    errors.append(f"{relative}: duplicate {label} with {seen[normalized]}")
+                else:
+                    seen[normalized] = relative
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML ({exc})")
 
@@ -220,6 +240,34 @@ if sitemap.is_file():
                     errors.append(f"sitemap.xml: missing software guide URL {expected_url_path}")
     except ET.ParseError:
         pass
+# Internal search data must point to real, unique canonical article pages.
+catalog = ROOT / "assets" / "tutorials.js"
+try:
+    raw = catalog.read_text(encoding="utf-8")
+    match = re.search(r"window\.TUTORIALS\s*=\s*(\[.*\])\s*;\s*$", raw, re.DOTALL)
+    if match is None:
+        raise ValueError("expected JSON array assigned to window.TUTORIALS")
+    records = json.loads(match.group(1))
+    catalog_urls: set[str] = set()
+    for record in records:
+        url = record.get("url", "")
+        if not url.startswith("/articles/") or not url.endswith("/"):
+            errors.append(f"tutorials.js: expected canonical article URL: {url!r}")
+            continue
+        if url in catalog_urls:
+            errors.append(f"tutorials.js: duplicate article URL {url}")
+        catalog_urls.add(url)
+        target = resolve_local(ROOT / "index.html", url)
+        if target is None or not target.is_file():
+            errors.append(f"tutorials.js: target does not exist: {url}")
+        if not record.get("title", "").strip() or not record.get("description", "").strip():
+            errors.append(f"tutorials.js: missing title or description: {url}")
+        keywords = record.get("keywords", [])
+        if not isinstance(keywords, list) or not keywords or any(not isinstance(k, str) or not k.strip() for k in keywords):
+            errors.append(f"tutorials.js: missing valid site search keywords: {url}")
+except (OSError, ValueError, TypeError, AttributeError) as exc:
+    errors.append(f"tutorials.js: {exc}")
+
 not_found = ROOT / "404.html"
 if not not_found.is_file():
     errors.append("404.html: missing custom error page")

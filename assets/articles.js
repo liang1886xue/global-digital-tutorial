@@ -40,7 +40,8 @@
   }
   function render(){
     const q=(search ? search.value : '').trim().toLowerCase();
-    const shown=items.filter(item=>(active==='all'||item.category===active)&&(active!=='exchanges'||activePlatform==='all'||item.platform===activePlatform)&&(!q||[item.title,item.description,item.category,categorySearchNames[item.category],item.platform,platforms[item.platform],...(item.keywords||[])].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    const filtered=items.filter(item=>(active==='all'||item.category===active)&&(active!=='exchanges'||activePlatform==='all'||item.platform===activePlatform));
+    const shown=window.MS_TUTORIAL_SEARCH.rank(filtered,q,item=>[categorySearchNames[item.category],platforms[item.platform]].join(' '));
     list.innerHTML=shown.map(card).join('');
     empty.hidden=shown.length!==0;
     if(active==='exchanges'&&shown.length===0){empty.querySelector('h2').textContent='该平台教程正在整理中';empty.querySelector('p').textContent='我们会按平台整理官方规则、账户安全和功能使用指南。请以平台官方公告及当地适用规定为准。';}

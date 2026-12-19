@@ -26,7 +26,7 @@
 1. 复制 `templates/article-template.html`，新建 `articles/<英文短路径>/index.html`。
 2. 替换页面标题、摘要、分类、发布日期、更新时间、规范网址和正文。
 3. 将文章中的 `noindex,follow` 改为 `index,follow,max-image-preview:large`，仅在文章完成审核并准备公开收录时操作。
-4. 在 `assets/tutorials.js` 的 `window.TUTORIALS` 数组中添加文章对象，字段包括 `title`、`description`、`category`、`date`、`readTime`、`keywords` 和 `url`。
+4. 在 `assets/tutorials.js` 的 `window.TUTORIALS` JSON 数组中添加文章对象（使用双引号及合法 JSON，不要添加尾随逗号），字段包括 `title`、`description`、`category`、`date`、`readTime`、`keywords` 和 `url`。
 5. 在 `sitemap.xml` 中增加文章的规范网址，并更新 `lastmod`。
 6. 提交到 GitHub 的 `main` 分支，等待 Cloudflare Pages 部署完成后检查页面、链接和移动端显示。
 
@@ -67,7 +67,7 @@
 **重要：** 不得伪造第三方软件界面、编造操作截图或把概念示意图标注为真实页面截图。无法取得真实截图时，应使用明确标注的原创示意图，或暂不发布该步骤的配图。
 
 ## SEO 发布检查
-- 每篇文章使用唯一、准确的 `title` 和 `description`。
+- 每篇文章使用唯一、准确的 `title` 和 `description`。下载、注册、登录、具体报错和账号安全分别对应不同页面；使用符合页面真实内容的常用中文名称和长尾问题，不堆砌关键词。`assets/tutorials.js` 中的关键词用于站内搜索，不等同于搜索引擎排名，也不代表已有搜索量。
 - 每篇文章使用唯一规范网址（canonical），必须是 `https://misheng88.cn/` 下实际公开的最终网址，与 sitemap 一致；不得使用 Cloudflare Pages 临时域名或跳转地址。
 - 只对原创、完整、已核验的正式文章开放索引。
 - 检查 `https://misheng88.cn/robots.txt` 和 `/sitemap.xml` 是否可访问。

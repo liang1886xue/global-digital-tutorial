@@ -25,13 +25,13 @@
     const q = search.value.trim().toLowerCase();
     let shown = 0;
     cards.forEach(card => {
-      const haystack = (card.innerText + ' ' + (card.dataset.search || '')).toLowerCase();
-      const match = !q || haystack.includes(q);
+      const haystack = window.MS_TUTORIAL_SEARCH.normalize(card.innerText + ' ' + (card.dataset.search || ''));
+      const match = !q || haystack.includes(window.MS_TUTORIAL_SEARCH.normalize(q));
       card.hidden = !match;
       if (match) shown++;
     });
     if (empty) empty.hidden = shown !== 0;
-    const matches = q ? tutorials.filter(item => [item.title,item.description,item.category,...(item.keywords||[])].join(' ').toLowerCase().includes(q)) : [];
+    const matches = q ? window.MS_TUTORIAL_SEARCH.rank(tutorials, q, item => categoryNames[item.category] || '') : [];
     if (results) {
       results.innerHTML = matches.length ? `<p class="search-results-title">找到 ${matches.length} 篇教程</p>${matches.slice(0,5).map(articleCard).join('')}` : (q ? '<p class="search-no-results">暂时没有匹配的教程文章。你可以先从下方分类进入。</p>' : '');
       results.hidden = !q;
