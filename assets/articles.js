@@ -1,5 +1,7 @@
 (() => {
   const items = Array.isArray(window.TUTORIALS) ? window.TUTORIALS : [];
+  // Keep the pre-rendered directory usable if the search scripts cannot load.
+  if (!items.length || !window.MS_TUTORIAL_SEARCH) return;
   const names = {all:'全部教程',software:'海外软件教程',accounts:'账号注册指南',security:'账号安全',tools:'实用工具',faq:'常见问题',exchanges:'交易所教程'};
   const platforms = {all:'全部平台',okx:'OKX（欧易）',binance:'币安（Binance）',htx:'火币（HTX）',gateio:'Gate.io'};
   const categorySearchNames = {software:'海外软件教程 软件应用',accounts:'账号注册指南 注册账号',security:'账号安全 账户保护',tools:'实用工具 效率工具',faq:'常见问题 故障排查',exchanges:'交易所教程 数字资产平台'};
@@ -48,7 +50,7 @@
     else{empty.querySelector('h2').textContent='暂时还没有发布教程';empty.querySelector('p').textContent='我们正在整理原创、可验证、步骤清晰的教程内容，敬请期待。';}
     count.textContent=`共 ${shown.length} 篇教程`;
   }
-  if (search) search.addEventListener('input',render);
+  if (search) { search.disabled = false; search.addEventListener('input',render); }
   drawFilters();drawPlatformFilters();render();
   document.getElementById('year').textContent=new Date().getFullYear();
 })();

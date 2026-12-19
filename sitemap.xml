@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://misheng88.cn/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <loc>https://misheng88.cn/</loc><lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://misheng88.cn/articles/</loc>
+    <loc>https://misheng88.cn/articles/</loc><lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://misheng88.cn/articles/account-security-basics/</loc>
@@ -98,7 +97,7 @@
   <url><loc>https://misheng88.cn/articles/overseas-apps/google-maps/register/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://misheng88.cn/articles/overseas-apps/google-maps/login/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://misheng88.cn/articles/apple-overseas-account-create/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://misheng88.cn/articles/apple-appstore-change-region/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://misheng88.cn/articles/apple-appstore-change-region/</loc><lastmod>2026-12-19</lastmod></url>
   <url>
     <loc>https://misheng88.cn/articles/overseas-apps/ai/</loc>
     <lastmod>2026-12-19</lastmod>
@@ -205,9 +204,9 @@
   <url><loc>https://misheng88.cn/articles/gemini-first-chat/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://misheng88.cn/articles/gmail-missing-mail/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://misheng88.cn/articles/app-store-download-fix/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://misheng88.cn/articles/chatgpt-login-method/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://misheng88.cn/articles/chatgpt-login-method/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://misheng88.cn/articles/iphone-find-installed-app/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://misheng88.cn/articles/gmail-forgot-address/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://misheng88.cn/articles/gmail-forgot-address/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://misheng88.cn/articles/telegram-change-number/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://misheng88.cn/articles/tiktok-reset-password/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://misheng88.cn/articles/gemini-export-docs/</loc><lastmod>2026-12-17</lastmod></url>

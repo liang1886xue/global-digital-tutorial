@@ -14,6 +14,7 @@
 - `articles/<文章目录>/index.html`：每篇教程的独立页面
 - `assets/tutorials.js`：教程目录数据，首页和教程中心读取此文件
 - `assets/articles.js`：教程中心搜索与分类筛选
+- `scripts/render_catalog.py`：根据目录数据预生成教程中心和首页最新文章卡片，确保关闭 JavaScript 时也可直接访问文章
 - `assets/article.js`：文章目录自动生成、教程截图点击放大
 - `assets/images/`：教程真实截图与配图，按文章短路径分目录保存
 - `assets/style.css`：全站样式
@@ -28,7 +29,8 @@
 3. 将文章中的 `noindex,follow` 改为 `index,follow,max-image-preview:large`，仅在文章完成审核并准备公开收录时操作。
 4. 在 `assets/tutorials.js` 的 `window.TUTORIALS` JSON 数组中添加文章对象（使用双引号及合法 JSON，不要添加尾随逗号），字段包括 `title`、`description`、`category`、`date`、`readTime`、`keywords` 和 `url`。
 5. 在 `sitemap.xml` 中增加文章的规范网址，并更新 `lastmod`。
-6. 提交到 GitHub 的 `main` 分支，等待 Cloudflare Pages 部署完成后检查页面、链接和移动端显示。
+6. 运行 `python scripts/render_catalog.py` 更新静态文章目录，再运行 `python scripts/check_site.py` 检查。
+7. 提交到 GitHub 的 `main` 分支，等待 Cloudflare Pages 部署完成后检查页面、链接和移动端显示。
 
 ## 分类代码
 - `software`：海外软件教程
@@ -72,7 +74,7 @@
 - 只对原创、完整、已核验的正式文章开放索引。
 - 检查 `https://misheng88.cn/robots.txt` 和 `/sitemap.xml` 是否可访问。
 - 错误页面由 `404.html` 处理，保持 `noindex,follow` 且不加入 sitemap，避免不存在的网址返回首页内容。
-- 发布前运行 `python scripts/check_site.py`，自动检查地图、规范网址、索引规则、错误页和站内链接。
+- 发布前运行 `python scripts/render_catalog.py --check`，确保可抓取的文章目录与搜索数据一致；然后运行 `python scripts/check_site.py`，自动检查地图、规范网址、索引规则、错误页和站内链接。
 - 搜索引擎收录不保证即时发生，也不保证排名。
 - 文章引用第三方资料时应优先链接官方来源，并注明适用版本或日期。
 

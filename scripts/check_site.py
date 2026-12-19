@@ -22,6 +22,7 @@ class LinkParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
         self.anchors: list[str] = []
+        self.fragment_targets: set[str] = set()
         self.images_without_alt: int = 0
         self.title_seen = False
         self.description_seen = False
@@ -34,6 +35,10 @@ class LinkParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs) -> None:
         attrs = dict(attrs)
+        if attrs.get("id"):
+            self.fragment_targets.add(attrs["id"])
+        if tag == "a" and attrs.get("name"):
+            self.fragment_targets.add(attrs["name"])
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
             self.anchors.append(attrs["href"])
@@ -92,6 +97,7 @@ def resolve_local(source: Path, raw_url: str) -> Path | None:
     return target
 
 
+parsed_pages: dict[Path, LinkParser] = {}
 for page in sorted(ROOT.rglob("*.html")):
     if any(part.startswith(".") for part in page.relative_to(ROOT).parts):
         continue
@@ -104,6 +110,7 @@ for page in sorted(ROOT.rglob("*.html")):
     except (UnicodeDecodeError, OSError) as exc:
         errors.append(f"{page.relative_to(ROOT)}: cannot read HTML ({exc})")
         continue
+    parsed_pages[page.resolve()] = parser
     if not parser.title_seen:
         errors.append(f"{page.relative_to(ROOT)}: missing title")
     if not parser.description_seen:
@@ -119,6 +126,22 @@ for page in sorted(ROOT.rglob("*.html")):
         checked_links += 1
         if not target.is_file():
             errors.append(f"{page.relative_to(ROOT)}: broken local link/resource {raw!r}")
+
+# Check same-site section links, including legacy landing-page fragments.
+# Fragments on external sites or on non-HTML resources are not checked here.
+for page, parser in parsed_pages.items():
+    for href in parser.anchors:
+        parsed = urlparse(href)
+        if not parsed.fragment:
+            continue
+        if parsed.netloc:
+            if parsed.netloc not in {"misheng88.cn", "www.misheng88.cn"} or parsed.scheme not in {"https", "http", ""}:
+                continue
+            target = resolve_local(page, parsed.path or "/")
+        else:
+            target = resolve_local(page, href)
+        if target in parsed_pages and unquote(parsed.fragment) not in parsed_pages[target].fragment_targets:
+            errors.append(f"{page.relative_to(ROOT)}: missing section target {href!r}")
 
 # Ensure each software has the three expected guides and the reading path is connected.
 tutorial_root = ROOT / "articles" / "overseas-apps"
