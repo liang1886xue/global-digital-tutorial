@@ -26,6 +26,8 @@ class LinkParser(HTMLParser):
         self.description_seen = False
         self.h1_count = 0
         self.in_title = False
+        self.canonicals: list[str] = []
+        self.robots_directives: list[str] = []
 
     def handle_starttag(self, tag: str, attrs) -> None:
         attrs = dict(attrs)
@@ -38,6 +40,13 @@ class LinkParser(HTMLParser):
             key = "src" if tag in {"img", "script", "iframe", "source"} else "href"
             if attrs.get(key):
                 self.links.append(attrs[key])
+        if tag == "link" and "canonical" in attrs.get("rel", "").lower().split():
+            self.canonicals.append(attrs.get("href", "").strip())
+        if tag == "meta" and attrs.get("name", "").lower() == "robots":
+            self.robots_directives.extend(
+                directive.strip().lower()
+                for directive in attrs.get("content", "").split(",")
+            )
         if tag == "title":
             self.in_title = True
         if tag == "h1":
@@ -141,16 +150,36 @@ else:
     try:
         root = ET.parse(sitemap).getroot()
         for loc in root.findall(".//{*}loc"):
-            parsed = urlparse((loc.text or "").strip())
-            if parsed.netloc and parsed.netloc not in {"misheng88.cn", "www.misheng88.cn"}:
+            url = (loc.text or "").strip()
+            parsed = urlparse(url)
+            if parsed.scheme != "https" or parsed.netloc != "misheng88.cn" or parsed.params or parsed.query or parsed.fragment:
+                errors.append(f"sitemap.xml: expected canonical HTTPS URL on misheng88.cn: {url}")
                 continue
-            target = ROOT / unquote(parsed.path.lstrip("/"))
-            if parsed.path.endswith("/") or not parsed.path:
-                target = target / "index.html"
-            elif not target.suffix:
-                target = target / "index.html"
-            if not target.is_file():
-                errors.append(f"sitemap.xml: URL has no matching file: {loc.text}")
+            target = resolve_local(ROOT / "index.html", parsed.path or "/")
+            if target is None or not target.is_file():
+                errors.append(f"sitemap.xml: URL has no matching file: {url}")
+                continue
+            relative = target.relative_to(ROOT).as_posix()
+            if relative == "index.html":
+                expected_path = "/"
+            elif relative.endswith("/index.html"):
+                expected_path = "/" + relative.removesuffix("index.html")
+            elif relative.endswith(".html"):
+                expected_path = "/" + relative.removesuffix(".html")
+            else:
+                expected_path = "/" + relative
+            expected_url = "https://misheng88.cn" + expected_path
+            if url != expected_url:
+                errors.append(f"sitemap.xml: use final public URL {expected_url} instead of {url}")
+            if relative == "404.html":
+                errors.append("sitemap.xml: do not include the error page")
+                continue
+            parser = LinkParser()
+            parser.feed(target.read_text(encoding="utf-8"))
+            if parser.canonicals != [url]:
+                errors.append(f"{relative}: canonical {parser.canonicals!r} must match sitemap URL {url}")
+            if "noindex" in parser.robots_directives or "none" in parser.robots_directives:
+                errors.append(f"{relative}: noindex page must not appear in sitemap")
     except ET.ParseError as exc:
         errors.append(f"sitemap.xml: invalid XML ({exc})")
 
@@ -191,6 +220,14 @@ if sitemap.is_file():
                     errors.append(f"sitemap.xml: missing software guide URL {expected_url_path}")
     except ET.ParseError:
         pass
+not_found = ROOT / "404.html"
+if not not_found.is_file():
+    errors.append("404.html: missing custom error page")
+else:
+    parser = LinkParser()
+    parser.feed(not_found.read_text(encoding="utf-8"))
+    if "noindex" not in parser.robots_directives:
+        errors.append("404.html: missing noindex directive")
 robots = ROOT / "robots.txt"
 if robots.is_file() and "sitemap:" not in robots.read_text(encoding="utf-8").lower():
     errors.append("robots.txt: Sitemap directive missing")

@@ -68,9 +68,11 @@
 
 ## SEO 发布检查
 - 每篇文章使用唯一、准确的 `title` 和 `description`。
-- 每篇文章使用唯一规范网址（canonical）。
+- 每篇文章使用唯一规范网址（canonical），必须是 `https://misheng88.cn/` 下实际公开的最终网址，与 sitemap 一致；不得使用 Cloudflare Pages 临时域名或跳转地址。
 - 只对原创、完整、已核验的正式文章开放索引。
-- 检查 `https://global-digital-tutorial.pages.dev/robots.txt` 和 `/sitemap.xml` 是否可访问。
+- 检查 `https://misheng88.cn/robots.txt` 和 `/sitemap.xml` 是否可访问。
+- 错误页面由 `404.html` 处理，保持 `noindex,follow` 且不加入 sitemap，避免不存在的网址返回首页内容。
+- 发布前运行 `python scripts/check_site.py`，自动检查地图、规范网址、索引规则、错误页和站内链接。
 - 搜索引擎收录不保证即时发生，也不保证排名。
 - 文章引用第三方资料时应优先链接官方来源，并注明适用版本或日期。
 
