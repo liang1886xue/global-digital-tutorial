@@ -24,19 +24,20 @@
 /* Attribute store arrivals using fixed labels only. No storage or extra requests. */
 (function () {
   const channels = {
-    zhihu: ['zhihu.com'], xiaohongshu: ['xiaohongshu.com','xhslink.com'],
+    douyin: ['douyin.com'], zhihu: ['zhihu.com'], xiaohongshu: ['xiaohongshu.com','xhslink.com'],
     baidu: ['baidu.com'], google: ['google.com','google.com.hk','google.cn'],
     bing: ['bing.com']
   };
   let host = '';
   try { host = new URL(document.referrer).hostname; } catch {}
   const query = new URLSearchParams(location.search);
-  const tag = query.get('utm_source') === 'xhs' ? 'xiaohongshu' : query.get('utm_source');
+  const raw = (query.get('utm_source') || '').trim().toLowerCase();
+  const tag = raw === 'xhs' ? 'xiaohongshu' : raw === 'dy' ? 'douyin' : raw;
   const source = Object.keys(channels).find(k => k === tag) ||
     Object.keys(channels).find(k => channels[k].some(h => host === h || host.endsWith('.' + h))) ||
     (host === location.hostname ? 'internal' : host ? 'other' : 'unknown');
   const topic = location.pathname === '/' ? 'home' :
-    ['gmail','iphone','chatgpt','telegram','gemini','tiktok','google'].find(k =>
+    ['app-store','apple','gmail','iphone','chatgpt','telegram','gemini','tiktok','google'].find(k =>
       location.pathname.split('/').some(part => part === k || part.startsWith(k + '-'))) || 'other';
   document.querySelectorAll('a.ms-shop[href], a.ms-go[href]').forEach(a => {
     const url = new URL(a.href);
