@@ -1,5 +1,39 @@
 window.TUTORIALS = [
   {
+    "title": "ChatGPT 怎么查看登录设备？退出陌生设备和全部会话",
+    "description": "查找 ChatGPT 当前登录设备和 Active sessions，识别陌生活跃会话，退出单台或全部设备，处理退出后仍显示及账户安全问题。",
+    "category": "security",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "ChatGPT查看登录设备",
+      "ChatGPT退出其他设备",
+      "ChatGPT退出所有设备",
+      "ChatGPT账号被盗",
+      "ChatGPT活跃会话",
+      "ChatGPT Active sessions",
+      "ChatGPT陌生登录"
+    ],
+    "url": "/articles/chatgpt-active-sessions/"
+  },
+  {
+    "title": "TikTok 账号安全检查：绑定邮箱手机、两步验证与陌生登录设备",
+    "description": "TikTok 怎么保护账号？进入安全检查，核对绑定邮箱和手机号、设置两步验证、查看并移除陌生设备，以及处理异常账号活动。",
+    "category": "security",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "TikTok账号安全检查",
+      "TikTok查看登录设备",
+      "TikTok移除陌生设备",
+      "TikTok两步验证设置",
+      "TikTok绑定邮箱手机号",
+      "TikTok Security Checkup",
+      "TikTok账号被盗"
+    ],
+    "url": "/articles/tiktok-account-security-checkup/"
+  },
+  {
     "title": "ChatGPT 已经付费却显示 Free 怎么办？Plus 订阅恢复与重复扣费排查",
     "description": "ChatGPT Plus 或 Pro 已扣费却显示 Free？按网页、苹果 App Store、Google Play 购买渠道确认原账号、恢复购买，避免再次付费。",
     "category": "faq",
@@ -10,7 +44,9 @@ window.TUTORIALS = [
       "ChatGPT会员没到账",
       "ChatGPT Plus已扣费",
       "ChatGPT恢复购买",
-      "ChatGPT订阅不到账"
+      "ChatGPT订阅不到账",
+      "ChatGPT Plus付款成功没开通",
+      "ChatGPT订阅恢复失败"
     ],
     "url": "/articles/chatgpt-subscription-shows-free/"
   },
@@ -25,7 +61,9 @@ window.TUTORIALS = [
       "ChatGPT换手机MFA",
       "ChatGPT两步验证无法登录",
       "OpenAI身份验证器",
-      "ChatGPT验证码验证器不见"
+      "ChatGPT验证码验证器不见",
+      "ChatGPT手机丢了验证器",
+      "ChatGPT MFA验证失败"
     ],
     "url": "/articles/chatgpt-mfa-lost-authenticator/"
   },
@@ -40,7 +78,10 @@ window.TUTORIALS = [
       "电报两步验证密码忘记",
       "Telegram Password密码",
       "Telegram恢复邮箱",
-      "Telegram重置两步验证"
+      "Telegram重置两步验证",
+      "纸飞机两步验证密码忘了",
+      "TG二级密码忘记",
+      "电报登录密码忘记"
     ],
     "url": "/articles/telegram-two-step-password-forgot/"
   },
@@ -55,7 +96,9 @@ window.TUTORIALS = [
       "TikTok第三方登录不见",
       "TikTok换手机登录原账号",
       "TikTok登录错号",
-      "TikTok找回原账号"
+      "TikTok找回原账号",
+      "TikTok换手机登录不上原账号",
+      "Tik Tok登录错账号"
     ],
     "url": "/articles/tiktok-old-login-method-unavailable/"
   },
@@ -790,7 +833,9 @@ window.TUTORIALS = [
       "Wrong authentication method",
       "ChatGPT Wrong authentication method",
       "ChatGPT邮箱已存在",
-      "ChatGPT登录后聊天记录不见"
+      "ChatGPT登录后聊天记录不见",
+      "ChatGPT登录错账号",
+      "ChatGPT换号聊天记录不见"
     ],
     "category": "faq",
     "date": "2026-12-19",
@@ -842,7 +887,9 @@ window.TUTORIALS = [
       "Telegram 换号聊天记录",
       "Telegram 旧手机号停用",
       "Telegram 目标号码已有账号",
-      "Telegram 换手机登录"
+      "Telegram 换手机登录",
+      "纸飞机换绑手机号",
+      "电报换手机号保留聊天记录"
     ],
     "category": "accounts",
     "date": "2026-12-20",
@@ -859,7 +906,9 @@ window.TUTORIALS = [
       "TikTok 邮箱验证码",
       "TikTok 手机号找回",
       "TikTok 登录不上",
-      "TikTok 第三方登录恢复"
+      "TikTok 第三方登录恢复",
+      "Tik Tok密码忘了",
+      "TikTok收不到重置密码验证码"
     ],
     "category": "accounts",
     "date": "2026-12-20",
@@ -953,7 +1002,10 @@ window.TUTORIALS = [
       "Telegram 收不到验证码",
       "电报验证码",
       "Telegram 应用内代码",
-      "Telegram 验证方式"
+      "Telegram 验证方式",
+      "TG收不到验证码",
+      "纸飞机收不到验证码",
+      "电报验证码发到旧手机"
     ],
     "url": "/articles/telegram-login-code/"
   },
@@ -970,7 +1022,9 @@ window.TUTORIALS = [
       "TikTok 一直转圈",
       "TikTok 视频加载不出来",
       "TikTok 缓存清理",
-      "TikTok 网络故障"
+      "TikTok 网络故障",
+      "Tik Tok打开黑屏",
+      "TikTok视频一直加载"
     ],
     "url": "/articles/tiktok-wont-open/"
   },
@@ -1236,17 +1290,20 @@ window.TUTORIALS = [
     "url": "/articles/chatgpt-download/"
   },
   {
-    "title": "ChatGPT 教程：下载、注册、登录与验证码排查",
-    "description": "从官方 App 与网页版入口开始，学习 iPhone、安卓和电脑版下载安装、账户注册、邮件验证、登录和密码找回。",
+    "title": "ChatGPT 教程：下载安装、注册登录、验证码与账号故障",
+    "description": "ChatGPT 中文专题：按设备下载、注册和登录，排查邮箱验证码、登录方式错误、验证器丢失、陌生设备及 Plus 订阅未到账。",
     "category": "software",
-    "date": "2026-12-08",
+    "date": "2026-12-20",
     "readTime": "专题指南",
     "keywords": [
       "OpenAI ChatGPT",
       "Chat GPT",
       "ChatGPT",
       "ChatGPT 教程",
-      "ChatGPT 使用指南"
+      "ChatGPT 使用指南",
+      "ChatGPT中文教程",
+      "Chat GPT教程",
+      "ChatGPT账号教程"
     ],
     "url": "/articles/overseas-apps/chatgpt/"
   },
@@ -1294,10 +1351,10 @@ window.TUTORIALS = [
     "url": "/articles/overseas-apps/perplexity/"
   },
   {
-    "title": "Telegram（电报）教程：下载注册、验证码与群组设置",
-    "description": "从 Telegram 手机和电脑官方下载、手机号注册、登录验证码开始，继续学习中文设置、群组频道、机器人与账户隐私保护。",
+    "title": "Telegram（电报、纸飞机）教程：下载、注册、登录、群组与账号安全",
+    "description": "Telegram 电报（纸飞机）中文教程：手机下载、电脑登录、注册验证码、忘记两步验证密码、换号、群组频道及账号安全。",
     "category": "software",
-    "date": "2026-12-08",
+    "date": "2026-12-20",
     "readTime": "专题指南",
     "keywords": [
       "Telegram",
@@ -1306,7 +1363,10 @@ window.TUTORIALS = [
       "纸飞机",
       "Telegram（电报）",
       "Telegram（电报） 教程",
-      "Telegram（电报） 使用指南"
+      "Telegram（电报） 使用指南",
+      "纸飞机教程",
+      "TG教程",
+      "电报软件教程"
     ],
     "url": "/articles/overseas-apps/telegram/"
   },
@@ -1341,16 +1401,19 @@ window.TUTORIALS = [
     "url": "/articles/overseas-apps/instagram/"
   },
   {
-    "title": "TikTok 教程：官方 App 下载、注册账号及登录排查",
-    "description": "查找 TikTok 官方手机应用与网页版，了解地区上架情况、邮箱或手机号注册、设备验证、密码找回和加载异常排查。",
+    "title": "TikTok 教程：下载安装、注册登录、账号恢复及安全设置",
+    "description": "TikTok 中文教程目录：官方下载、邮箱手机号注册、登录验证、密码找回、原登录方式恢复、视频加载异常与安全检查。",
     "category": "software",
-    "date": "2026-12-08",
+    "date": "2026-12-20",
     "readTime": "专题指南",
     "keywords": [
       "Tik Tok",
       "TikTok",
       "TikTok 教程",
-      "TikTok 使用指南"
+      "TikTok 使用指南",
+      "Tik Tok教程",
+      "TikTok账号教程",
+      "国际版抖音教程"
     ],
     "url": "/articles/overseas-apps/tiktok/"
   },
