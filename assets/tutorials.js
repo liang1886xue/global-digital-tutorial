@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "App Store 怎么切换 Apple ID？只换购买账号，不退出 iCloud",
+    "description": "iPhone 和 iPad 如何只更换 App Store 的 Apple ID？区分媒体与购买项目和 iCloud 主账号，核对购买记录、订阅、地区资格及设备关联限制。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "App Store切换Apple ID",
+      "苹果商店怎么切换账号",
+      "不退出iCloud切换App Store",
+      "媒体与购买项目切换账号",
+      "App Store更新原账号",
+      "Apple账户关联设备90天"
+    ],
+    "url": "/articles/apple-appstore-switch-account/"
+  },
+  {
     "title": "ChatGPT 怎么更换绑定邮箱？旧 Gmail 停用前的账号邮箱修改教程",
     "description": "ChatGPT 原邮箱要更换时，核实新旧邮箱访问权限、网页端邮箱修改入口、第三方登录要求及更换后重新登录；旧邮箱无法访问时说明官方限制。",
     "category": "accounts",
