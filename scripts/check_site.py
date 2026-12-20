@@ -321,6 +321,37 @@ if sitemap.is_file():
                     errors.append(f"sitemap.xml: missing software guide URL {expected_url_path}")
     except ET.ParseError:
         pass
+# All public HTML pages must be in the sitemap and reachable through actual
+# static anchor links from the homepage (without waiting for client-side JS).
+from collections import deque
+home_page = (ROOT / "index.html").resolve()
+public_pages = {
+    page for page, parser in parsed_pages.items()
+    if not any(d in parser.robots_directives for d in ("noindex", "none"))
+}
+sitemap_pages = {
+    target for url in seen_urls
+    if (target := resolve_local(home_page, url)) in parsed_pages
+}
+for page in sorted(public_pages - sitemap_pages):
+    errors.append(f"{page.relative_to(ROOT)}: indexable HTML page missing from sitemap")
+depths = {home_page: 0}
+queue = deque([home_page])
+while queue:
+    page = queue.popleft()
+    if page not in parsed_pages:
+        continue
+    for href in parsed_pages[page].anchors:
+        target = resolve_local(page, href)
+        if target in parsed_pages and target not in depths:
+            depths[target] = depths[page] + 1
+            queue.append(target)
+for page in sorted(sitemap_pages - depths.keys()):
+    errors.append(f"{page.relative_to(ROOT)}: sitemap page unreachable from homepage via HTML links")
+if sitemap_pages:
+    max_depth = max((depths[page] for page in sitemap_pages if page in depths), default=0)
+    print(f"Discovery audit: {len(sitemap_pages)} sitemap pages; {len(sitemap_pages & depths.keys())} reachable; max click depth {max_depth}.")
+
 # Internal search data must point to real, unique canonical article pages.
 catalog = ROOT / "assets" / "tutorials.js"
 try:
