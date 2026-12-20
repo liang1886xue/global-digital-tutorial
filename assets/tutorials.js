@@ -1042,11 +1042,11 @@ window.TUTORIALS = [
     "url": "/articles/gmail-signup-login/"
   },
   {
-    "title": "Telegram 收不到验证码怎么办？先判断短信还是应用内代码",
-    "description": "验证码未收到时先检查仍在线的旧设备和号码，再按页面倒计时处理短信、登录代码或两步验证密码。",
+    "title": "Telegram 收不到验证码怎么办？电报登录验证方式排查",
+    "description": "Telegram 登录收不到验证码？先区分已登录设备的应用内代码、短信、两步验证密码和旧号码失效，按实际提示选择处理步骤。",
     "category": "faq",
-    "date": "2026-12-17",
-    "readTime": "约 2 分钟",
+    "date": "2026-12-20",
+    "readTime": "约 4 分钟",
     "keywords": [
       "Telegram 收不到验证码",
       "电报验证码",
@@ -1054,7 +1054,11 @@ window.TUTORIALS = [
       "Telegram 验证方式",
       "TG收不到验证码",
       "纸飞机收不到验证码",
-      "电报验证码发到旧手机"
+      "电报验证码发到旧手机",
+      "电报登录验证码收不到",
+      "Telegram 验证码发到其他设备",
+      "Telegram 尝试次数过多",
+      "Telegram 旧手机号失效"
     ],
     "url": "/articles/telegram-login-code/"
   },
@@ -1096,18 +1100,24 @@ window.TUTORIALS = [
     "url": "/articles/gemini-first-chat/"
   },
   {
-    "title": "Gmail 收不到邮件怎么办？垃圾邮件、归档和同步排查",
-    "description": "用测试邮件区分 Gmail 未送达、自动归档或手机不同步，检查网页收件箱和邮件搜索结果。",
+    "title": "Gmail 收不到邮件或验证码怎么办？谷歌邮箱收件故障排查",
+    "description": "Gmail 谷歌邮箱收不到邮件或验证码？从网页版搜索、垃圾邮件、过滤规则、转发、存储容量及手机同步逐项排查，判断是否真正未送达。",
     "category": "faq",
-    "date": "2026-12-17",
-    "readTime": "约 2 分钟",
+    "date": "2026-12-20",
+    "readTime": "约 4 分钟",
     "keywords": [
       "Gmail收不到邮件",
       "谷歌邮箱收不到验证码",
       "邮箱同步",
       "Gmail 邮件收不到",
       "谷歌邮箱收不到邮件",
-      "Gmail 邮件不显示"
+      "Gmail 邮件不显示",
+      "Gmail 收不到验证码",
+      "谷歌邮箱验证码收不到",
+      "Gmail 存储空间已满",
+      "Gmail 过滤规则",
+      "Gmail 邮件转发",
+      "Gmail 网页有邮件手机没有"
     ],
     "url": "/articles/gmail-missing-mail/"
   },
