@@ -876,18 +876,17 @@ window.TUTORIALS = [
     "url": "/articles/telegram-send-as-personal-profile/"
   },
   {
-    "title": "ChatGPT 提示登录方式不对，怎么找回原账号？",
-    "description": "ChatGPT 出现 Wrong authentication method、邮箱已存在或登录后对话消失时，核对原来的 Google、Apple、Microsoft 或邮箱登录方式，找回正确账号。",
+    "title": "ChatGPT 登录方式错误怎么办？Wrong authentication method 原账号找回",
+    "description": "ChatGPT 提示 Wrong authentication method、邮箱已存在或登录后聊天记录不见？核对 Google、Apple、Microsoft 或邮箱登录方式，处理换绑邮箱后登录异常。",
     "keywords": [
-      "ChatGPT登录失败",
-      "登录方式错误",
-      "Apple登录",
+      "ChatGPT登录方式错误",
       "Wrong authentication method",
-      "ChatGPT Wrong authentication method",
+      "ChatGPT登录失败",
       "ChatGPT邮箱已存在",
-      "ChatGPT登录后聊天记录不见",
       "ChatGPT登录错账号",
-      "ChatGPT换号聊天记录不见"
+      "ChatGPT换邮箱后无法登录",
+      "ChatGPT聊天记录不见",
+      "Apple隐藏邮箱ChatGPT"
     ],
     "category": "faq",
     "date": "2026-12-19",
@@ -911,18 +910,16 @@ window.TUTORIALS = [
     "url": "/articles/iphone-find-installed-app/"
   },
   {
-    "title": "忘了 Gmail 邮箱地址，只有手机号怎么找回？",
-    "description": "Gmail 忘记邮箱地址时，按原设备、绑定手机号或辅助邮箱与账号姓名查找 Google 用户名；分别处理多个结果、无匹配和忘记密码。",
+    "title": "Gmail 忘记邮箱地址怎么找回？用手机号或辅助邮箱找回 Google 账号",
+    "description": "忘记 Gmail 邮箱地址或 Google 用户名？从仍登录的手机、绑定手机号或辅助邮箱找回本人账号，处理找不到匹配地址、收不到验证码及忘记密码。",
     "keywords": [
-      "忘记谷歌邮箱",
-      "Gmail忘记账号",
-      "Google找回用户名",
       "Gmail忘记邮箱地址",
-      "谷歌账号找回手机号",
-      "Google忘记用户名",
-      "谷歌邮箱忘记地址",
-      "Gmail 忘了账号",
-      "Gmail 忘记用户名"
+      "谷歌邮箱忘记账号",
+      "Google找回用户名",
+      "手机号找回Gmail",
+      "Gmail找回邮箱地址",
+      "Google账号找回失败",
+      "Gmail收不到找回验证码"
     ],
     "category": "accounts",
     "date": "2026-12-19",
@@ -1727,22 +1724,19 @@ window.TUTORIALS = [
     "url": "/articles/apple-overseas-account-create/"
   },
   {
-    "title": "iPhone App Store 更改国家或地区教程：切换前检查与官方步骤",
-    "description": "iPhone App Store 怎么切换国家或地区？区分手机地区和 Apple Account 商店地区，检查余额、订阅与付款方式，并提供 iPhone 和网页官方操作入口。",
+    "title": "App Store 怎么切换国家或地区？Apple ID 更改地区与失败排查",
+    "description": "iPhone App Store 怎么更改国家或地区？区分手机地区、Apple ID 商店地区和媒体与购买项目，检查余额、订阅、家人共享及付款信息，并按官方步骤处理切换失败。",
     "category": "software",
     "date": "2026-12-19",
     "readTime": "约 7 分钟",
     "keywords": [
-      "App Store切换地区",
-      "Apple ID更改地区",
-      "苹果商店地区",
-      "iPhone地区设置",
       "App Store怎么切换国家",
-      "苹果商店切换地区失败",
-      "Apple Account国家地区设置",
-      "App Store 地区怎么切换",
-      "Apple ID 更改国家或地区",
-      "苹果商店切换地区"
+      "Apple ID更改地区",
+      "App Store地区切换失败",
+      "苹果商店国家地区设置",
+      "Apple Account更改国家或地区",
+      "iPhone App Store更改地区",
+      "媒体与购买项目地区"
     ],
     "url": "/articles/apple-appstore-change-region/"
   },
