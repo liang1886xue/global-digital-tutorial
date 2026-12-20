@@ -86,10 +86,10 @@ window.TUTORIALS = [
     "url": "/articles/tiktok-account-security-checkup/"
   },
   {
-    "title": "ChatGPT 已经付费却显示 Free 怎么办？Plus 订阅恢复与重复扣费排查",
-    "description": "ChatGPT Plus 或 Pro 已扣费却显示 Free？按网页、苹果 App Store、Google Play 购买渠道确认原账号、恢复购买，避免再次付费。",
+    "title": "ChatGPT Plus 已扣费却显示 Free？会员未到账、恢复购买与重复扣费排查",
+    "description": "ChatGPT Plus 或 Pro 付款后仍显示 Free？核对个人工作区、原登录账号和网页、App Store、Google Play 订阅，处理恢复购买、续费失败与重复扣费。",
     "category": "faq",
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "readTime": "约 5 分钟",
     "keywords": [
       "ChatGPT付费显示Free",
@@ -98,7 +98,12 @@ window.TUTORIALS = [
       "ChatGPT恢复购买",
       "ChatGPT订阅不到账",
       "ChatGPT Plus付款成功没开通",
-      "ChatGPT订阅恢复失败"
+      "ChatGPT订阅恢复失败",
+      "ChatGPT Plus 会员未到账",
+      "ChatGPT 付款后显示 Free",
+      "ChatGPT Apple 隐藏邮箱",
+      "ChatGPT 重复订阅",
+      "ChatGPT 续费失败"
     ],
     "url": "/articles/chatgpt-subscription-shows-free/"
   },
@@ -946,8 +951,8 @@ window.TUTORIALS = [
     "url": "/articles/telegram-change-number/"
   },
   {
-    "title": "TikTok 忘记密码，怎么用邮箱或手机号重置？",
-    "description": "TikTok 忘记密码或登录不上？区分邮箱、手机号、用户名和 Google/Apple 等第三方登录方式，排查无法接收验证码、旧设备仍在线和账号恢复。",
+    "title": "TikTok 忘记密码怎么找回？手机号、邮箱与重置验证码排查",
+    "description": "TikTok 忘记密码或登录不上？按已退出、仍在线、第三方登录和邮箱手机号失效的情况选择官方重置入口，排查验证码未收到和登录错账号。",
     "keywords": [
       "TikTok 忘记密码",
       "TikTok 重置密码",
@@ -957,7 +962,11 @@ window.TUTORIALS = [
       "TikTok 登录不上",
       "TikTok 第三方登录恢复",
       "Tik Tok密码忘了",
-      "TikTok收不到重置密码验证码"
+      "TikTok收不到重置密码验证码",
+      "TikTok 忘记密码怎么找回",
+      "TikTok 重置密码收不到验证码",
+      "TikTok 忘记邮箱",
+      "TikTok 旧手机仍登录"
     ],
     "category": "accounts",
     "date": "2026-12-20",
@@ -1122,11 +1131,11 @@ window.TUTORIALS = [
     "url": "/articles/gmail-missing-mail/"
   },
   {
-    "title": "App Store 无法下载或更新怎么办？等待中、付款验证与兼容性",
-    "description": "按下载等待中、付款验证和系统兼容性提示定位 App Store 无法安装或更新的原因。",
+    "title": "App Store 下载不了软件怎么办？iPhone 等待中、无法更新与验证排查",
+    "description": "iPhone App Store 下载不了软件或一直等待中？区分单个 App 和全店故障，检查存储、网络、付款验证、地区限制、iOS 兼容性与手动更新。",
     "category": "faq",
-    "date": "2026-12-17",
-    "readTime": "约 2 分钟",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
     "keywords": [
       "App Store 无法下载",
       "App Store 无法更新",
@@ -1134,7 +1143,12 @@ window.TUTORIALS = [
       "App Store 付款验证",
       "App Store 下载不了",
       "苹果商店下载卡住",
-      "App Store 等待中"
+      "App Store 等待中",
+      "App Store 下载不了软件",
+      "iPhone 下载一直等待中",
+      "苹果商店无法更新",
+      "App Store 验证付款方式",
+      "App Store 应用地区不可用"
     ],
     "url": "/articles/app-store-download-fix/"
   },
