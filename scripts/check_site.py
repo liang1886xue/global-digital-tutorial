@@ -86,9 +86,15 @@ class LinkParser(HTMLParser):
 
 def resolve_local(source: Path, raw_url: str) -> Path | None:
     parsed = urlparse(raw_url.strip())
-    if parsed.scheme.lower() in SKIP_SCHEMES or parsed.netloc:
+    # Absolute and protocol-relative same-site URLs are local references too.
+    if parsed.netloc:
+        if parsed.hostname not in {"misheng88.cn", "www.misheng88.cn"} or parsed.scheme.lower() not in {"", "http", "https"}:
+            return None
+        raw_path = unquote(parsed.path or "/")
+    elif parsed.scheme.lower() in SKIP_SCHEMES:
         return None
-    raw_path = unquote(parsed.path)
+    else:
+        raw_path = unquote(parsed.path)
     if not raw_path:
         return source
     target = (ROOT / raw_path.lstrip("/")) if raw_path.startswith("/") else (source.parent / raw_path)
@@ -183,6 +189,7 @@ for app_dir in sorted(p for p in tutorial_root.iterdir() if p.is_dir()):
             errors.append(f"{source.relative_to(ROOT)}: missing link to {next_kind} guide")
 
 sitemap = ROOT / "sitemap.xml"
+seen_urls: set[str] = set()
 sitemap_titles: dict[str, str] = {}
 sitemap_descriptions: dict[str, str] = {}
 if not sitemap.is_file():
@@ -322,6 +329,8 @@ try:
         if url in catalog_urls:
             errors.append(f"tutorials.js: duplicate article URL {url}")
         catalog_urls.add(url)
+        if "https://misheng88.cn" + url not in seen_urls:
+            errors.append(f"tutorials.js: article not listed in sitemap: {url}")
         target = resolve_local(ROOT / "index.html", url)
         if target is None or not target.is_file():
             errors.append(f"tutorials.js: target does not exist: {url}")

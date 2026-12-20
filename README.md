@@ -74,7 +74,7 @@
 - 只对原创、完整、已核验的正式文章开放索引。
 - 检查 `https://misheng88.cn/robots.txt` 和 `/sitemap.xml` 是否可访问。
 - 错误页面由 `404.html` 处理，保持 `noindex,follow` 且不加入 sitemap，避免不存在的网址返回首页内容。
-- 发布前运行 `python scripts/render_catalog.py --check`，确保可抓取的文章目录与搜索数据一致；然后运行 `python scripts/check_site.py`，自动检查地图、规范网址、索引规则、错误页和站内链接。
+- 发布前运行 `python scripts/render_catalog.py --check`，确保可抓取的文章目录与搜索数据一致；然后运行 `python scripts/check_site.py`，自动检查地图、规范网址、索引规则、错误页、站内相对与绝对链接，以及教程目录是否遗漏 Sitemap。
 - 搜索引擎收录不保证即时发生，也不保证排名。
 - 文章引用第三方资料时应优先链接官方来源，并注明适用版本或日期。
 

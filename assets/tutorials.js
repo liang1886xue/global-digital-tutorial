@@ -2170,17 +2170,18 @@ window.TUTORIALS = [
     "url": "/articles/overseas-apps/discord/login/"
   },
   {
-    "title": "X（原 Twitter）下载教程：iPhone、安卓与电脑网页版官方安装指南",
-    "description": "X（原 Twitter）官方下载教程，介绍 iPhone/iPad App Store、Android Google Play 和电脑网页版入口，包含开发者核验、iOS 要求、地区提示及安装故障排查。",
+    "title": "推特 Twitter（X）官网下载：苹果、安卓和电脑网页版安装教程",
+    "description": "推特 Twitter 改名 X 后在哪里下载？提供 iPhone App Store、安卓 Google Play 和 Windows/Mac 官网入口，区分找不到应用、安装失败与登录异常。",
     "category": "software",
     "date": "2026-12-09",
     "readTime": "约 6–8 分钟",
     "keywords": [
-      "X 下载",
-      "Twitter 下载",
-      "推特 下载",
-      "X（Twitter 推特） 下载",
       "推特下载",
+      "Twitter 官网下载",
+      "X 官方下载",
+      "推特苹果下载",
+      "Twitter 安卓下载",
+      "推特电脑版",
       "X 网页版"
     ],
     "url": "/articles/overseas-apps/x/download/"
@@ -2264,19 +2265,19 @@ window.TUTORIALS = [
     "url": "/articles/overseas-apps/signal/login/"
   },
   {
-    "title": "YouTube 下载教程：Windows 电脑网页版、苹果与安卓 App",
-    "description": "想找 YouTube 官网 Windows 电脑版入口？本教程区分 Windows 网页版或网页应用、Mac 网页版与 iPhone/Android 官方 App 安装，核对来源和常见问题。",
+    "title": "YouTube 官网下载：Windows 电脑版、iPhone 与安卓安装教程",
+    "description": "YouTube（油管）官网怎么下载 Windows 电脑版？直接访问官方网页版，或用 Chrome、Edge 创建桌面应用；附苹果、安卓官方下载入口及故障排查。",
     "category": "software",
     "date": "2026-12-09",
     "readTime": "约 6–8 分钟",
     "keywords": [
-      "YouTube 下载",
-      "油管 下载",
-      "YouTube（油管） 下载",
+      "YouTube 官网下载",
       "YouTube 官网 下载 Windows",
-      "YouTube 电脑版",
-      "YouTube 网页版",
-      "油管下载"
+      "YouTube 电脑版下载",
+      "YouTube Windows 网页版",
+      "油管电脑版",
+      "YouTube iPhone 下载",
+      "YouTube 安卓下载"
     ],
     "url": "/articles/overseas-apps/youtube/download/"
   },
