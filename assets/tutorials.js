@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "ChatGPT 登录后聊天记录不见了怎么办？历史对话找回与归档排查",
+    "description": "ChatGPT 换手机、重新登录后聊天记录消失？逐步检查账号与工作区、搜索历史、归档或锁定对话、临时聊天、服务故障和数据导出。",
+    "category": "faq",
+    "date": "2026-12-20",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "ChatGPT聊天记录不见了",
+      "ChatGPT历史记录消失",
+      "ChatGPT找回聊天记录",
+      "ChatGPT归档聊天在哪里",
+      "ChatGPT换手机聊天记录",
+      "ChatGPT历史记录恢复"
+    ],
+    "url": "/articles/chatgpt-missing-chat-history/"
+  },
+  {
     "title": "App Store 怎么切换 Apple ID？只换购买账号，不退出 iCloud",
     "description": "iPhone 和 iPad 如何只更换 App Store 的 Apple ID？区分媒体与购买项目和 iCloud 主账号，核对购买记录、订阅、地区资格及设备关联限制。",
     "category": "accounts",
