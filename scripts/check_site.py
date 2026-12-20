@@ -254,6 +254,15 @@ else:
                     errors.append(f"{relative}: invalid JSON-LD ({exc})")
             if not nodes:
                 errors.append(f"{relative}: missing structured data")
+            if relative == "index.html":
+                brand = "米盛 · 全球数字教程"
+                websites = [node for node in nodes if node.get("@type") == "WebSite"]
+                if len(websites) != 1 or websites[0].get("name") != brand or websites[0].get("url") != url:
+                    errors.append("index.html: expected one WebSite node with the canonical site name and URL")
+                if parser.open_graph.get("og:site_name") != [brand]:
+                    errors.append("index.html: og:site_name must match the preferred site name")
+                if not "".join(parser.title_parts).startswith(brand) or brand not in "".join(parser.h1_parts):
+                    errors.append("index.html: site name must appear in the title and visible h1")
             for node in nodes:
                 if node.get("@type") == "Article":
                     if " ".join(str(node.get("headline", "")).split()) != " ".join("".join(parser.h1_parts).split()):
