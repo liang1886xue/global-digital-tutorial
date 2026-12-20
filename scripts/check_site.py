@@ -240,6 +240,9 @@ else:
                 promo = re.findall(r'<a class="ms-go" href="https://haiwaizhanghao\.cn/[^"]*" target="_blank" rel="sponsored noopener noreferrer">访问商城：haiwaizhanghao\.cn</a>', main.group(1) if main else "")
                 if len(promo) != 1:
                     errors.append(f"{relative}: expected one visible, sponsored store link in article content")
+                support = '<a class="ms-customer" href="https://tawk.to/chat/6b223f0109ad0043b3f7f062/1k9usc7tq?layout=modern" target="_blank" rel="noopener noreferrer">在线客服</a>'
+                if not main or main.group(1).count(support) != 1:
+                    errors.append(f"{relative}: expected one public customer support link in article content")
             if parser.open_graph.get("og:url") != [url]:
                 errors.append(f"{relative}: og:url must match sitemap URL {url}")
             schemas = re.findall(

@@ -7,3 +7,7 @@
 .ms-promo a.ms-go:hover{background:#103f98}
 .main-nav a.ms-shop{color:#1656b7;font-weight:600;white-space:nowrap}
 @media(max-width:600px){.ms-promo{padding:16px}.ms-promo a.ms-go{width:100%;text-align:center;box-sizing:border-box}}
+.ms-promo .ms-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:100%}
+.ms-promo a.ms-customer{display:inline-block;padding:9px 18px;border:1px solid #155aca;border-radius:10px;color:#155aca;background:white;text-decoration:none;font-weight:600;text-align:center;box-sizing:border-box}
+.ms-promo a.ms-customer:hover,.ms-promo a.ms-customer:focus-visible{background:#e8f1ff;color:#103f98}
+@media(max-width:600px){.ms-promo .ms-actions{width:100%}.ms-promo a.ms-go,.ms-promo a.ms-customer{width:100%;text-align:center;box-sizing:border-box}}
