@@ -235,6 +235,11 @@ else:
                 values = parser.open_graph.get(key, [])
                 if len(values) != 1 or not values[0]:
                     errors.append(f"{relative}: expected exactly one nonempty {key}")
+            if parser.open_graph.get("og:type") == ["article"]:
+                main = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.IGNORECASE | re.DOTALL)
+                promo = re.findall(r'<a class="ms-go" href="https://haiwaizhanghao\.cn/[^"]*" target="_blank" rel="sponsored noopener noreferrer">访问商城：haiwaizhanghao\.cn</a>', main.group(1) if main else "")
+                if len(promo) != 1:
+                    errors.append(f"{relative}: expected one visible, sponsored store link in article content")
             if parser.open_graph.get("og:url") != [url]:
                 errors.append(f"{relative}: og:url must match sitemap URL {url}")
             schemas = re.findall(
