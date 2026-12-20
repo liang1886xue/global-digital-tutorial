@@ -1,0 +1,61 @@
+import unittest
+from unittest.mock import patch
+from pathlib import Path
+import tempfile
+import urllib.error
+import submit_indexnow as app
+
+URL = app.ORIGIN + "/articles/test/"
+PAGE = """<!doctype html><html><head><title>教程</title><meta name="description" content="说明"><meta name="robots" content="index,follow"><link rel="canonical" href="https://misheng88.cn/articles/test/"><script type="application/ld+json">{"name":"教程","@type":"Article"}</script></head><body><main><h1>教程</h1><p>新版操作步骤</p><a href="/articles/">相关教程</a></main><script src="/assets/tawk.js?v=new"></script></body></html>"""
+
+class PublicationTests(unittest.TestCase):
+    def digest(self, page):
+        return app.page_evidence(URL, page).digest()
+
+    def test_injected_cdn_scripts_and_whitespace_do_not_change_evidence(self):
+        modified = PAGE.replace("</body>", '<script src="/cdn-cgi/scripts/example.js"></script><script src="https://static.cloudflareinsights.com/beacon.js"></script></body>').replace("<h1>教程</h1>", "<h1>  教程  </h1>").replace('{"name":"教程","@type":"Article"}', '{ "@type": "Article", "name": "教程" }')
+        self.assertEqual(self.digest(PAGE), self.digest(modified))
+
+    def test_detects_stale_body_metadata_links_and_local_script(self):
+        for old,new in [("新版操作步骤","旧版操作步骤"),('content="说明"','content="旧摘要"'),('href="/articles/"','href="/wrong/"'),("v=new","v=old"),('"name":"教程"','"name":"旧教程"')]:
+            with self.subTest(old=old):
+                self.assertNotEqual(self.digest(PAGE), self.digest(PAGE.replace(old,new)))
+
+    def test_small_and_bulk_sample(self):
+        urls = [app.ORIGIN + f"/{i:03d}/" for i in range(157)]
+        self.assertEqual(app.verification_sample(urls[:4]), urls[:4])
+        sample = app.verification_sample(urls)
+        self.assertEqual(len(sample),8)
+        self.assertEqual((sample[0],sample[-1]),(urls[0],urls[-1]))
+
+    def test_unchanged_sitemap_does_not_allow_stale_article(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / app.public_to_repo(URL)
+            path.parent.mkdir(parents=True)
+            path.write_text(PAGE, encoding="utf-8")
+            xml = '<urlset><url><loc>' + URL + '</loc></url></urlset>'
+            expected = app.sitemap_entries(xml)
+            def response(url):
+                if url == app.KEY_URL: return app.KEY
+                if url.endswith("sitemap.xml"): return xml
+                return PAGE.replace("新版操作步骤","旧版操作步骤")
+            with patch.object(app, "ROOT", Path(directory)), patch.object(app, "fetch", side_effect=response):
+                with self.assertRaises(RuntimeError):
+                    app.wait_for_publication(expected,[URL],1)
+            def fresh(url):
+                if url == app.KEY_URL: return app.KEY
+                if url.endswith("sitemap.xml"): return xml
+                return PAGE
+            with patch.object(app, "ROOT", Path(directory)), patch.object(app, "fetch", side_effect=fresh):
+                app.wait_for_publication(expected,[URL],1)
+
+    def test_removed_url_must_be_gone_or_nonindexable(self):
+        with patch.object(app,"fetch",side_effect=urllib.error.HTTPError(URL,404,"Not Found",{},None)):
+            self.assertIsNone(app.verify_changed_page(URL,{}))
+        with patch.object(app,"fetch",return_value=PAGE):
+            self.assertIsNotNone(app.verify_changed_page(URL,{}))
+        with patch.object(app,"fetch",return_value=PAGE.replace("index,follow","noindex, follow")):
+            self.assertIsNone(app.verify_changed_page(URL,{}))
+
+if __name__ == "__main__":
+    unittest.main()

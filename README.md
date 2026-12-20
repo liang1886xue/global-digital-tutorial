@@ -90,3 +90,7 @@
 - `articles/gmail/` 整理 Gmail 邮箱和 Google 账号的注册、收信、恢复与安全教程。
 - `articles/apple-id/` 整理 Apple ID / Apple Account 创建、App Store 地区、验证码、下载更新及故障排查。
 - 首页保留直达原教程的入口，专题页仅作为额外浏览入口。相关专题和实际收录文章之间使用静态链接，并同步维护目录数据与 sitemap。
+
+## 自动提交校验
+- IndexNow 自动流程先比对线上所有权文件、Sitemap，再核验变更页面的实际静态 HTML（小批全部核验，大批均匀抽样八页、另含变更首页和所有移除网址）。仅验证成功才通知搜索引擎；HTTP 200 不代表已收录。
+- 页面签名比较标题、摘要、规范网址、结构化数据、正文、链接和站内脚本版本等，并忽略 CDN 注入的第三方脚本。通过 `python -m unittest discover -s scripts -p 'test_submit_indexnow.py'` 运行回归测试。

@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: '3.x'
       - name: Verify static pages before submission
-        run: python scripts/render_catalog.py --check && python scripts/check_site.py
+        run: python scripts/render_catalog.py --check && python scripts/check_site.py && python -m unittest discover -s scripts -p 'test_submit_indexnow.py'
       - name: Wait for live site and notify IndexNow
         env:
           PRIOR_HEAD: ${{ github.event.before }}

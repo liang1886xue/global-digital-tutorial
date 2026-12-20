@@ -24,3 +24,6 @@ jobs:
         run: python scripts/render_catalog.py --check
       - name: Validate pages, local links and sitemap
         run: python scripts/check_site.py
+
+      - name: Test publication verification and IndexNow safeguards
+        run: python -m unittest discover -s scripts -p 'test_submit_indexnow.py'

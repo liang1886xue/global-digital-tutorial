@@ -2,6 +2,9 @@
 """Notify IndexNow only about canonical site URLs changed in a publication."""
 from __future__ import annotations
 import argparse
+import hashlib
+from html.parser import HTMLParser
+from concurrent.futures import ThreadPoolExecutor
 import json
 import subprocess
 import time
@@ -9,7 +12,7 @@ import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 ROOT = Path(__file__).resolve().parents[1]
 HOST = "misheng88.cn"
@@ -51,15 +54,124 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=20) as response:
         return response.read().decode("utf-8")
 
-def wait_for_publication(expected, tries):
+class PageEvidence(HTMLParser):
+    """Compare crawler-visible HTML without relying on byte-identical CDN output."""
+    def __init__(self, url):
+        super().__init__(convert_charrefs=True)
+        self.url = url
+        self.base = url
+        self.parts = []
+        self.ignored = None
+        self.json_parts = None
+        self.canonical = ""
+        self.robots = ""
+
+    def handle_starttag(self, tag, attrs):
+        if self.ignored:
+            return
+        attrs = dict(attrs)
+        if tag in ("script", "style"):
+            self.ignored = tag
+            if tag == "script" and attrs.get("type", "").lower() == "application/ld+json":
+                self.json_parts = []
+            if tag == "script" and attrs.get("src"):
+                src = urljoin(self.base, attrs["src"])
+                if urlparse(src).netloc == HOST and urlparse(src).path.startswith("/assets/"):
+                    self.parts.append(("script", src))
+            return
+        if tag == "meta":
+            name = attrs.get("name", "").lower() or attrs.get("property", "").lower()
+            if name in {"description", "robots", "og:title", "og:description", "og:url", "og:type", "og:site_name"}:
+                content = attrs.get("content", "").strip()
+                self.parts.append(("meta", name, content))
+                if name == "robots":
+                    self.robots = content.lower()
+        if tag == "link" and attrs.get("href"):
+            rel = attrs.get("rel", "").lower().split()
+            href = urljoin(self.base, attrs["href"])
+            if "canonical" in rel:
+                self.canonical = href
+                self.parts.append(("canonical", href))
+            elif "stylesheet" in rel or "icon" in rel:
+                self.parts.append(("resource", " ".join(rel), href))
+        if tag == "a" and attrs.get("href"):
+            self.parts.append(("link", urljoin(self.base, attrs["href"]), attrs.get("rel", "")))
+        if tag == "img" and attrs.get("src"):
+            self.parts.append(("image", urljoin(self.base, attrs["src"]), attrs.get("alt", "")))
+
+    def handle_endtag(self, tag):
+        if tag != self.ignored:
+            return
+        if self.json_parts is not None:
+            self.parts.append(("schema", json.loads("".join(self.json_parts))))
+            self.json_parts = None
+        self.ignored = None
+
+    def handle_data(self, data):
+        if self.json_parts is not None:
+            self.json_parts.append(data)
+        elif not self.ignored:
+            clean = " ".join(data.split())
+            if clean:
+                self.parts.append(("text", clean))
+
+    def digest(self):
+        # Ignore whitespace around text nodes, but retain text, SEO data and destinations.
+        return hashlib.sha256(json.dumps(self.parts, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def page_evidence(url, html):
+    parser = PageEvidence(url)
+    parser.feed(html)
+    parser.close()
+    return parser
+
+
+def verification_sample(urls, cap=8):
+    """Check all small releases; distribute larger samples across canonical URLs."""
+    urls = sorted(set(urls))
+    if len(urls) <= cap:
+        return urls
+    return [urls[i * (len(urls) - 1) // (cap - 1)] for i in range(cap)]
+
+
+def verify_changed_page(url, expected):
+    try:
+        live = page_evidence(url, fetch(url))
+    except urllib.error.HTTPError as exc:
+        if url not in expected and exc.code in (404, 410):
+            return None
+        return f"{url}: HTTP {exc.code}"
+    if url not in expected:
+        if (live.canonical and live.canonical != url) or "noindex" in {d.strip() for d in live.robots.split(",")}:
+            return None
+        return f"{url}: removed URL is still indexable"
+    desired = page_evidence(url, (ROOT / public_to_repo(url)).read_text(encoding="utf-8"))
+    if live.canonical != url or live.digest() != desired.digest():
+        return f"{url}: public HTML does not match the new release"
+    return None
+
+
+def wait_for_publication(expected, urls, tries):
+    # Verify every URL for ordinary releases and eight representative pages in bulk.
+    # Include a changed homepage explicitly, and verify removed URLs independently.
+    removed = [url for url in urls if url not in expected]
+    sample = verification_sample([url for url in urls if url in expected])
+    sample = sorted(set(sample + removed + ([ORIGIN + "/"] if ORIGIN + "/" in urls else [])))
+    print(f"Verifying public HTML for {len(sample)} of {len(urls)} changed URLs.", flush=True)
     for attempt in range(1, tries + 1):
         try:
             key = fetch(KEY_URL).strip()
             live = sitemap_entries(fetch(ORIGIN + "/sitemap.xml"))
             if key == KEY and live == expected:
-                print("Public ownership key and current sitemap verified.", flush=True)
-                return
-            print(f"Waiting for Cloudflare Pages publication ({attempt}/{tries}).", flush=True)
+                with ThreadPoolExecutor(max_workers=4) as pool:
+                    failures = [result for result in pool.map(lambda url: verify_changed_page(url, expected), sample) if result]
+                if not failures:
+                    print("Public ownership key, current sitemap, and sampled changed HTML verified.", flush=True)
+                    return
+                print("Waiting for updated public page: " + failures[0], flush=True)
+            else:
+                print(f"Waiting for Cloudflare Pages publication ({attempt}/{tries}).", flush=True)
         except (OSError, ValueError, ET.ParseError) as exc:
             print(f"Waiting for live publication ({attempt}/{tries}): {exc}", flush=True)
         if attempt < tries:
@@ -106,7 +218,7 @@ def main():
         raise RuntimeError("The public IndexNow ownership file is missing.")
     # Give the deployment time to publish, then validate the actual site before sending.
     time.sleep(20)
-    wait_for_publication(after,args.tries)
+    wait_for_publication(after,urls,args.tries)
     for start in range(0,len(urls),10000):
         notify(urls[start:start+10000])
 
