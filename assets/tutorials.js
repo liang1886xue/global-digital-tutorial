@@ -1,5 +1,57 @@
 window.TUTORIALS = [
   {
+    "title": "ChatGPT 怎么更换绑定邮箱？旧 Gmail 停用前的账号邮箱修改教程",
+    "description": "ChatGPT 原邮箱要更换时，核实新旧邮箱访问权限、网页端邮箱修改入口、第三方登录要求及更换后重新登录；旧邮箱无法访问时说明官方限制。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "ChatGPT更换邮箱",
+      "ChatGPT修改绑定邮箱",
+      "ChatGPT换邮箱",
+      "ChatGPT邮箱停用",
+      "ChatGPT旧邮箱不能用",
+      "ChatGPT修改邮箱聊天记录",
+      "ChatGPT Google登录更换邮箱"
+    ],
+    "url": "/articles/chatgpt-change-email/"
+  },
+  {
+    "title": "Gmail 忘记密码怎么办？谷歌邮箱密码重置和账号恢复步骤",
+    "description": "Gmail 邮箱密码忘记、无法登录时，区分仍在线设备、旧密码和辅助邮箱手机号，按 Google 官方账号恢复入口处理，并避免重新注册错账号。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "Gmail忘记密码",
+      "谷歌邮箱忘记密码",
+      "Google账号密码找回",
+      "Gmail重置密码",
+      "Gmail密码忘了手机号",
+      "谷歌邮箱找回密码",
+      "Gmail账号恢复",
+      "Google无法确认此账号属于你"
+    ],
+    "url": "/articles/gmail-password-reset/"
+  },
+  {
+    "title": "Apple ID 忘记密码怎么办？iPhone 重设 Apple 账户密码与找回流程",
+    "description": "Apple ID 忘记密码时，区分仍登录的受信任 iPhone、Mac、受信任号码和账户恢复；提供真实 Apple 官方设置截图与官方入口。",
+    "category": "accounts",
+    "date": "2026-12-20",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "Apple ID忘记密码",
+      "苹果ID密码忘了",
+      "Apple账户重设密码",
+      "iPhone忘记Apple ID密码",
+      "苹果ID找回密码",
+      "Apple ID密码重置",
+      "iforgot苹果账号恢复"
+    ],
+    "url": "/articles/apple-id-password-reset/"
+  },
+  {
     "title": "ChatGPT 怎么查看登录设备？退出陌生设备和全部会话",
     "description": "查找 ChatGPT 当前登录设备和 Active sessions，识别陌生活跃会话，退出单台或全部设备，处理退出后仍显示及账户安全问题。",
     "category": "security",
