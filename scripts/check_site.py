@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 import sys
+import struct
 import re
 import json
 import xml.etree.ElementTree as ET
@@ -259,11 +260,34 @@ else:
                 websites = [node for node in nodes if node.get("@type") == "WebSite"]
                 if len(websites) != 1 or websites[0].get("name") != brand or websites[0].get("url") != url:
                     errors.append("index.html: expected one WebSite node with the canonical site name and URL")
+                organizations = [node for node in nodes if node.get("@type") == "Organization"]
+                if len(organizations) != 1:
+                    errors.append("index.html: expected one Organization node")
+                else:
+                    org = organizations[0]
+                    if org.get("name") != brand or org.get("url") != url or org.get("@id") != url + "#organization":
+                        errors.append("index.html: Organization identity must match canonical site")
+                    if websites and (org.get("alternateName") != websites[0].get("alternateName") or websites[0].get("publisher") != {"@id": org.get("@id")}):
+                        errors.append("index.html: Organization and WebSite identity are inconsistent")
+                    logo = org.get("logo", {})
+                    logo_path = ROOT / "assets" / "brand-logo.png"
+                    try:
+                        header = logo_path.read_bytes()[:24]
+                        if header[:16] != bytes.fromhex("89504e470d0a1a0a0000000d49484452"):
+                            raise ValueError("invalid PNG header")
+                        width, height = struct.unpack(">II", header[16:24])
+                        if min(width, height) < 112 or logo.get("url") != url + "assets/brand-logo.png" or (logo.get("width"), logo.get("height")) != (width, height):
+                            raise ValueError("logo URL or dimensions do not match the image")
+                    except (OSError, ValueError, struct.error, AttributeError) as exc:
+                        errors.append(f"index.html: invalid organization logo ({exc})")
                 if parser.open_graph.get("og:site_name") != [brand]:
                     errors.append("index.html: og:site_name must match the preferred site name")
                 if not "".join(parser.title_parts).startswith(brand) or brand not in "".join(parser.h1_parts):
                     errors.append("index.html: site name must appear in the title and visible h1")
             for node in nodes:
+                publisher = node.get("publisher", {})
+                if isinstance(publisher, dict) and publisher.get("name") == "全球数字教程网":
+                    errors.append(f"{relative}: legacy publisher name; use the canonical brand name")
                 if node.get("@type") == "Article":
                     if " ".join(str(node.get("headline", "")).split()) != " ".join("".join(parser.h1_parts).split()):
                         errors.append(f"{relative}: Article headline differs from visible heading")
