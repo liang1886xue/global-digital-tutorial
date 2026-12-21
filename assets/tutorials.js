@@ -1,5 +1,37 @@
 window.TUTORIALS = [
   {
+    "title": "Apple ID 被锁定、显示不活跃或停用怎么办？苹果账户官方恢复与 App Store 排查",
+    "description": "苹果 Apple 账户显示已锁定、不活跃、安全原因停用或媒体与购买项目停用？区分不同提示，了解重设密码、请求访问、官方重新激活及设备数据保护。",
+    "category": "faq",
+    "date": "2026-12-21",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "Apple ID被锁定",
+      "苹果账户不活跃",
+      "Apple ID停用",
+      "此Apple账户已锁定无法使用",
+      "媒体与购买项目账户被停用",
+      "苹果账号请求访问"
+    ],
+    "url": "/articles/apple-account-locked-disabled/"
+  },
+  {
+    "title": "Gmail 存储空间已满收不到邮件怎么办？谷歌邮箱清理容量与验证码恢复排查",
+    "description": "Gmail 提示 Google 存储空间不足、邮件退回或验证码收不到？查看 Gmail、Drive、Photos 共享容量，筛选大附件，安全释放空间并重新测试收信。",
+    "category": "faq",
+    "date": "2026-12-21",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "Gmail存储空间已满",
+      "谷歌邮箱容量满",
+      "Gmail收不到邮件空间不足",
+      "Gmail清理储存空间",
+      "Gmail大附件删除",
+      "谷歌邮箱收不到验证码"
+    ],
+    "url": "/articles/gmail-storage-full/"
+  },
+  {
     "title": "TikTok 草稿不见了怎么办？换手机、卸载重装和删除视频的区别",
     "description": "TikTok 草稿箱找不到、换手机草稿消失或卸载后草稿没了？区分未发布草稿与已删除视频，按原设备、原账号、手机相册及官方反馈逐步排查，了解重新安装风险。",
     "category": "faq",
