@@ -1,8 +1,9 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, MagicMock
 from pathlib import Path
 import tempfile
 import urllib.error
+from email.message import Message
 import submit_indexnow as app
 
 URL = app.ORIGIN + "/articles/test/"
@@ -35,19 +36,52 @@ class PublicationTests(unittest.TestCase):
             path.write_text(PAGE, encoding="utf-8")
             xml = '<urlset><url><loc>' + URL + '</loc></url></urlset>'
             expected = app.sitemap_entries(xml)
-            def response(url):
+            def response(url, **kwargs):
                 if url == app.KEY_URL: return app.KEY
                 if url.endswith("sitemap.xml"): return xml
                 return PAGE.replace("新版操作步骤","旧版操作步骤")
             with patch.object(app, "ROOT", Path(directory)), patch.object(app, "fetch", side_effect=response):
                 with self.assertRaises(RuntimeError):
                     app.wait_for_publication(expected,[URL],1)
-            def fresh(url):
+            def fresh(url, **kwargs):
                 if url == app.KEY_URL: return app.KEY
                 if url.endswith("sitemap.xml"): return xml
                 return PAGE
             with patch.object(app, "ROOT", Path(directory)), patch.object(app, "fetch", side_effect=fresh):
                 app.wait_for_publication(expected,[URL],1)
+
+    def test_fetch_rejects_redirect_exclusion_and_non_html(self):
+        for final, status, robots, content_type in [
+            (URL + "index.html", 200, "", "text/html"),
+            (URL, 203, "", "text/html"),
+            (URL, 200, "googlebot: noindex", "text/html"),
+            (URL, 200, "none", "text/html"),
+            (URL, 200, "", "text/plain"),
+        ]:
+            with self.subTest(final=final, status=status, robots=robots, content_type=content_type):
+                response = MagicMock()
+                response.status = status
+                response.geturl.return_value = final
+                response.headers = Message()
+                response.headers["Content-Type"] = content_type
+                if robots:
+                    response.headers["X-Robots-Tag"] = robots
+                response.__enter__.return_value = response
+                with patch.object(app.urllib.request, "urlopen", return_value=response):
+                    with self.assertRaises(ValueError):
+                        app.fetch(URL, require_indexable=True)
+
+    def test_fetch_accepts_indexable_canonical_html(self):
+        response = MagicMock()
+        response.status = 200
+        response.geturl.return_value = URL
+        response.headers = Message()
+        response.headers["Content-Type"] = "text/html; charset=utf-8"
+        response.headers["X-Robots-Tag"] = "index, follow"
+        response.read.return_value = PAGE.encode("utf-8")
+        response.__enter__.return_value = response
+        with patch.object(app.urllib.request, "urlopen", return_value=response):
+            self.assertEqual(app.fetch(URL, require_indexable=True), PAGE)
 
     def test_removed_url_must_be_gone_or_nonindexable(self):
         with patch.object(app,"fetch",side_effect=urllib.error.HTTPError(URL,404,"Not Found",{},None)):

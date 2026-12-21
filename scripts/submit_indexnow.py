@@ -6,6 +6,7 @@ import hashlib
 from html.parser import HTMLParser
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
 import subprocess
 import time
 import urllib.error
@@ -49,9 +50,19 @@ def changed_urls(before, after, changed_files):
                   if public_to_repo(u) in changed_files or before.get(u) != after.get(u)
                   or (u in before) != (u in after))
 
-def fetch(url):
+def fetch(url, *, require_indexable=False):
     req = urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "Misheng-IndexNow/1.0"})
     with urllib.request.urlopen(req, timeout=20) as response:
+        if require_indexable:
+            # A canonical HTML page must be directly reachable, not a redirected
+            # duplicate, and an HTTP-level robots directive must not block it.
+            if response.status != 200 or response.geturl() != url:
+                raise ValueError(f"{url}: expected HTTP 200 at the canonical URL, got {response.status} at {response.geturl()}")
+            robot_headers = ", ".join(response.headers.get_all("X-Robots-Tag", []))
+            if re.search(r"\b(?:noindex|none)\b", robot_headers, flags=re.IGNORECASE):
+                raise ValueError(f"{url}: X-Robots-Tag contains an indexing exclusion")
+            if response.headers.get_content_type() != "text/html":
+                raise ValueError(f"{url}: expected HTML content type")
         return response.read().decode("utf-8")
 
 class PageEvidence(HTMLParser):
@@ -137,7 +148,7 @@ def verification_sample(urls, cap=8):
 
 def verify_changed_page(url, expected):
     try:
-        live = page_evidence(url, fetch(url))
+        live = page_evidence(url, fetch(url, require_indexable=url in expected))
     except urllib.error.HTTPError as exc:
         if url not in expected and exc.code in (404, 410):
             return None
