@@ -264,7 +264,8 @@ else:
             if not nodes:
                 errors.append(f"{relative}: missing structured data")
             if relative == "index.html":
-                brand = "米盛 · 全球数字教程"
+                brand = "米盛教程"
+                publisher_name = "米盛 · 全球数字教程"
                 websites = [node for node in nodes if node.get("@type") == "WebSite"]
                 if len(websites) != 1 or websites[0].get("name") != brand or websites[0].get("url") != url:
                     errors.append("index.html: expected one WebSite node with the canonical site name and URL")
@@ -273,9 +274,9 @@ else:
                     errors.append("index.html: expected one Organization node")
                 else:
                     org = organizations[0]
-                    if org.get("name") != brand or org.get("url") != url or org.get("@id") != url + "#organization":
+                    if org.get("name") != publisher_name or org.get("url") != url or org.get("@id") != url + "#organization":
                         errors.append("index.html: Organization identity must match canonical site")
-                    if websites and (org.get("alternateName") != websites[0].get("alternateName") or websites[0].get("publisher") != {"@id": org.get("@id")}):
+                    if websites and (brand not in org.get("alternateName", []) or publisher_name not in websites[0].get("alternateName", []) or websites[0].get("publisher") != {"@id": org.get("@id")}):
                         errors.append("index.html: Organization and WebSite identity are inconsistent")
                     logo = org.get("logo", {})
                     logo_path = ROOT / "assets" / "brand-logo.png"
