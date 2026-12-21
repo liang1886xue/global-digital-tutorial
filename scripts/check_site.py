@@ -231,10 +231,14 @@ else:
             if "noindex" in parser.robots_directives or "none" in parser.robots_directives:
                 errors.append(f"{relative}: noindex page must not appear in sitemap")
             # Keep search and sharing metadata consistent with the public page.
-            for key in ("og:title", "og:description", "og:type", "og:url"):
+            for key in ("og:title", "og:description", "og:type", "og:url", "og:site_name"):
                 values = parser.open_graph.get(key, [])
                 if len(values) != 1 or not values[0]:
                     errors.append(f"{relative}: expected exactly one nonempty {key}")
+            if parser.open_graph.get("og:site_name") != ["米盛教程"]:
+                errors.append(f"{relative}: og:site_name must match the preferred site name")
+            if "米盛教程" not in "".join(parser.title_parts):
+                errors.append(f"{relative}: title missing preferred site name")
             if parser.open_graph.get("og:type") == ["article"]:
                 main = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.IGNORECASE | re.DOTALL)
                 promo = re.findall(r'<a class="ms-go" href="https://haiwaizhanghao\.cn/[^"]*" target="_blank" rel="sponsored noopener noreferrer">访问商城：haiwaizhanghao\.cn</a>', main.group(1) if main else "")
