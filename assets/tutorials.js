@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "TikTok 草稿不见了怎么办？换手机、卸载重装和删除视频的区别",
+    "description": "TikTok 草稿箱找不到、换手机草稿消失或卸载后草稿没了？区分未发布草稿与已删除视频，按原设备、原账号、手机相册及官方反馈逐步排查，了解重新安装风险。",
+    "category": "faq",
+    "date": "2026-12-21",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "TikTok草稿不见了",
+      "TikTok换手机草稿没有了",
+      "TikTok卸载重装草稿",
+      "TikTok草稿恢复",
+      "TikTok删除视频恢复",
+      "TikTok草稿箱在哪里"
+    ],
+    "url": "/articles/tiktok-drafts-missing/"
+  },
+  {
     "title": "App Store 以前下载过的软件怎么重新下载？iPhone 已购项目与隐藏购买记录排查",
     "description": "苹果手机换机或删除 App 后，怎样从 App Store 下载以前获取的应用？查看已购项目、完整购买记录、隐藏 App、原 Apple ID 与设备兼容性，避免重复付费和数据丢失。",
     "category": "faq",
