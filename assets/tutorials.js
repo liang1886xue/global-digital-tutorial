@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "Google 账号怎么更换恢复邮箱和手机号？Gmail 旧号码停用前的设置教程",
+    "description": "Gmail（Google 账号）如何添加或修改辅助邮箱、恢复电话？区分登录邮箱和两步验证号码，了解最长7天的安全缓冲期、旧号码停用前检查及无法登录时的官方恢复入口。",
+    "category": "security",
+    "date": "2026-12-21",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "Google账号更换手机号",
+      "Gmail修改恢复邮箱",
+      "谷歌账号辅助邮箱更换",
+      "Google恢复电话修改",
+      "Google账号旧手机号停用",
+      "Gmail恢复信息7天"
+    ],
+    "url": "/articles/google-account-recovery-info/"
+  },
+  {
     "title": "ChatGPT 登录后聊天记录不见了怎么办？历史对话找回与归档排查",
     "description": "ChatGPT 换手机、重新登录后聊天记录消失？逐步检查账号与工作区、搜索历史、归档或锁定对话、临时聊天、服务故障和数据导出。",
     "category": "faq",
