@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "App Store 以前下载过的软件怎么重新下载？iPhone 已购项目与隐藏购买记录排查",
+    "description": "苹果手机换机或删除 App 后，怎样从 App Store 下载以前获取的应用？查看已购项目、完整购买记录、隐藏 App、原 Apple ID 与设备兼容性，避免重复付费和数据丢失。",
+    "category": "faq",
+    "date": "2026-12-21",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "App Store以前下载过的软件",
+      "苹果已购项目重新下载",
+      "iPhone重新下载已购App",
+      "App Store购买记录找不到",
+      "隐藏的已购项目",
+      "苹果换手机重新下载软件"
+    ],
+    "url": "/articles/app-store-redownload-purchased-apps/"
+  },
+  {
     "title": "Google 账号怎么更换恢复邮箱和手机号？Gmail 旧号码停用前的设置教程",
     "description": "Gmail（Google 账号）如何添加或修改辅助邮箱、恢复电话？区分登录邮箱和两步验证号码，了解最长7天的安全缓冲期、旧号码停用前检查及无法登录时的官方恢复入口。",
     "category": "security",
