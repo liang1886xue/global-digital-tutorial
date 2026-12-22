@@ -21,6 +21,82 @@
   })();
 })();
 
+/* Shared storefront presentation: all tutorial articles, topic pages and homepage. */
+(function () {
+  if (window.__mishengStoreBannerLoaded) return;
+  window.__mishengStoreBannerLoaded = true;
+  function init() {
+    if (location.pathname !== '/' && !location.pathname.startsWith('/articles/')) return;
+    // A versioned stylesheet also covers older pages without an ad stylesheet.
+    const style = document.createElement('link');
+    style.rel = 'stylesheet';
+    style.href = '/assets/misheng-store.css?v=20261223-banner';
+    if (!document.querySelector('link[href="/assets/misheng-store.css?v=20261223-banner"]')) document.head.appendChild(style);
+    const isHome = location.pathname === '/';
+    const title = '米盛商城 | 海外App应用账号';
+    function render(box) {
+      let anchor = box.querySelector('a.ms-go[href], a[href*="haiwaizhanghao.cn"]');
+      const href = anchor ? anchor.href : 'https://haiwaizhanghao.cn/?utm_source=misheng88.cn&utm_medium=referral&utm_campaign=tutorials&utm_content=' + (isHome ? 'home' : 'article');
+      const url = new URL(href);
+      if (url.origin !== 'https://haiwaizhanghao.cn') return;
+      box.classList.add('ms-promo', 'ms-banner');
+      box.classList.toggle('ms-home', isHome);
+      box.setAttribute('role','region');
+      box.setAttribute('aria-label','米盛商城广告');
+      const logo = document.createElement('span');
+      logo.className = 'ms-banner-logo';
+      logo.setAttribute('aria-hidden','true');
+      const body = document.createElement('span');
+      body.className = 'ms-banner-body';
+      const label = document.createElement('strong');
+      label.className = 'ms-banner-title';
+      label.textContent = title;
+      const icons = document.createElement('span');
+      icons.className = 'ms-banner-icons';
+      icons.setAttribute('role','img');
+      icons.setAttribute('aria-label','App Store、Telegram、Google、Instagram、TikTok、ChatGPT、X、Facebook');
+      body.append(label, icons);
+      const button = document.createElement('a');
+      button.className = 'ms-go';
+      button.href = url.href;
+      button.target = '_blank';
+      button.rel = 'sponsored noopener noreferrer';
+      button.setAttribute('aria-label','了解详情 · 米盛商城（新窗口打开）');
+      button.textContent = '了解详情 ↗';
+      const ad = document.createElement('span');
+      ad.className = 'ms-banner-ad';
+      ad.textContent = '广告';
+      box.replaceChildren(logo,body,button,ad);
+    }
+    let boxes = [...document.querySelectorAll('.ms-promo')];
+    if (!boxes.length) {
+      const box = document.createElement('div');
+      const hero = isHome && document.querySelector('.hero');
+      const article = document.querySelector('article.article-main, .lesson article, main article:not(.article-card), article:not(.article-card)');
+      const h1 = document.querySelector('main h1, .page-title, h1');
+      const notice = article && article.querySelector('.article-notice');
+      if (hero) hero.after(box);
+      else if (notice && notice === article.firstElementChild) notice.after(box);
+      else if (article) {
+        const heading = article.querySelector('h1');
+        if (heading) heading.after(box); else article.prepend(box);
+      } else {
+        box.classList.add('ms-hub');
+        const section = h1 && h1.closest('section');
+        if (section) section.after(box);
+        else if (h1) h1.after(box);
+        else if (document.querySelector('main')) document.querySelector('main').prepend(box);
+        else return;
+      }
+      boxes = [box];
+    }
+    boxes.forEach(render);
+  }
+  // Scripts are loaded after page markup; use a readiness guard for new templates.
+  if (document.readyState === 'loading' && !document.body) document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+})();
+
 /* Attribute store arrivals using fixed labels only. No storage or extra requests. */
 (function () {
   const channels = {
@@ -46,8 +122,8 @@
     url.searchParams.set('ms_topic', topic);
     a.href = url.href;
     if (!a.classList.contains('ms-go')) return;
-    // Keep the destination domain visible after attribution parameters are added.
-    a.textContent = '访问商城：haiwaizhanghao.cn';
+    // Preserve the unified banner call to action after attribution parameters are added.
+    if (!a.closest('.ms-banner')) a.textContent = '了解详情 ↗';
     const box = a.closest('.ms-promo');
     const footer = box && box.previousElementSibling;
     if (footer && footer.matches('article > footer')) footer.before(box);
