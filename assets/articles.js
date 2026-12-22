@@ -47,10 +47,15 @@
     list.innerHTML=shown.map(card).join('');
     empty.hidden=shown.length!==0;
     if(active==='exchanges'&&shown.length===0){empty.querySelector('h2').textContent='该平台教程正在整理中';empty.querySelector('p').textContent='我们会按平台整理官方规则、账户安全和功能使用指南。请以平台官方公告及当地适用规定为准。';}
+    else if(q){empty.querySelector('h2').textContent='没有找到匹配的教程';empty.querySelector('p').textContent='试试更短的关键词，或切换到全部教程。';}
     else{empty.querySelector('h2').textContent='暂时还没有发布教程';empty.querySelector('p').textContent='我们正在整理原创、可验证、步骤清晰的教程内容，敬请期待。';}
     count.textContent=`共 ${shown.length} 篇教程`;
   }
-  if (search) { search.disabled = false; search.addEventListener('input',render); }
+  if (search) {
+    search.disabled = false;
+    if (params.has('q')) search.value = params.get('q').slice(0,200);
+    search.addEventListener('input',render);
+  }
   drawFilters();drawPlatformFilters();
   if (active !== 'all' || activePlatform !== 'all' || (search && search.value.trim()) ||
       list.querySelectorAll('.article-card').length !== items.length) render();
