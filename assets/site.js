@@ -2,7 +2,8 @@
   const tutorials = Array.isArray(window.TUTORIALS) ? window.TUTORIALS : [];
   const search = document.getElementById('site-search');
   const clear = document.getElementById('clear-search');
-  const cards = [...document.querySelectorAll('.category-card')];
+  const cards = [...document.querySelectorAll('.ms-direct-card, .category-card')];
+  const groups = [...document.querySelectorAll('.ms-app-group')];
   const empty = document.getElementById('empty-state');
   const status = document.getElementById('search-status');
   const results = document.getElementById('home-search-results');
@@ -25,22 +26,25 @@
     latestEmpty.hidden = true;
   }
   function filterCards() {
-    if (!search) return;
+    if (!search || !window.MS_TUTORIAL_SEARCH) return;
     const q = search.value.trim().toLowerCase();
     let shown = 0;
     cards.forEach(card => {
-      const haystack = window.MS_TUTORIAL_SEARCH.normalize(card.innerText + ' ' + (card.dataset.search || ''));
+      const haystack = window.MS_TUTORIAL_SEARCH.normalize(card.textContent + ' ' + (card.dataset.search || '') + ' ' + [...card.querySelectorAll('[aria-label]')].map(el=>el.getAttribute('aria-label')).join(' '));
       const match = !q || haystack.includes(window.MS_TUTORIAL_SEARCH.normalize(q));
       card.hidden = !match;
       if (match) shown++;
     });
+    // Preserve the browse directory as a fallback when no software matches the query.
+    if (q && !shown) cards.forEach(card => { card.hidden = false; });
+    groups.forEach(group => { group.hidden = !!q && shown > 0 && ![...group.querySelectorAll('.ms-direct-card')].some(card => !card.hidden); });
     if (empty) empty.hidden = shown !== 0;
     const matches = q ? window.MS_TUTORIAL_SEARCH.rank(tutorials, q, item => categoryNames[item.category] || '') : [];
     if (results) {
-      results.innerHTML = matches.length ? `<p class="search-results-title">找到 ${matches.length} 篇教程</p>${matches.slice(0,5).map(articleCard).join('')}` : (q ? '<p class="search-no-results">暂时没有匹配的教程文章。你可以先从下方分类进入。</p>' : '');
+      results.innerHTML = matches.length ? `<p class="search-results-title">找到 ${matches.length} 篇教程</p>${matches.slice(0,5).map(articleCard).join('')}${matches.length > 5 ? `<p><a class="text-link" href="/articles/?q=${encodeURIComponent(search.value.trim())}">查看全部 ${matches.length} 篇匹配教程 →</a></p>` : ''}` : (q ? '<p class="search-no-results">暂时没有匹配的教程文章。你可以先从下方分类进入。</p>' : '');
       results.hidden = !q;
     }
-    if (status) status.textContent = q ? `找到 ${shown} 个相关分类、${matches.length} 篇教程` : '输入关键词，搜索教程标题、分类和关键词';
+    if (status) status.textContent = q ? `找到 ${shown} 个相关软件、${matches.length} 篇教程` : '输入关键词，搜索软件名称和教程';
   }
   if (search) search.addEventListener('input', filterCards);
   if (clear && search) clear.addEventListener('click', () => { search.value=''; filterCards(); search.focus(); });
