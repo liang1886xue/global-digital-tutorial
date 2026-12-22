@@ -1383,8 +1383,8 @@ window.TUTORIALS = [
     "url": "/articles/okx-login-troubleshooting/"
   },
   {
-    "title": "Google 账号安全设置完整教程：安全检查、恢复方式与两步验证",
-    "description": "一步步检查 Google 账号安全状态，更新恢复邮箱和电话，启用两步验证或通行密钥，并检查已登录设备。",
+    "title": "Google 账号安全检查教程：异常登录、恢复方式与两步验证",
+    "description": "Google 谷歌账号出现异常登录怎么办？检查近期安全活动与已登录设备，更新恢复方式，启用两步验证，并排查 Gmail 陌生转发规则。",
     "category": "accounts",
     "date": "2026-12-08",
     "readTime": "约 8 分钟",
