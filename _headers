@@ -9,3 +9,9 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+/assets/tawk.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/misheng-store.css
+  Cache-Control: public, max-age=0, must-revalidate
