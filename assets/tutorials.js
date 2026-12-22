@@ -1432,16 +1432,20 @@ window.TUTORIALS = [
   },
   {
     "title": "Chrome 浏览器安全设置教程：安全浏览、下载检查与网站权限",
-    "description": "逐步检查 Chrome 安全浏览保护级别、下载风险提示、扩展程序和网站权限，降低钓鱼与恶意下载风险。",
+    "description": "检查 Chrome 安全浏览、下载风险、扩展程序及网站权限，了解 Windows 换 Mac 时如何迁移书签、密码和安全恢复登录。",
     "category": "software",
     "date": "2026-12-08",
-    "readTime": "约 7 分钟",
+    "readTime": "约 9 分钟",
     "keywords": [
       "Chrome安全设置",
       "Chrome安全浏览",
       "浏览器下载安全",
       "网站权限管理",
-      "Chrome扩展程序"
+      "Chrome扩展程序",
+      "Chrome 书签同步",
+      "Chrome 密码同步",
+      "Windows 换 Mac",
+      "换电脑浏览器数据迁移"
     ],
     "url": "/articles/chrome-safe-browsing-downloads/"
   },
