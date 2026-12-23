@@ -13,11 +13,21 @@ async function sign(message,key){const k=await crypto.subtle.importKey('raw',ENC
 const cookies=value=>COOKIE+'='+value+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+(value?14400:0);
 async function logged(request,c){const value=(request.headers.get('Cookie')||'').split(/;\s*/).find(x=>x.startsWith(COOKIE+'='))?.slice(COOKIE.length+1);if(!value)return false;const [expiry,nonce,signature,...extra]=value.split('.');if(extra.length||!/^\d{10,13}$/.test(expiry||'')||!/^\w{32}$/.test(nonce||'')||!/^\w{64}$/.test(signature||'')||Number(expiry)<=Date.now()||Number(expiry)>Date.now()+14400000)return false;return equal(signature,await sign(expiry+'.'+nonce,c.sessionKey))}
 async function github(env,path,method='GET',body){
- if(!env.CMS_GITHUB_TOKEN)failure('发布密钥尚未配置，请站长配置后重试。',503);
- const r=await fetch(REPO+path,{method,headers:{Authorization:'Bearer '+env.CMS_GITHUB_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Misheng-CMS',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,redirect:'error'});
- if(!r.ok){const e=new Error('GitHub 请求失败（'+r.status+'）；检查令牌权限或并发修改。');e.status=r.status===404?404:502;throw e}return r.json()
+ const token=typeof env.CMS_GITHUB_TOKEN==='string'?env.CMS_GITHUB_TOKEN.trim():'';
+ if(!token)failure('发布密钥尚未配置，请站长配置后重试。',503);
+ if(!/^(github_pat_|ghp_)[A-Za-z0-9_]+$/.test(token))failure('GitHub 发布令牌格式不正确，请确认 Cloudflare 密钥只包含完整令牌。',503);
+ let r;
+ try{
+  r=await fetch(REPO+path,{method,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Misheng-CMS',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,redirect:'manual'});
+ }catch{failure('服务器无法连接 GitHub API（网络请求失败）。',502)}
+ if(!r.ok){const e=new Error('GitHub 请求失败（'+r.status+'）；检查令牌权限或并发修改。');e.status=r.status===404?404:502;throw e}
+ try{return await r.json()}catch{failure('GitHub 响应不是有效 JSON。',502)}
 }
-async function read(env,path,ref='main'){const x=await github(env,'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(ref));if(x.encoding!=='base64')failure('不能读取仓库文件。',502);return new TextDecoder().decode(Uint8Array.from(atob(x.content.replace(/\s/g,'')),s=>s.charCodeAt(0)))}
+async function read(env,path,ref='main'){
+ const x=await github(env,'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(ref));
+ if(x.encoding!=='base64'||typeof x.content!=='string')failure('不能读取仓库文件。',502);
+ try{return new TextDecoder().decode(Uint8Array.from(atob(x.content.replace(/\s/g,'')),s=>s.charCodeAt(0)))}catch{failure('GitHub 文件解码失败。',502)}
+}
 async function json(request,max){const len=Number(request.headers.get('Content-Length')||0);if(len>max)failure('请求数据过大。',413);if(!request.headers.get('Content-Type')?.startsWith('application/json'))failure('请求类型错误。',415);const raw=await request.text();if(raw.length>max)failure('请求数据过大。',413);try{return JSON.parse(raw)}catch{failure('请求格式错误。')}}
 function imagesIn(body){return [...body.matchAll(/^!\[([^\]\n]+)\]\(([^)]+)\)\s*$/gm)].map(x=>x[2])}
 function checkImage(path,data,slug){if(!C.validImage(path)||!path.startsWith('/assets/images/cms/'+slug+'/')||typeof data!=='string'||data.length>4*1024*1024||!/^[A-Za-z0-9+/]+={0,2}$/.test(data))failure('图片格式或路径不正确。');let head;try{head=atob(data.slice(0,32))}catch{failure('图片编码不正确。')}if(path.endsWith('.webp')&&!(head.startsWith('RIFF')&&head.slice(8,12)==='WEBP')||path.endsWith('.jpg')&&!(head.charCodeAt(0)===255&&head.charCodeAt(1)===216&&head.charCodeAt(2)===255)||path.endsWith('.png')&&head.slice(1,4)!=='PNG')failure('图片内容与文件格式不一致。')}
