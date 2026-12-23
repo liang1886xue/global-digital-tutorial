@@ -1,4 +1,5 @@
 import {CMS as C} from '../_lib/cms.mjs';
+import {accountVault} from '../_lib/account-vault.mjs';
 const REPO='https://api.github.com/repos/liang1886xue/global-digital-tutorial';
 const ORIGIN='https://misheng88.cn';
 const ENCODER=new TextEncoder();
@@ -73,10 +74,12 @@ export async function onRequest({request,env,params}){
  }
  if(route==='session'&&method==='GET')return response({authenticated:await logged(request,c),configured:!!env.CMS_GITHUB_TOKEN});
  if(!await logged(request,c))return response({error:'请重新登录。'},401);
+ if(route==='accounts-list'&&method==='GET')return response(await accountVault(env,c,route));
+ if(['accounts-save','accounts-reveal'].includes(route)&&method==='POST')return response(await accountVault(env,c,route,await json(request,8192)));
  if(route==='logout'&&method==='POST')return response({ok:true},200,cookies(''));
  if(route==='list'&&method==='GET')return response({records:C.parseCatalog(await read(env,'assets/tutorials.js'))});
  if(route==='article'&&method==='GET'){const slug=url.searchParams.get('slug');if(!C.validSlug(slug||''))failure('网址短名无效。');return response({article:JSON.parse(await read(env,'articles/'+slug+'/source.json'))})}
  if(route==='publish'&&method==='POST')return response(await publish(env,await json(request,45*1024*1024)));
  return response({error:'接口不存在。'},404);
- }catch(e){return response({error:e.status?e.message:(e.message&&e.message.length<180&&!/fetch|token|bearer/i.test(e.message)?e.message:'后台请求失败，请稍后重试。')},e.status||400)}
+ }catch(e){if(String(params.route).startsWith('accounts-')&&!e.status)return response({error:'私有存储请求失败，请稍后重试。'},503);return response({error:e.status?e.message:(e.message&&e.message.length<180&&!/fetch|token|bearer/i.test(e.message)?e.message:'后台请求失败，请稍后重试。')},e.status||400)}
 }
