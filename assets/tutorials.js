@@ -1,5 +1,24 @@
 window.TUTORIALS = [
   {
+    "title": "米盛教程怎么用？查找 Apple ID、ChatGPT、Gmail 和 Telegram 教程的方法",
+    "description": "第一次访问米盛教程？查看 misheng88.cn 教程中心的搜索和分类方法，快速定位 Apple ID、ChatGPT、Gmail、Telegram 下载注册、登录验证及账号恢复教程。",
+    "category": "tools",
+    "date": "2026-12-23",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "米盛教程",
+      "米盛教程网站",
+      "misheng88.cn",
+      "海外软件教程",
+      "Apple ID教程",
+      "ChatGPT教程",
+      "Gmail教程",
+      "Telegram教程"
+    ],
+    "url": "/articles/misheng-tutorial-search-guide/",
+    "cms": true
+  },
+  {
     "title": "Apple ID 被锁定、显示不活跃或停用怎么办？苹果账户官方恢复与 App Store 排查",
     "description": "苹果 Apple 账户显示已锁定、不活跃、安全原因停用或媒体与购买项目停用？区分不同提示，了解重设密码、请求访问、官方重新激活及设备数据保护。",
     "category": "faq",
