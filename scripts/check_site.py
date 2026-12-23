@@ -23,6 +23,9 @@ class LinkParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
         self.anchors: list[str] = []
+        self.anchor_attributes: list[dict[str, str]] = []
+        self.script_sources: list[str] = []
+        self.current_anchor: dict[str, str] | None = None
         self.fragment_targets: set[str] = set()
         self.images_without_alt: int = 0
         self.title_seen = False
@@ -46,6 +49,11 @@ class LinkParser(HTMLParser):
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
             self.anchors.append(attrs["href"])
+            self.anchor_attributes.append(attrs)
+            attrs["_text"] = ""
+            self.current_anchor = attrs
+        if tag == "script" and attrs.get("src"):
+            self.script_sources.append(attrs["src"])
         if tag == "img" and "alt" not in attrs:
             self.images_without_alt += 1
         if tag in {"img", "script", "iframe", "source", "link"}:
@@ -71,12 +79,16 @@ class LinkParser(HTMLParser):
             self.description_seen = bool(self.description)
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a":
+            self.current_anchor = None
         if tag == "title":
             self.in_title = False
         if tag == "h1":
             self.in_h1 = False
 
     def handle_data(self, data: str) -> None:
+        if self.current_anchor is not None:
+            self.current_anchor["_text"] += data
         if self.in_h1:
             self.h1_parts.append(data)
         if self.in_title:
@@ -241,12 +253,42 @@ else:
                 errors.append(f"{relative}: title missing preferred site name")
             if parser.open_graph.get("og:type") == ["article"]:
                 main = re.search(r"<main\b[^>]*>(.*?)</main>", source, re.IGNORECASE | re.DOTALL)
-                promo = re.findall(r'<a class="ms-go" href="https://haiwaizhanghao\.cn/[^"]*" target="_blank" rel="sponsored noopener noreferrer">访问商城：haiwaizhanghao\.cn</a>', main.group(1) if main else "")
+                main_parser = LinkParser()
+                if main:
+                    main_parser.feed(main.group(1))
+                # The current banner uses a descriptive aria-label and a visible
+                # "了解详情" CTA; validate the destination and sponsorship rather
+                # than its previous literal label or attribute order.
+                promo = [
+                    a for a in main_parser.anchor_attributes
+                    if "ms-go" in a.get("class", "").split()
+                    and urlparse(a["href"]).scheme == "https"
+                    and urlparse(a["href"]).netloc == "haiwaizhanghao.cn"
+                    and {"sponsored", "noopener", "noreferrer"} <= set(a.get("rel", "").lower().split())
+                    and a.get("target") == "_blank"
+                    and "hidden" not in a and a.get("aria-hidden") != "true"
+                    and a.get("_text", "").strip()
+                ]
                 if len(promo) != 1:
                     errors.append(f"{relative}: expected one visible, sponsored store link in article content")
-                support = '<a class="ms-customer" href="https://tawk.to/chat/6b223f0109ad0043b3f7f062/1k9usc7tq?layout=modern" target="_blank" rel="noopener noreferrer">在线客服</a>'
-                if not main or main.group(1).count(support) != 1:
-                    errors.append(f"{relative}: expected one public customer support link in article content")
+                # Customer support moved from an inline link to the shared
+                # Tawk chat widget. Accept either a verified public link or the
+                # exact local script, whose configured official embed is checked.
+                support_links = [
+                    a for a in main_parser.anchor_attributes
+                    if "ms-customer" in a.get("class", "").split()
+                    and urlparse(a["href"]).scheme == "https"
+                    and urlparse(a["href"]).netloc == "tawk.to"
+                    and urlparse(a["href"]).path == "/chat/6b223f0109ad0043b3f7f062/1k9usc7tq"
+                ]
+                support_script = ROOT / "assets" / "tawk.js"
+                widget_loaded = (
+                    any(resolve_local(target, src) == support_script.resolve() for src in parser.script_sources)
+                    and support_script.is_file()
+                    and "https://embed.tawk.to/6b223f0109ad0043b3f7f062/1k9usc7tq" in support_script.read_text(encoding="utf-8")
+                )
+                if len(support_links) != 1 and not widget_loaded:
+                    errors.append(f"{relative}: expected the configured public customer support link or chat widget")
             if parser.open_graph.get("og:url") != [url]:
                 errors.append(f"{relative}: og:url must match sitemap URL {url}")
             schemas = re.findall(
