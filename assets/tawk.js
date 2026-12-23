@@ -30,8 +30,8 @@
     // A versioned stylesheet also covers older pages without an ad stylesheet.
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/assets/misheng-store.css?v=20261223-banner';
-    if (!document.querySelector('link[href="/assets/misheng-store.css?v=20261223-banner"]')) document.head.appendChild(style);
+    style.href = '/assets/misheng-store.css?v=20261223-banner-click';
+    if (!document.querySelector('link[href="/assets/misheng-store.css?v=20261223-banner-click"]')) document.head.appendChild(style);
     const isHome = location.pathname === '/';
     const title = '米盛商城 | 海外App应用账号';
     function render(box) {
