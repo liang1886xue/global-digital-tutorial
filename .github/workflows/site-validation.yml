@@ -20,6 +20,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Test article manager publication transforms
+        run: node scripts/test_admin.cjs
       - name: Check pre-rendered tutorial directory
         run: python scripts/render_catalog.py --check
       - name: Validate pages, local links and sitemap
