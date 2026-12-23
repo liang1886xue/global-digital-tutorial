@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createHash,randomBytes} from 'node:crypto';
+import {onRequest} from '../functions/admin-api/[route].js';
+const salt=randomBytes(16).toString('hex'),password='local-test-password',sessionKey=randomBytes(32).toString('hex');
+const env={CMS_AUTH:JSON.stringify({username:'test',salt,hash:createHash('sha256').update(salt+':'+password).digest('hex'),sessionKey})};
+const origin='https://misheng88.cn';
+const call=(route,opts={})=>onRequest({request:new Request(origin+'/admin-api/'+route,opts),env,params:{route}});
+let r=await call('list');assert.equal(r.status,401);
+r=await call('login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({username:'test',password:'wrong'})});assert.equal(r.status,401);
+r=await call('login',{method:'POST',headers:{Origin:'https://other.example','Content-Type':'application/json'},body:JSON.stringify({username:'test',password})});assert.equal(r.status,403);
+r=await call('login',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({username:'test',password})});assert.equal(r.status,200);
+const cookie=r.headers.get('set-cookie');assert.match(cookie,/HttpOnly/);assert.match(cookie,/Secure/);assert.match(cookie,/SameSite=Strict/);
+const sessionCookie=cookie.split(';')[0];r=await call('session',{headers:{Cookie:sessionCookie}});assert.deepEqual(await r.json(),{authenticated:true,configured:false});
+r=await call('session',{headers:{Cookie:sessionCookie.slice(0,-1)+'X'}});assert.equal((await r.json()).authenticated,false);
+r=await call('logout',{method:'POST',headers:{Origin:origin,Cookie:sessionCookie}});assert.match(r.headers.get('set-cookie'),/Max-Age=0/);
+console.log('CMS login, invalid password, origin, signed session and logout tests passed.');
