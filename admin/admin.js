@@ -54,7 +54,7 @@ async function refreshAppleAdmin(){
  clearApplePrivatePreview();
  const token=applePreviewGeneration,panel=$('appleAdminPanel'),summary=$('appleAdminSummary');
  const visible=logged&&!$('previewPanel').hidden&&!!$('preview').querySelector('[data-apple-id-card]')&&applePreviewMode==='manager'&&!document.hidden;
- panel.hidden=!visible;if(!visible)return;
+ panel.hidden=!visible;if(!visible){if(logged&&!$('previewPanel').hidden&&applePreviewMode==='visitor')window.MishengPublicStatus?.refresh();return;}
  summary.textContent='读取账号状态中…';
  const live=()=>token===applePreviewGeneration&&logged&&!$('previewPanel').hidden&&applePreviewMode==='manager'&&!document.hidden;
  try{

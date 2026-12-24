@@ -28,9 +28,11 @@ assert.ok(!C.renderBody('\x60apple-id-card\x60').includes('data-apple-id-card'))
 assert.ok(!C.summary(cardBody).includes('apple-id-card'));
 assert.ok(!C.summary(bareBody).includes('apple-id-card'));
 const renderedCard=C.page({...d,body:d.body+'\n\n[apple-id-card]'});
-assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=2-shared-card">/);
+assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=3-public-status">/);
 assert.ok(!html.includes('apple-id-card.css'));
 assert.ok(!renderedCard.includes('apple-id-card-admin.js'));
+assert.match(renderedCard,/data-apple-status/);
+assert.match(renderedCard,/apple-id-status\.js/);
 assert.ok(fs.readFileSync(path.join(__dirname,'..','admin/index.html'),'utf8').includes('apple-id-card-admin.js'));
 assert.ok(!renderedCard.includes('/admin-api/')&&!renderedCard.includes('accounts-reveal')&&!renderedCard.includes('demo@example.com'));
 (async()=>{const {CMS:S}=await import('../functions/_lib/cms.mjs');assert.equal(S.renderBody(cardBody),C.renderBody(cardBody));assert.equal(S.page({...d,body:cardBody}),C.page({...d,body:cardBody}));console.log('Apple ID shortcode and server/editor parity passed.')})().catch(err=>{console.error(err);process.exitCode=1});

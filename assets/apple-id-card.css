@@ -23,3 +23,7 @@
 .ms-ac-admin h3{margin:0 0 8px;font-size:1rem}
 .ms-ac-admin button{margin-left:10px}
 @media(max-width:500px){.ms-ac-links a{width:100%;justify-content:center;text-align:center}.ms-ac-field{gap:6px}.ms-ac-value{flex-basis:65%}.ms-ac-action{flex:1}}
+.ms-ac-links button.ms-ac-primary{background:#245cc5;color:white;border-color:#245cc5;padding:8px 14px}
+.ms-ac-links button.ms-ac-primary:hover{background:#1a4ba7}
+.ms-ac-links button.ms-ac-primary:focus-visible{outline:2px solid #245cc5;outline-offset:2px}
+@media(max-width:500px){.ms-ac-links button.ms-ac-primary{width:100%;justify-content:center;text-align:center}}
