@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>文章管理｜米盛教程</title><meta name="description" content="米盛教程站长文章编辑、图片上传与发布工具。"><meta name="robots" content="noindex,nofollow,noarchive">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/admin/admin.css?v=1"></head>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/admin/admin.css?v=1"><link rel="stylesheet" href="/assets/apple-id-card.css?v=1"></head>
 <body><header><a class="brand" href="/">米<span>盛教程</span></a><div class="header-title">内容管理</div><a class="site-link" href="/" target="_blank" rel="noopener noreferrer">查看网站 ↗</a></header>
 <main><aside><h1>文章管理</h1><button type="button" id="new" class="primary">＋ 新建文章</button><button id="listBtn" type="button">文章列表</button><a class="button" href="/admin/accounts/">Apple ID 账号管理</a><div class="connection"><span id="connectionStatus">尚未登录</span><button id="disconnect" type="button" hidden>退出登录</button></div></aside>
 <div class="workspace">
@@ -14,11 +14,11 @@
 <label>文章标题 <span>必填</span><input id="title" required maxlength="100" placeholder="例如：iPhone App Store 下载失败怎么办？"></label>
 <div class="two"><label>文章分类<select id="category"><option value="software">海外软件教程</option><option value="accounts">账号注册指南</option><option value="security">账号安全</option><option value="tools">实用工具</option><option value="faq">常见问题</option></select></label><label>网址短名 <span>可自动生成</span><input id="slug" maxlength="80" placeholder="例如 iphone-appstore-download-help" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label></div>
 <label>正文 <span>支持标题、列表、链接及图片</span></label>
-<div class="toolbar"><button type="button" data-insert="## ">二级标题</button><button type="button" data-insert="### ">三级标题</button><button type="button" data-insert="- ">列表</button><button type="button" id="linkBtn">插入链接</button><button type="button" id="imageBtn">＋ 上传图片</button><button type="button" id="previewBtn">预览</button></div>
+<div class="toolbar"><button type="button" data-insert="## ">二级标题</button><button type="button" data-insert="### ">三级标题</button><button type="button" data-insert="- ">列表</button><button type="button" id="linkBtn">插入链接</button><button type="button" id="imageBtn">＋ 上传图片</button><button type="button" id="appleCardBtn">＋ 插入 Apple ID 卡片</button><button type="button" id="copyAppleCard">复制简码</button><button type="button" id="previewBtn">预览</button></div>
 <textarea id="body" required rows="17" placeholder="## 一、准备工作&#10;填写操作步骤……&#10;&#10;## 二、详细教程&#10;1. 第一步&#10;2. 第二步"></textarea>
 <div id="imagePanel" class="image-panel" hidden><label>选择真实截图（PNG、JPG、WebP，最多 10 张）<input id="files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label><p class="muted">图片会压缩至最长边 1800px；发布前请遮挡个人信息并填写图片说明。</p><div id="images"></div><button id="insertImages" type="button">插入已选图片</button></div>
 <details class="seo" open><summary>SEO 搜索优化</summary><label>搜索描述 <span>留空自动提取正文摘要</span><textarea id="description" rows="3" maxlength="180" placeholder="100–160 字概括教程的实际内容"></textarea></label><label>搜索关键词 <span>用逗号分隔，留空使用标题</span><input id="keywords" maxlength="240" placeholder="Apple ID, App Store, 苹果账号教程"></label><div class="search-preview"><div id="seoTitle">文章标题｜米盛教程</div><small id="seoUrl">https://misheng88.cn/articles/…/</small><p id="seoDescription">这里显示搜索摘要。</p></div><p class="muted">自动生成 canonical、Open Graph、Article 结构化数据、图片 alt、商城入口和 Sitemap；实际收录由搜索引擎决定。</p></details>
 <div class="actions"><button type="button" id="saveDraft">导出草稿</button><label class="button">导入草稿<input id="importDraft" type="file" accept="application/json" hidden></label><button type="submit" class="primary" id="publish">发布文章</button></div>
 </form></section>
-<section class="panel" id="previewPanel" hidden><div class="section-top"><h2>发布预览</h2><button type="button" id="closePreview">关闭</button></div><div id="preview"></div></section>
-</div></main><script src="/admin/core.js?v=1"></script><script src="/admin/admin.js?v=2"></script></body></html>
+<section class="panel" id="previewPanel" hidden><div class="section-top"><h2>发布预览</h2><button type="button" id="closePreview">关闭</button></div><div id="preview"></div><div id="appleAdminPanel" class="ms-ac-admin" hidden><h3>仅管理员可见 · 账号管理</h3><p id="appleAdminSummary" role="status">读取中…</p><a href="/admin/accounts/" target="_blank" rel="noopener noreferrer">打开账号管理 ↗</a><button type="button" id="refreshAppleAdmin">刷新记录</button></div></section>
+</div></main><script src="/admin/core.js?v=2-apple-card"></script><script src="/admin/admin.js?v=3-apple-card"></script></body></html>
