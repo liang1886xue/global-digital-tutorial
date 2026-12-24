@@ -25,6 +25,27 @@ document.addEventListener('click',e=>{
  if(typeof root.Tawk_API?.maximize==='function'){try{root.Tawk_API.maximize();if(msg)msg.textContent='请在客服窗口说明申请授权的用途。';return}catch{}}
  if(msg)msg.textContent='请通过页面右下角在线客服提交申请；若暂未加载，请稍后重试。';
 });
+// Layout-only demo. Restricted to Pages previews, never uses or requests a real account.
+function mountLayoutDemo(){
+ if(!/^[a-z0-9-]+\.global-digital-tutorial\.pages\.dev$/.test(location.hostname)||new URLSearchParams(location.search).get('card-preview')!=='1'||!location.pathname.startsWith('/articles/'))return false;
+ const exampleEmail='preview@example.invalid',examplePassword='Preview-Only-2026',mask='••••••••••••';
+ function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
+ function button(text,fn){const b=el('button',text,'ms-ac-action');b.type='button';b.addEventListener('click',fn);return b}
+ for(const card of document.querySelectorAll('[data-apple-id-card]')){
+  const head=el('div',undefined,'ms-ac-heading');head.append(el('h3','共享美区 Apple ID'),el('span','交互预览 · 示例','ms-ac-pill'));
+  const info=el('p','以下为不可登录的示例数据，仅供查看卡片设计与复制功能。','ms-ac-description');
+  const rows=el('div',undefined,'ms-ac-record'),message=el('p','','ms-ac-status');message.setAttribute('role','status');
+  function field(name,value){const row=el('div',undefined,'ms-ac-field'),display=el('span',value,'ms-ac-value');row.append(el('span',name,'ms-ac-label'),display);rows.append(row);return {row,display}}
+  async function copy(value,label){try{await navigator.clipboard.writeText(value);message.textContent=label+'已复制。'}catch{message.textContent='无法自动复制，请手动复制示例内容。'}}
+  const mail=field('账号',exampleEmail);mail.row.append(button('复制',()=>copy(exampleEmail,'示例账号')));
+  const pass=field('密码',mask);let shown=false;
+  const reveal=button('查看',()=>{shown=!shown;pass.display.textContent=shown?examplePassword:mask;reveal.textContent=shown?'隐藏':'查看';reveal.setAttribute('aria-pressed',String(shown))});
+  reveal.setAttribute('aria-pressed','false');reveal.setAttribute('aria-label','查看或隐藏示例密码');
+  pass.row.append(reveal,button('复制',()=>copy(examplePassword,'示例密码')));
+  card.replaceChildren(head,info,rows,message,el('p','请勿使用他人账号登录 iCloud。此预览不会连接正式账号库或公开真实登录凭据。','ms-ac-tip'));
+ }
+ return true;
+}
 root.MishengPublicStatus={refresh};
-if(location.pathname.startsWith('/articles/')){refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+if(location.pathname.startsWith('/articles/')&&!mountLayoutDemo()){refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
 })(window);

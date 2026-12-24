@@ -50,3 +50,5 @@ if(process.env.CMS_TEST_WRITE==='1'){fs.writeFileSync(path.join(root,'assets/tut
 console.log('CMS publication transforms passed.');
 
 require("./test_private_card.cjs");
+
+require("./test_public_card_demo.cjs");
