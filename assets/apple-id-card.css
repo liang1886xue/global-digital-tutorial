@@ -1,12 +1,25 @@
-.ms-apple-card{background:#f9fbff;border:1px solid #cdddf3;border-radius:14px;padding:clamp(16px,4vw,26px);margin:24px 0;color:#152a45;line-height:1.65}
-.ms-apple-card h3{margin:0 0 8px;color:#16376b;font-size:1.4rem}
-.ms-apple-card p{margin:0 0 16px}
-.ms-ac-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ms-apple-card{background:#fff;border:1px solid #d5e1ef;border-radius:16px;padding:clamp(16px,4vw,26px);margin:24px 0;color:#182d46;line-height:1.6}
+.ms-ac-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ms-apple-card h3{margin:0;color:#15396d;font-size:1.45rem}
+.ms-ac-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#edf2fa;color:#536a89;font-size:.8rem;font-weight:600;white-space:nowrap}
+.ms-ac-pill::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.ms-ac-active{background:#eaf8ee;color:#237343}
+.ms-ac-paused{background:#fff4df;color:#94620b}
+.ms-apple-card .ms-ac-description{margin:12px 0 16px;color:#506079}
+.ms-ac-record{padding:14px 0;border-top:1px solid #e1e8f0}
+.ms-ac-field{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.ms-ac-label{flex:0 0 44px;color:#53647a;font-weight:600;font-size:.9rem}
+.ms-ac-value{flex:1 1 150px;min-width:0;overflow-wrap:anywhere;padding:10px 12px;background:#f3f6fa;border:1px solid #dae2ec;border-radius:8px;color:#354357;min-height:42px;box-sizing:border-box}
+.ms-ac-action{padding:8px 12px;border:1px solid #b8cce6;border-radius:8px;background:#fff;color:#2456a2;font-weight:600;cursor:pointer;min-height:42px}
+.ms-ac-meta{color:#61748d;font-size:.84rem;margin:8px 0 2px}
+.ms-ac-status{color:#315b97;min-height:1em;margin:0!important;font-size:.84rem}
+.ms-ac-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px}
 .ms-ac-links a{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border:1px solid #b7cbea;border-radius:8px;background:white;color:#2456a2;font-weight:600;text-decoration:none}
 .ms-ac-links a.ms-ac-primary{background:#245cc5;color:white;border-color:#245cc5}
-.ms-ac-links a:hover,.ms-ac-links a:focus-visible{outline:2px solid #245cc5;outline-offset:2px}
+.ms-ac-links a:hover,.ms-ac-links a:focus-visible,.ms-ac-action:focus-visible{outline:2px solid #245cc5;outline-offset:2px}
+.ms-apple-card .ms-ac-tip{margin:10px 0 0;padding:12px 14px;background:#f2f5fa;border-radius:9px;color:#526278;font-size:.86rem}
 .ms-ac-admin{margin-top:18px;border:1px solid #d4e1f4;background:#f4f7fc;padding:16px;border-radius:10px}
 .ms-ac-admin[hidden]{display:none}
 .ms-ac-admin h3{margin:0 0 8px;font-size:1rem}
 .ms-ac-admin button{margin-left:10px}
-@media(max-width:500px){.ms-ac-links a{width:100%;justify-content:center;text-align:center}}
+@media(max-width:500px){.ms-ac-links a{width:100%;justify-content:center;text-align:center}.ms-ac-field{gap:6px}.ms-ac-value{flex-basis:65%}.ms-ac-action{flex:1}}

@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 const C=window.CMS,$=id=>document.getElementById(id),api='/admin-api/';
-let logged=false,configured=false,records=[],editing=null,images=new Map(),busy=false,uploading=false,applePreviewGeneration=0;
+let logged=false,configured=false,records=[],editing=null,images=new Map(),busy=false,uploading=false,applePreviewGeneration=0,applePreviewMode="manager";
 const fields=['title','slug','category','body','description','keywords'];
 function status(message,error=false){$('status').hidden=false;$('status').textContent=message;$('status').classList.toggle('error',error)}
 function setBusy(value){busy=value;for(const id of ['connect','publish','new','listBtn','disconnect','saveDraft','importDraft','files','insertImages'])$(id).disabled=value}
@@ -17,7 +17,7 @@ async function restore(){try{updateSession(await request('session'));if(logged&&
 function drawList(){const q=$('search').value.toLowerCase();const container=$('results');container.replaceChildren();const matches=records.filter(x=>(x.title+' '+C.CATS[x.category]).toLowerCase().includes(q));for(const x of matches){const row=document.createElement('div');row.className='list-row';const text=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');title.textContent=x.title;meta.textContent=(C.CATS[x.category]||'教程')+' · '+x.date+(x.cms?' · 后台文章':'');text.append(title,meta);const action=document.createElement(x.cms?'button':'a');if(x.cms){action.textContent='编辑';action.type='button';action.addEventListener('click',()=>openEdit(x))}else{action.textContent='查看原文 ↗';action.href=C.BASE+x.url;action.target='_blank';action.rel='noopener noreferrer'}row.append(text,action);container.append(row)}if(!matches.length)container.textContent='没有匹配文章。'}
 $('search').addEventListener('input',drawList);
 $('loginForm').addEventListener('submit',async ev=>{ev.preventDefault();if(busy)return;setBusy(true);try{const result=await request('login','POST',{username:$('username').value.trim(),password:$('password').value});$('password').value='';updateSession(result);if(configured){await loadList();status('登录成功，可以直接发布或编辑文章。')}}catch(e){$('password').value='';status(e.message,true)}finally{setBusy(false);$('new').disabled=!logged;$('listBtn').disabled=!logged}});
-$('disconnect').addEventListener('click',async()=>{try{await request('logout','POST');updateSession({authenticated:false,configured});records=[];$('listing').hidden=true;closePreview();status('已退出登录。')}catch(e){status(e.message,true)}});
+$('disconnect').addEventListener('click',async()=>{closePreview();try{await request('logout','POST');updateSession({authenticated:false,configured});records=[];$('listing').hidden=true;closePreview();status('已退出登录。')}catch(e){status(e.message,true)}});
 function draft(){return Object.fromEntries(fields.map(id=>[id,$(id).value]))}
 function ensureSlug(){if(!$('slug').value.trim())$('slug').value='tutorial-'+C.today().replace(/-/g,'')+'-'+crypto.randomUUID().slice(0,8);if(!C.validSlug($('slug').value.trim()))throw Error('请填写有效的网址短名。');return $('slug').value.trim()}
 function seo(){const d=draft();$('seoTitle').textContent=(d.title||'文章标题')+'｜米盛教程';$('seoUrl').textContent=C.BASE+'/articles/'+(d.slug||'…')+'/';$('seoDescription').textContent=d.description||C.summary(d.body)||'这里显示搜索摘要。'}
@@ -43,20 +43,34 @@ $('files').addEventListener('change',async()=>{if(busy||uploading)return;uploadi
 $('insertImages').addEventListener('click',()=>{const pending=[...images].filter(([,x])=>!x.inserted);if(pending.some(([,x])=>!x.alt.trim()||/[\[\]\n]/.test(x.alt))){status('每张图片都需要清晰说明，不能包含方括号。',true);return}for(const [path,im] of pending){insert('\n\n!['+im.alt.trim()+']('+path+')\n\n');im.inserted=true}drawImages();if(pending.length)status('已插入正文，发布时将一起上传图片。')});
 $('appleCardBtn').addEventListener('click',()=>{if($('body').value.split(/\r?\n/).some(C.isAppleCardLine)){status('正文已有 Apple ID 卡片。');return}insert('\n\n[apple-id-card]\n\n');status('已插入 Apple ID 卡片，点击预览检查。')});
 $('copyAppleCard').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('[apple-id-card]');status('已复制简码，请粘贴至正文独立一行。')}catch{status('请手动复制：[apple-id-card]')}});
-function closePreview(){applePreviewGeneration++;$('previewPanel').hidden=true;$('preview').replaceChildren();$('appleAdminPanel').hidden=true;$('appleAdminSummary').textContent=''}
+function clearApplePrivatePreview(){
+ applePreviewGeneration++;
+ const preview=$('preview');
+ for(const card of preview.querySelectorAll('[data-apple-id-card]')){const template=document.createElement('template');template.innerHTML=C.renderBody('[apple-id-card]');card.replaceWith(template.content.firstElementChild)}
+ $('appleAdminSummary').textContent='';
+}
+function closePreview(){clearApplePrivatePreview();$('previewPanel').hidden=true;$('preview').replaceChildren();$('appleAdminPanel').hidden=true}
 async function refreshAppleAdmin(){
- const token=++applePreviewGeneration,panel=$('appleAdminPanel'),summary=$('appleAdminSummary');
- const visible=logged&&!$('previewPanel').hidden&&!!$('preview').querySelector('[data-apple-id-card]');
- panel.hidden=!visible;if(!visible){summary.textContent='';return}
+ clearApplePrivatePreview();
+ const token=applePreviewGeneration,panel=$('appleAdminPanel'),summary=$('appleAdminSummary');
+ const visible=logged&&!$('previewPanel').hidden&&!!$('preview').querySelector('[data-apple-id-card]')&&applePreviewMode==='manager'&&!document.hidden;
+ panel.hidden=!visible;if(!visible)return;
  summary.textContent='读取账号状态中…';
+ const live=()=>token===applePreviewGeneration&&logged&&!$('previewPanel').hidden&&applePreviewMode==='manager'&&!document.hidden;
  try{
-  const result=await request('accounts-list');if(token!==applePreviewGeneration||!logged||$('previewPanel').hidden)return;
+  const result=await request('accounts-list');if(!live())return;
   const list=Array.isArray(result.records)?result.records:[],active=list.filter(x=>x.status==='active').length;
-  summary.textContent='已保存 '+list.length+' 个账号，其中 '+active+' 个正常、'+(list.length-active)+' 个暂停。密码请在账号管理查看。';
- }catch(e){if(token===applePreviewGeneration&&!$('previewPanel').hidden){summary.textContent='无法读取账号状态，请检查后台登录状态。'}}
+  summary.textContent='已保存 '+list.length+' 个账号，其中 '+active+' 个正常、'+(list.length-active)+' 个暂停。';
+  window.MishengPrivateCard.mount($('preview'),list,request,live);
+ }catch(e){if(live())summary.textContent='无法读取账号状态，请检查后台登录状态。'}
 }
 $('refreshAppleAdmin').addEventListener('click',refreshAppleAdmin);
-window.addEventListener('focus',()=>{if(logged&&!$('previewPanel').hidden)refreshAppleAdmin()});
+$('appleVisitorPreview').addEventListener('click',()=>{applePreviewMode='visitor';refreshAppleAdmin()});
+$('appleManagerPreview').addEventListener('click',()=>{applePreviewMode='manager';refreshAppleAdmin()});
+window.addEventListener('focus',()=>{if(logged&&!$('previewPanel').hidden&&applePreviewMode==='manager')refreshAppleAdmin()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearApplePrivatePreview();$('appleAdminPanel').hidden=true}else if(logged&&!$('previewPanel').hidden&&applePreviewMode==='manager')refreshAppleAdmin()});
+window.addEventListener('pagehide',clearApplePrivatePreview);
+if(typeof BroadcastChannel!=='undefined'){const ch=new BroadcastChannel('misheng-account-updated');ch.onmessage=()=>{if(logged&&!$('previewPanel').hidden&&applePreviewMode==='manager')refreshAppleAdmin()}}
 function usedImages(body){return [...body.matchAll(/^!\[([^\]\n]+)\]\(([^)]+)\)\s*$/gm)].map(x=>x[2])}
 $('previewBtn').addEventListener('click',()=>{const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(d.description||C.summary(d.body))+'</p><div class="ad-preview">米盛商城 | 海外App应用账号 · 广告</div>'+C.renderBody(d.body,map);$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
 $('closePreview').addEventListener('click',closePreview);

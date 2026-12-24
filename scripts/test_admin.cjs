@@ -20,14 +20,18 @@ const cardBody='账号安全教程正文。\n[apple-id-card]\n请使用自己的
 const bareBody=cardBody.replace('[apple-id-card]','apple-id-card');
 assert.equal(C.renderBody(cardBody),C.renderBody(bareBody));
 assert.match(C.renderBody(cardBody),/data-apple-id-card/);
+assert.match(C.renderBody(cardBody),/共享美区 Apple ID/);
+assert.match(C.renderBody(cardBody),/授权后查看/);
 assert.match(C.renderBody(cardBody),/https:\/\/account\.apple\.com\//);
 assert.ok(!C.renderBody('普通文字 apple-id-card').includes('data-apple-id-card'));
 assert.ok(!C.renderBody('\x60apple-id-card\x60').includes('data-apple-id-card'));
 assert.ok(!C.summary(cardBody).includes('apple-id-card'));
 assert.ok(!C.summary(bareBody).includes('apple-id-card'));
 const renderedCard=C.page({...d,body:d.body+'\n\n[apple-id-card]'});
-assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=1">/);
+assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=2-shared-card">/);
 assert.ok(!html.includes('apple-id-card.css'));
+assert.ok(!renderedCard.includes('apple-id-card-admin.js'));
+assert.ok(fs.readFileSync(path.join(__dirname,'..','admin/index.html'),'utf8').includes('apple-id-card-admin.js'));
 assert.ok(!renderedCard.includes('/admin-api/')&&!renderedCard.includes('accounts-reveal')&&!renderedCard.includes('demo@example.com'));
 (async()=>{const {CMS:S}=await import('../functions/_lib/cms.mjs');assert.equal(S.renderBody(cardBody),C.renderBody(cardBody));assert.equal(S.page({...d,body:cardBody}),C.page({...d,body:cardBody}));console.log('Apple ID shortcode and server/editor parity passed.')})().catch(err=>{console.error(err);process.exitCode=1});
 const old=read('assets/tutorials.js'),home=read('index.html'),center=read('articles/index.html');
@@ -42,3 +46,5 @@ assert.equal(xml.split(C.BASE+C.urlFor(d.slug)).length,2);
 assert.equal(C.sitemap(xml,d).split(C.BASE+C.urlFor(d.slug)).length,2);
 if(process.env.CMS_TEST_WRITE==='1'){fs.writeFileSync(path.join(root,'assets/tutorials.js'),result.catalog);fs.writeFileSync(path.join(root,'index.html'),result.home);fs.writeFileSync(path.join(root,'articles/index.html'),result.center);fs.writeFileSync(path.join(root,'sitemap.xml'),xml);fs.writeFileSync(path.join(root,'preview-test.html'),html)}
 console.log('CMS publication transforms passed.');
+
+require("./test_private_card.cjs");
