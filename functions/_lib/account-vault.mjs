@@ -24,11 +24,8 @@ async function open(key,id,value){
 }
 const small=(v,max)=>typeof v==='string'&&v.length<=max;
 const safeRecord=r=>({id:r.id,email:r.email,status:r.status,notes:r.notes,updatedAt:r.updatedAt});
-export async function accountVault(env,config,route,input){
- const kv=env.CMS_ACCOUNT_VAULT;
- if(!kv||typeof kv.get!=='function'||typeof kv.put!=='function'||typeof kv.list!=='function')fail('私有存储尚未配置。',503);
- const key=await keyFor(config);
- if(route==='accounts-list'){
+const summaryKey='public:apple-id-status:v1';
+async function listRecords(kv,key){
  const out=[];let cursor;
  do{
  const page=await kv.list({prefix,limit:100,...(cursor?{cursor}:{})});
@@ -41,7 +38,26 @@ export async function accountVault(env,config,route,input){
  if(!page.cursor||page.cursor===cursor)fail('存储分页失败。',503);
  cursor=page.cursor;
  }while(true);
- return {records:out.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))};
+ return out.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+}
+async function synchronizeStatus(kv,records){
+ const status=records.some(r=>r.status==='active')?'active':records.length?'paused':'empty';
+ const updatedAt=records.reduce((latest,r)=>r.updatedAt>latest?r.updatedAt:latest,'')||null;
+ const data=JSON.stringify({status,updatedAt});
+ const previous=await kv.get(summaryKey);
+ // A stale KV list must not overwrite a newer status snapshot.
+ try{if((JSON.parse(previous)?.updatedAt||'')>(updatedAt||''))return}catch{}
+ if(previous!==data)await kv.put(summaryKey,data);
+}
+export async function accountVault(env,config,route,input){
+ const kv=env.CMS_ACCOUNT_VAULT;
+ if(!kv||typeof kv.get!=='function'||typeof kv.put!=='function'||typeof kv.list!=='function')fail('私有存储尚未配置。',503);
+ const key=await keyFor(config);
+ if(route==='accounts-list'){
+ const records=await listRecords(kv,key);
+ let publicStatusSynced=true;
+ try{await synchronizeStatus(kv,records)}catch{publicStatusSynced=false}
+ return {records,...(!publicStatusSynced?{publicStatusSynced:false}:{})};
  }
  if(!input||typeof input!=='object')fail('参数错误。');
  const id=input.id||crypto.randomUUID();
@@ -58,5 +74,10 @@ export async function accountVault(env,config,route,input){
  if(!input.password&&!previous)fail('请输入账号密码。');
  const record={id,email:input.email.trim(),password:input.password||previous.password,status:input.status,notes:input.notes,updatedAt:new Date().toISOString()};
  await kv.put(prefix+id,await seal(key,id,record));
- return {record:safeRecord(record)};
+ let publicStatusSynced=true;
+ try{
+ const records=await listRecords(kv,key);
+ await synchronizeStatus(kv,[safeRecord(record),...records.filter(r=>r.id!==id)]);
+ }catch{publicStatusSynced=false}
+ return {record:safeRecord(record),publicStatusSynced};
 }

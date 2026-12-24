@@ -1,1 +1,1 @@
-{"version":1,"include":["/admin-api/*"],"exclude":[]}
+{"version":1,"include":["/admin-api/*","/public-api/apple-id-status"],"exclude":[]}
