@@ -27,3 +27,18 @@
 .ms-ac-links button.ms-ac-primary:hover{background:#1a4ba7}
 .ms-ac-links button.ms-ac-primary:focus-visible{outline:2px solid #245cc5;outline-offset:2px}
 @media(max-width:500px){.ms-ac-links button.ms-ac-primary{width:100%;justify-content:center;text-align:center}}
+
+/* Tutorial-specific card: read the guide first, then operate the fields. */
+.ms-apple-card{padding:clamp(18px,4.2vw,34px);border-color:#d7e2ed;box-shadow:0 6px 24px rgba(31,63,103,.06)}
+.ms-apple-card .ms-ac-heading{padding-bottom:16px;border-bottom:1px solid #e1e9f2}
+.ms-apple-card .ms-ac-heading h3{padding:8px 14px;border-left:4px solid #3474d4;border-radius:0 9px 9px 0;background:#f0f5fd;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.3}
+.ms-apple-card .ms-ac-instructions{padding-left:1.5em;margin:18px 0 14px;color:#304359;font-size:1rem;line-height:1.75}
+.ms-apple-card .ms-ac-instructions li{margin:0 0 9px;padding-left:2px}
+.ms-apple-card .ms-ac-instructions strong{color:#245cc5}
+.ms-apple-card .ms-ac-record{padding:15px 0 8px}
+.ms-apple-card .ms-ac-field{margin:12px 0;gap:8px}
+.ms-apple-card .ms-ac-value{background:#f8fafc}
+.ms-apple-card .ms-ac-tip{margin-top:17px;border-left:4px solid #da962e;border-radius:8px;background:#fff4e2;padding:14px 16px;color:#704a1c}
+.ms-apple-card .ms-ac-tip strong{display:block;margin-bottom:5px;color:#79460c}
+.ms-apple-card .ms-ac-tip p{margin:5px 0!important;font-size:.9rem;line-height:1.65}
+@media(max-width:500px){.ms-apple-card .ms-ac-record .ms-ac-field{display:grid;grid-template-columns:44px minmax(0,1fr) auto}.ms-apple-card .ms-ac-field:has(button:nth-of-type(2)){grid-template-columns:44px minmax(0,1fr) auto auto}.ms-apple-card .ms-ac-action{padding:8px;white-space:nowrap}.ms-apple-card .ms-ac-value{padding:9px 8px;font-size:.85rem}}

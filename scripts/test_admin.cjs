@@ -28,10 +28,12 @@ assert.ok(!C.renderBody('\x60apple-id-card\x60').includes('data-apple-id-card'))
 assert.ok(!C.summary(cardBody).includes('apple-id-card'));
 assert.ok(!C.summary(bareBody).includes('apple-id-card'));
 const renderedCard=C.page({...d,body:d.body+'\n\n[apple-id-card]'});
-assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=3-public-status">/);
+assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\.css\?v=4-guide-card">/);
 assert.ok(!html.includes('apple-id-card.css'));
 assert.ok(!renderedCard.includes('apple-id-card-admin.js'));
 assert.match(renderedCard,/data-apple-status/);
+assert.match(renderedCard,/ms-ac-instructions/);
+assert.match(renderedCard,/安全提醒/);
 assert.match(renderedCard,/apple-id-status\.js/);
 assert.ok(fs.readFileSync(path.join(__dirname,'..','admin/index.html'),'utf8').includes('apple-id-card-admin.js'));
 assert.ok(!renderedCard.includes('/admin-api/')&&!renderedCard.includes('accounts-reveal')&&!renderedCard.includes('demo@example.com'));

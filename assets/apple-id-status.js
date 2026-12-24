@@ -32,17 +32,20 @@ function mountLayoutDemo(){
  function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
  function button(text,fn){const b=el('button',text,'ms-ac-action');b.type='button';b.addEventListener('click',fn);return b}
  for(const card of document.querySelectorAll('[data-apple-id-card]')){
-  const head=el('div',undefined,'ms-ac-heading');head.append(el('h3','共享美区 Apple ID'),el('span','交互预览 · 示例','ms-ac-pill'));
+  const head=el('div',undefined,'ms-ac-heading');head.append(card.querySelector('h3')||el('h3','共享美区 Apple ID'),el('span','交互预览 · 示例','ms-ac-pill'));
+  const instructions=card.querySelector('.ms-ac-instructions')||el('ol',undefined,'ms-ac-instructions');
+  if(!instructions.children.length){instructions.append(el('li','请先阅读下方的 App Store 登录教程，使用本人有权使用的 Apple 账户查找并下载所需应用。'),el('li','请在 App Store 内完成登录，不要将他人账户登录为设备主账号；遇到安全验证请按 Apple 官方提示处理。'))}
   const info=el('p','以下为不可登录的示例数据，仅供查看卡片设计与复制功能。','ms-ac-description');
   const rows=el('div',undefined,'ms-ac-record'),message=el('p','','ms-ac-status');message.setAttribute('role','status');
   function field(name,value){const row=el('div',undefined,'ms-ac-field'),display=el('span',value,'ms-ac-value');row.append(el('span',name,'ms-ac-label'),display);rows.append(row);return {row,display}}
   async function copy(value,label){try{await navigator.clipboard.writeText(value);message.textContent=label+'已复制。'}catch{message.textContent='无法自动复制，请手动复制示例内容。'}}
-  const mail=field('账号',exampleEmail);mail.row.append(button('复制',()=>copy(exampleEmail,'示例账号')));
+  const mail=field('邮箱',exampleEmail);mail.row.append(button('复制',()=>copy(exampleEmail,'示例账号')));
   const pass=field('密码',mask);let shown=false;
   const reveal=button('查看',()=>{shown=!shown;pass.display.textContent=shown?examplePassword:mask;reveal.textContent=shown?'隐藏':'查看';reveal.setAttribute('aria-pressed',String(shown))});
   reveal.setAttribute('aria-pressed','false');reveal.setAttribute('aria-label','查看或隐藏示例密码');
   pass.row.append(reveal,button('复制',()=>copy(examplePassword,'示例密码')));
-  card.replaceChildren(head,info,rows,message,el('p','请勿使用他人账号登录 iCloud。此预览不会连接正式账号库或公开真实登录凭据。','ms-ac-tip'));
+  const warning=el('div',undefined,'ms-ac-tip');warning.append(el('strong','安全提醒'),el('p','请勿将他人 Apple 账户用于 iCloud、“查找”或设备主账号。'),el('p','如遇登录异常或账号锁定，请停止重复尝试，联系账号持有人。'));
+  card.replaceChildren(head,instructions,info,rows,message,warning);
  }
  return true;
 }
