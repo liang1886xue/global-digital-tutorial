@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>卡片管理 · 米盛教程</title><link rel="stylesheet" href="/cards/style.css"></head>
+<body data-admin><main><header><h1>地区卡片管理</h1><button id="logout" hidden>退出登录</button></header>
+<form id="login" hidden method="post"><h2>管理员登录</h2><label>管理员账号<input id="username" autocomplete="username" required></label><label>密码<input id="password" type="password" autocomplete="current-password" required></label><button class="primary">登录</button></form>
+<div id="manager" hidden>
+<nav aria-label="地区" id="tabs"></nav>
+<section><h2 id="title"></h2><a id="link" target="_blank" rel="noopener"></a><div class="actions"><button id="copylink">复制链接</button><button id="embed">复制嵌入代码</button></div></section>
+<header><span id="count"></span><div class="actions"><button id="reload">刷新</button><button class="primary" id="add">＋ 新增条目</button></div></header>
+<form id="editor" hidden><h2 id="formtitle"></h2><label>标题<input id="heading" maxlength="100" required></label>
+<label>状态标签<input id="tag" maxlength="16" required></label>
+<label>公开正文（默认收起）<textarea id="text" rows="5" maxlength="4000" required></textarea></label>
+<p>保存后所有访客都可读取和复制。请勿填写真实密码、密钥或私人信息。</p>
+<div class="actions"><button class="primary">保存并公开</button><button type="button" id="cancel">取消</button></div></form>
+<div id="list"></div></div><p role="status" id="notice">正在检查登录状态…</p></main><script type="module" src="/cards/app.js"></script></body></html>
