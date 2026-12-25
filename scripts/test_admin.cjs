@@ -22,7 +22,8 @@ assert.equal(C.renderBody(cardBody),C.renderBody(bareBody));
 assert.match(C.renderBody(cardBody),/data-apple-id-card/);
 assert.match(C.renderBody(cardBody),/共享美区 Apple ID/);
 assert.match(C.renderBody(cardBody),/公开账号无需登录/);
-assert.match(C.renderBody(cardBody),/https:\/\/account\.apple\.com\//);
+assert.match(C.renderBody(cardBody),/data-apple-contact-message/);
+assert.ok(!C.renderBody(cardBody).includes('/admin/accounts/'));
 assert.ok(!C.renderBody('普通文字 apple-id-card').includes('data-apple-id-card'));
 assert.ok(!C.renderBody('\x60apple-id-card\x60').includes('data-apple-id-card'));
 assert.ok(!C.summary(cardBody).includes('apple-id-card'));
@@ -40,6 +41,19 @@ assert.match(renderedCard,/apple-id-status\.js/);
 assert.match(renderedCard,/apple-id-owner\.js/);
 assert.match(renderedCard,/script-src &apos;self&apos;/);
 assert.ok(!renderedCard.includes('tawk.js'));
+// Card pages keep the restrictive CSP; support uses a normal external link, never a widget.
+const support = 'https://tawk.to/chat/6b223f0109ad0043b3f7f062/1k9usc7tq';
+assert.equal(renderedCard.split(support).length,2);
+assert.match(renderedCard, /class="ms-customer"/);
+for (const region of ['hk','jp','tw','kr']) {
+ const regional = C.page({...d, slug:'apple-id-'+region+'-app-store-login'});
+ assert.ok(regional.includes('data-region="'+region+'"'));
+ assert.equal(regional.split(support).length,2);
+ assert.ok(!regional.includes('tawk.js'));
+ assert.match(regional,/script-src &apos;self&apos;/);
+}
+assert.ok(!html.includes(support));
+
 assert.ok(fs.readFileSync(path.join(__dirname,'..','admin/index.html'),'utf8').includes('apple-id-card-admin.js'));
 assert.ok(!renderedCard.includes('/admin-api/')&&!renderedCard.includes('accounts-reveal')&&!renderedCard.includes('demo@example.com'));
 (async()=>{const {CMS:S}=await import('../functions/_lib/cms.mjs');assert.equal(S.renderBody(cardBody),C.renderBody(cardBody));assert.equal(S.page({...d,body:cardBody}),C.page({...d,body:cardBody}));console.log('Apple ID shortcode and server/editor parity passed.')})().catch(err=>{console.error(err);process.exitCode=1});
