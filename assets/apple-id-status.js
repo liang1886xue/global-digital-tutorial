@@ -1,24 +1,33 @@
 (function(root){
 'use strict';
-const labels={active:'有正常记录',paused:'维护中',empty:'暂无记录',preview:'预览环境',unavailable:'状态暂不可用'};
+const labels={active:'可复制',paused:'维护中',empty:'暂无公开账号',preview:'预览环境',unavailable:'状态暂不可用'};
 let refreshing=false;
 async function refresh(){
  const cards=[...document.querySelectorAll('[data-apple-id-card]')].filter(c=>c.querySelector('[data-apple-status]'));
  if(!cards.length||refreshing)return;refreshing=true;
- let data={status:'unavailable',updatedAt:null};
- try{const r=await fetch('/public-api/apple-id-status',{credentials:'omit',cache:'no-cache',redirect:'error'});if(r.ok){const d=await r.json();if(Object.hasOwn(labels,d.status))data=d}}catch{}
+ const region=cards[0].dataset.region||'us';let data={status:'unavailable',updatedAt:null};
+ try{const r=await fetch('/public-api/apple-id-status?region='+encodeURIComponent(region),{credentials:'omit',cache:'no-cache',redirect:'error'});if(r.ok){const d=await r.json();if((d.region===region||d.status==="preview")&&Object.hasOwn(labels,d.status))data=d}}catch{}
  finally{refreshing=false}
  for(const card of cards){
-  if(!card.isConnected)continue;
+  if((card.dataset.region||"us")!==region||!card.isConnected)continue;
   const pill=card.querySelector('[data-apple-status]'),updated=card.querySelector('[data-apple-updated]');
   if(!pill||!updated)continue;
   pill.textContent=labels[data.status]||labels.unavailable;
   pill.classList.toggle('ms-ac-active',data.status==='active');pill.classList.toggle('ms-ac-paused',data.status==='paused');
   const value=card.querySelector('[data-public-email-value]'),copy=card.querySelector('[data-public-email-copy]'),msg=card.querySelector('[data-public-email-message]');
   if(value&&copy){
-   const email=typeof data.publicEmail==='string'&&data.publicEmail.length<=254&&/^\S+@[^\s@]+\.[^\s@]+$/.test(data.publicEmail)?data.publicEmail:null;
-   value.textContent=email||'暂未公开账号';copy.disabled=!email;
-   copy.onclick=email?async()=>{try{await navigator.clipboard.writeText(email);if(msg)msg.textContent='账号已复制。'}catch{if(msg)msg.textContent='复制失败，请手动复制账号。'}}:null;
+   const field=value.parentElement;
+   card.querySelectorAll('[data-extra-email]').forEach(el=>el.remove());
+   const emails=Array.isArray(data.publicEmails)?data.publicEmails:[];
+   let last=field;
+   for(const [index,email] of (emails.length?emails:[null]).entries()){
+    const row=index===0?field:field.cloneNode(true);
+    if(row!==field){row.dataset.extraEmail='';last.after(row);last=row}
+    const btn=row.querySelector('[data-public-email-copy]');
+    row.querySelector('[data-public-email-value]').textContent=email||'暂未公开账号';
+    btn.disabled=!email;
+    btn.onclick=email?async()=>{try{await navigator.clipboard.writeText(email);msg.textContent='账号已复制。'}catch{msg.textContent='复制失败，请手动复制账号。'}}:null;
+   }
    if(msg)msg.textContent='';
   }
   if(data.status==='preview'){updated.textContent='预览环境不连接正式账号库。';continue}
@@ -57,5 +66,5 @@ function mountLayoutDemo(){
  return true;
 }
 root.MishengPublicStatus={refresh};
-if(location.pathname.startsWith('/articles/')&&!mountLayoutDemo()){refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});if(typeof BroadcastChannel!=='undefined'){const channel=new BroadcastChannel('misheng-account-updated');channel.onmessage=()=>{if(!document.hidden)refresh()}}}
+if(location.pathname.startsWith('/articles/')&&!mountLayoutDemo()){refresh();setInterval(()=>{if(!document.hidden)refresh()},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});if(typeof BroadcastChannel!=='undefined'){const channel=new BroadcastChannel('misheng-account-updated');channel.onmessage=()=>{if(!document.hidden)refresh()}}}
 })(window);

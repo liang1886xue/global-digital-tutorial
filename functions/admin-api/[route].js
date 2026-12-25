@@ -1,6 +1,5 @@
 import {CMS as C} from '../_lib/cms.mjs';
 import {accountVault} from '../_lib/account-vault.mjs';
-import {readPublicEmail,writePublicEmail} from '../_lib/public-apple-display.mjs';
 const REPO='https://api.github.com/repos/liang1886xue/global-digital-tutorial';
 const ORIGIN='https://misheng88.cn';
 const ENCODER=new TextEncoder();
@@ -75,8 +74,8 @@ export async function onRequest({request,env,params}){
  }
  if(route==='session'&&method==='GET')return response({authenticated:await logged(request,c),configured:!!env.CMS_GITHUB_TOKEN});
  if(!await logged(request,c))return response({error:'请重新登录。'},401);
- if(route==='accounts-public'&&method==='GET')return response({publicEmail:await readPublicEmail(env.CMS_ACCOUNT_VAULT)});
- if(route==='accounts-public'&&method==='POST')return response(await writePublicEmail(env.CMS_ACCOUNT_VAULT,await json(request,2048)));
+
+
  if(route==='accounts-list'&&method==='GET')return response(await accountVault(env,c,route));
  if(['accounts-save','accounts-reveal'].includes(route)&&method==='POST')return response(await accountVault(env,c,route,await json(request,8192)));
  if(route==='logout'&&method==='POST')return response({ok:true},200,cookies(''));

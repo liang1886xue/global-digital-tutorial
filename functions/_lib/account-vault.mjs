@@ -1,3 +1,4 @@
+import {readPublicEmail,validPublicEmail} from './public-apple-display.mjs';
 // Private vault: derive a domain-separated encryption key from the existing
 // protected CMS_AUTH sessionKey. Preserve that key during auth configuration changes.
 const enc=new TextEncoder(), dec=new TextDecoder();
@@ -25,8 +26,7 @@ async function open(key,id,value){
 const small=(v,max)=>typeof v==='string'&&v.length<=max;
 const regions=['us','hk','jp','tw','kr'];
 const regionOf=r=>r.region||'us';
-const safeRecord=r=>({id:r.id,email:r.email,status:r.status,notes:r.notes,updatedAt:r.updatedAt,region:regionOf(r)});
-const summaryKey='public:apple-id-status:v1';
+const safeRecord=r=>({shared:r.shared,id:r.id,email:r.email,status:r.status,notes:r.notes,updatedAt:r.updatedAt,region:regionOf(r)});
 async function listRecords(kv,key){
  const out=[];let cursor;
  do{
@@ -42,15 +42,11 @@ async function listRecords(kv,key){
  }while(true);
  return out.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
 }
-async function synchronizeStatus(kv,records){
- records=records.filter(r=>regionOf(r)==='us');
- const status=records.some(r=>r.status==='active')?'active':records.length?'paused':'empty';
- const updatedAt=records.reduce((latest,r)=>r.updatedAt>latest?r.updatedAt:latest,'')||null;
- const data=JSON.stringify({status,updatedAt});
- const previous=await kv.get(summaryKey);
- // A stale KV list must not overwrite a newer status snapshot.
- try{if((JSON.parse(previous)?.updatedAt||'')>(updatedAt||''))return}catch{}
- if(previous!==data)await kv.put(summaryKey,data);
+// Public index contains only selected fields. Each account updates its own key.
+async function sync(kv,r){
+ const name='public:cards:v2:'+r.region+':'+r.id;
+ const data=JSON.stringify({email:r.shared&&r.status==='active'?r.email:null,status:r.status,updatedAt:r.updatedAt});
+ if(await kv.get(name)!==data)await kv.put(name,data,{metadata:JSON.parse(data)});
 }
 export async function accountVault(env,config,route,input){
  const kv=env.CMS_ACCOUNT_VAULT;
@@ -59,7 +55,13 @@ export async function accountVault(env,config,route,input){
  if(route==='accounts-list'){
  const records=await listRecords(kv,key);
  let publicStatusSynced=true;
- try{await synchronizeStatus(kv,records)}catch{publicStatusSynced=false}
+ try{
+ const legacy=await readPublicEmail(kv);
+ for(const r of records){
+  if(r.shared===undefined){r.shared=r.region==='us'&&r.email===legacy;continue}
+  await sync(kv,r);
+ }
+ }catch{publicStatusSynced=false}
  return {records,...(!publicStatusSynced?{publicStatusSynced:false}:{})};
  }
  if(!input||typeof input!=='object')fail('参数错误。');
@@ -78,12 +80,16 @@ export async function accountVault(env,config,route,input){
  const region=input.region===undefined?(previous?regionOf(previous):'us'):input.region;
  if(!regions.includes(region))fail('请选择有效账号地区。');
  if(previous&&region!==regionOf(previous))fail('已有账号不能更换地区，请在对应地区添加新账号。');
- const record={id,region,email:input.email.trim(),password:input.password||previous.password,status:input.status,notes:input.notes,updatedAt:new Date().toISOString()};
+ const legacy=region==='us'&&previous&&previous.email===await readPublicEmail(kv);
+ const shared=input.shared===true;
+ if(typeof input.shared!=='boolean')fail('请刷新账号管理页面后重新保存。');
+ if(shared&&!validPublicEmail(input.email.trim()))fail('请输入可公开展示的有效邮箱。');
+ const record={id,shared,region,email:input.email.trim(),password:input.password||previous.password,status:input.status,notes:input.notes,updatedAt:new Date().toISOString()};
  await kv.put(prefix+id,await seal(key,id,record));
  let publicStatusSynced=true;
  try{
- const records=await listRecords(kv,key);
- await synchronizeStatus(kv,[safeRecord(record),...records.filter(r=>r.id!==id)]);
+ await sync(kv,record);
+ if(legacy)await kv.put('public:apple-id-display:v1',JSON.stringify({email:null}));
  }catch{publicStatusSynced=false}
  return {record:safeRecord(record),publicStatusSynced};
 }

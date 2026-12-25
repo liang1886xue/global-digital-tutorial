@@ -17,7 +17,7 @@ function publicPart(card){return card.parentElement?.querySelector('[data-apple-
 function clear(){generation++;for(const card of cards){card.replaceChildren();card.hidden=true;const pub=publicPart(card);if(pub)pub.hidden=false}}
 function render(card,records,gen){
  const valid=()=>gen===generation&&!document.hidden&&card.isConnected;
- const owned=records.filter(r=>typeof r.id==='string'&&typeof r.email==='string');
+ const owned=records.filter(r=>(r.region||'us')===(card.closest('[data-apple-id-card]').dataset.region||'us')&&typeof r.id==='string'&&typeof r.email==='string');
  if(!owned.length)return;
  const pub=publicPart(card);if(pub)pub.hidden=true;card.hidden=false;card.replaceChildren();
  for(const record of owned){
