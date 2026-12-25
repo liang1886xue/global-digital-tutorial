@@ -42,3 +42,5 @@
 .ms-apple-card .ms-ac-tip strong{display:block;margin-bottom:5px;color:#79460c}
 .ms-apple-card .ms-ac-tip p{margin:5px 0!important;font-size:.9rem;line-height:1.65}
 @media(max-width:500px){.ms-apple-card .ms-ac-record .ms-ac-field{display:grid;grid-template-columns:44px minmax(0,1fr) auto}.ms-apple-card .ms-ac-field:has(button:nth-of-type(2)){grid-template-columns:44px minmax(0,1fr) auto auto}.ms-apple-card .ms-ac-action{padding:8px;white-space:nowrap}.ms-apple-card .ms-ac-value{padding:9px 8px;font-size:.85rem}}
+
+.ms-apple-card [hidden]{display:none!important}.ms-apple-card [data-apple-owner]>.ms-ac-record:first-child{border-top:0;padding-top:0}

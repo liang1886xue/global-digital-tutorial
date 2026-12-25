@@ -3,7 +3,7 @@
 // This script never exposes vault data to anonymous visitors or preview hosts.
 // Card pages also omit the third-party chat loader and use a same-origin CSP.
 if(location.origin!=='https://misheng88.cn'||!location.pathname.startsWith('/articles/'))return;
-const mask='••••••••••••',placeholder='登录后显示个人账号和查看、复制密码按钮。';
+const mask='••••••••••••';
 const cards=[...document.querySelectorAll('[data-apple-owner]')];
 if(!cards.length)return;
 let generation=0;
@@ -13,12 +13,14 @@ async function request(route,body){
  const r=await fetch('/admin-api/'+route,{credentials:'same-origin',cache:'no-store',redirect:'error',method:body?'POST':'GET',...(body?{headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})});
  if(!r.ok)throw Error('session');return r.json()
 }
-function clear(){generation++;for(const card of cards)card.replaceChildren(el('p',placeholder,'ms-ac-description'))}
+function publicPart(card){return card.parentElement?.querySelector('[data-apple-public-email]')}
+function clear(){generation++;for(const card of cards){card.replaceChildren();card.hidden=true;const pub=publicPart(card);if(pub)pub.hidden=false}}
 function render(card,records,gen){
  const valid=()=>gen===generation&&!document.hidden&&card.isConnected;
- card.replaceChildren(el('p','我的账号 · 已登录','ms-ac-description'));
- if(!records.length){card.append(el('p','暂无账号，请在账号管理中添加。','ms-ac-tip'));return}
- for(const record of records){
+ const owned=records.filter(r=>typeof r.id==='string'&&typeof r.email==='string');
+ if(!owned.length)return;
+ const pub=publicPart(card);if(pub)pub.hidden=true;card.hidden=false;card.replaceChildren();
+ for(const record of owned){
   if(typeof record.id!=='string'||typeof record.email!=='string')continue;
   const group=el('div',undefined,'ms-ac-record'),msg=el('p','','ms-ac-status');msg.setAttribute('role','status');
   function field(name,value){const row=el('div',undefined,'ms-ac-field'),v=el('span',value,'ms-ac-value');row.append(el('span',name,'ms-ac-label'),v);group.append(row);return {row,v}}

@@ -17,8 +17,8 @@ async function refresh(){
   const value=card.querySelector('[data-public-email-value]'),copy=card.querySelector('[data-public-email-copy]'),msg=card.querySelector('[data-public-email-message]');
   if(value&&copy){
    const email=typeof data.publicEmail==='string'&&data.publicEmail.length<=254&&/^\S+@[^\s@]+\.[^\s@]+$/.test(data.publicEmail)?data.publicEmail:null;
-   value.textContent=email||'暂未公开';copy.disabled=!email;
-   copy.onclick=email?async()=>{try{await navigator.clipboard.writeText(email);if(msg)msg.textContent='邮箱已复制。'}catch{if(msg)msg.textContent='复制失败，请手动复制邮箱。'}}:null;
+   value.textContent=email||'暂未公开账号';copy.disabled=!email;
+   copy.onclick=email?async()=>{try{await navigator.clipboard.writeText(email);if(msg)msg.textContent='账号已复制。'}catch{if(msg)msg.textContent='复制失败，请手动复制账号。'}}:null;
    if(msg)msg.textContent='';
   }
   if(data.status==='preview'){updated.textContent='预览环境不连接正式账号库。';continue}
