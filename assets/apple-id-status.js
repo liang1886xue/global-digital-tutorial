@@ -14,6 +14,13 @@ async function refresh(){
   if(!pill||!updated)continue;
   pill.textContent=labels[data.status]||labels.unavailable;
   pill.classList.toggle('ms-ac-active',data.status==='active');pill.classList.toggle('ms-ac-paused',data.status==='paused');
+  const value=card.querySelector('[data-public-email-value]'),copy=card.querySelector('[data-public-email-copy]'),msg=card.querySelector('[data-public-email-message]');
+  if(value&&copy){
+   const email=typeof data.publicEmail==='string'&&data.publicEmail.length<=254&&/^\S+@[^\s@]+\.[^\s@]+$/.test(data.publicEmail)?data.publicEmail:null;
+   value.textContent=email||'暂未公开';copy.disabled=!email;
+   copy.onclick=email?async()=>{try{await navigator.clipboard.writeText(email);if(msg)msg.textContent='邮箱已复制。'}catch{if(msg)msg.textContent='复制失败，请手动复制邮箱。'}}:null;
+   if(msg)msg.textContent='';
+  }
   if(data.status==='preview'){updated.textContent='预览环境不连接正式账号库。';continue}
   const date=new Date(data.updatedAt||'');
   updated.textContent='更新时间：'+(Number.isFinite(date.getTime())?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short'}).format(date):'暂无');
@@ -50,5 +57,5 @@ function mountLayoutDemo(){
  return true;
 }
 root.MishengPublicStatus={refresh};
-if(location.pathname.startsWith('/articles/')&&!mountLayoutDemo()){refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})}
+if(location.pathname.startsWith('/articles/')&&!mountLayoutDemo()){refresh();setInterval(()=>{if(!document.hidden)refresh()},90000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});if(typeof BroadcastChannel!=='undefined'){const channel=new BroadcastChannel('misheng-account-updated');channel.onmessage=()=>{if(!document.hidden)refresh()}}}
 })(window);

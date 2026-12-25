@@ -32,6 +32,8 @@ assert.match(renderedCard,/<link rel="stylesheet" href="\/assets\/apple-id-card\
 assert.ok(!html.includes('apple-id-card.css'));
 assert.ok(!renderedCard.includes('apple-id-card-admin.js'));
 assert.match(renderedCard,/data-apple-status/);
+assert.match(renderedCard,/data-apple-public-email/);
+assert.match(renderedCard,/data-public-email-copy disabled/);
 assert.match(renderedCard,/ms-ac-instructions/);
 assert.match(renderedCard,/安全提醒/);
 assert.match(renderedCard,/apple-id-status\.js/);
