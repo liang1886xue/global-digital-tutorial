@@ -4,7 +4,7 @@ window.TUTORIALS = [
     "description": "了解 iPhone 和 iPad 的 App Store 账户登录、退出、应用下载与常见验证问题处理方法，以及 Apple 账户安全和官方管理入口。",
     "category": "software",
     "date": "2026-12-25",
-    "readTime": "约 5 分钟",
+    "readTime": "约 4 分钟",
     "keywords": [
       "免费共享美区 Apple ID：账号与登录教程"
     ],
