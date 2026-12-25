@@ -3,7 +3,7 @@ window.TUTORIALS = [
     "title": "免费共享美区 Apple ID：账号与登录教程",
     "description": "想在 iPhone 或 iPad 上下载美区 App Store 的应用？你可以先查看下方的共享美区 Apple ID，也可以选择购买独享美区 Apple ID。本页提供账号使用入口，以及退出当前商店账号、登录美区账号的图文步骤。 apple-id-card Apple ID 用于 Apple 设备上的 Ap",
     "category": "software",
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "readTime": "约 5 分钟",
     "keywords": [
       "免费共享美区 Apple ID：账号与登录教程"
