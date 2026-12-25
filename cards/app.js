@@ -31,7 +31,7 @@ function edit(item){
  if(busy||!data)return
  editId=item?.id??null
  $('formtitle').textContent=regions[region]+' · '+(item?'编辑条目':'新增条目')
- $('heading').value=item?.title||'';$('tag').value=item?.status||'可用';$('text').value=item?.text||''
+ $('heading').value=item?.title||'';$('tag').value=item?.status||'正常';$('text').value=item?.text||''
  $('editor').hidden=false;$('heading').focus()
 }
 function render(){
@@ -40,15 +40,30 @@ function render(){
  if(!data.items.length)list.append(el('p','该分类暂无内容。'))
  for(const item of data.items){
   const card=el('article',''),row=el('div','','row'),actions=el('div','','actions')
-  const body=el('div',item.text,'body');body.id='note-'+item.id;body.hidden=true
-  row.append(el('h2',item.title),el('span',item.status,'tag'))
-  const expand=button('展开',()=>{body.hidden=!body.hidden;expand.textContent=body.hidden?'展开':'收起';expand.setAttribute('aria-expanded',String(!body.hidden))})
-  expand.setAttribute('aria-controls',body.id);expand.setAttribute('aria-expanded','false')
-  actions.append(expand,button('复制正文',()=>copy(item.text),'primary'))
+  row.append(el('strong','公开条目 '+(list.children.length+1)),el('span',item.status,'tag'))
+  function field(name,text,collapsed){
+   const line=el('div','','field'),value=el('span',text,'value')
+   const copyBtn=button('复制',()=>copy(text),'primary')
+   copyBtn.setAttribute('aria-label','复制'+name)
+   line.append(el('span',name,'label'),value)
+   if(collapsed){
+    value.id='note-'+item.id;value.hidden=true
+    const hint=el('span','已收起','hint')
+    const toggle=button('查看',()=>{
+     value.hidden=!value.hidden;hint.hidden=!value.hidden
+     toggle.textContent=value.hidden?'查看':'收起'
+     toggle.setAttribute('aria-expanded',String(!value.hidden))
+    })
+    toggle.setAttribute('aria-controls',value.id);toggle.setAttribute('aria-expanded','false')
+    line.append(hint,toggle)
+   }
+   line.append(copyBtn);return line
+  }
+  card.append(row,field('字段A',item.title,false),field('字段B',item.text,true))
   if(admin)actions.append(button('编辑',()=>edit(item)),button('删除',()=>{
    if(!busy&&confirm('确定删除「'+item.title+'」？'))save({action:'delete',id:item.id})
   },'delete'))
-  card.append(row,body,actions);list.append(card)
+  if(admin)card.append(actions);list.append(card)
  }
 }
 function save(payload){return run(async()=>{
@@ -91,4 +106,10 @@ if(admin){
  lock();run(async()=>{if((await api('session')).authenticated)await unlock();else note('')})
 }else{
  document.body.classList.toggle('embed',embed);$('tabs').hidden=embed;run(load)
+}
+
+if(embed&&self!==top){
+ const send=()=>parent.postMessage({type:'tutorial-card-height',region,height:data&&!data.items.length?0:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},location.origin)
+ new ResizeObserver(send).observe(document.querySelector('main'))
+ window.addEventListener('load',send)
 }

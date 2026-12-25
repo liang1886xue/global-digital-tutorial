@@ -20,7 +20,7 @@ export async function onRequest({params,request,env}){
  const kv=env.CMS_ACCOUNT_VAULT,key='tutorial-notes:v1:'+region;
  try{
   const saved=await kv.get(key);
-  const current=saved===null?{revision:'demo',items:[{id:'demo',title:names[region]+'区教程阅读提示',status:'示例',text:'请先确认设备的系统版本和商店地区，再按教程中的步骤操作。点击文章截图可放大查看。'}]}:JSON.parse(saved);
+  const current=saved===null?{revision:'empty',items:[]}:JSON.parse(saved);
   if(!writing)return reply(current);
   if(Number(request.headers.get('content-length'))>32000)return reply({error:'内容过长。'},413);
   let body;
@@ -31,7 +31,7 @@ export async function onRequest({params,request,env}){
   if(body.action!=='create'&&idx<0)return reply({error:'未找到此条目。'},404);
   if(body.action==='delete')items.splice(idx,1);
   else{
-   if(!field(body.title,100)||!field(body.status,16)||!field(body.text,4000))return reply({error:'请检查标题、标签和公开正文。'},400);
+   if(!field(body.title,100)||!field(body.status,16)||!field(body.text,4000)||/[\r\n]/.test(body.text+body.title+body.status))return reply({error:'请检查字段A、字段B和状态标签。'},400);
    const entry={id:body.action==='create'?crypto.randomUUID():items[idx].id,title:body.title.trim(),status:body.status.trim(),text:body.text.trim()};
    if(body.action==='create')items.unshift(entry);else items[idx]=entry;
   }
