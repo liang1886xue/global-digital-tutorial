@@ -43,7 +43,7 @@ document.addEventListener('click',e=>{
 });
 // Layout-only demo. Restricted to Pages previews, never uses or requests a real account.
 function mountLayoutDemo(){
- if(!/^[a-z0-9-]+\.global-digital-tutorial\.pages\.dev$/.test(location.hostname)||new URLSearchParams(location.search).get('card-preview')!=='1'||!location.pathname.startsWith('/articles/'))return false;
+ if(!/^(?:[a-z0-9-]+\.)?global-digital-tutorial\.pages\.dev$/.test(location.hostname)||new URLSearchParams(location.search).get('card-preview')!=='1'||!location.pathname.startsWith('/articles/'))return false;
  const exampleEmail='preview@example.invalid',examplePassword='Preview-Only-2026',mask='••••••••••••';
  function el(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node}
  function button(text,fn){const b=el('button',text,'ms-ac-action');b.type='button';b.addEventListener('click',fn);return b}
