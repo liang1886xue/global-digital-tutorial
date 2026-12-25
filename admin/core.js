@@ -54,7 +54,7 @@ function page(d){
  const hasCard=!noteRegion&&d.body.split(/\r?\n/).some(isAppleCardLine);
  const body=noteRegion?d.body.split(/\r?\n/).filter(line=>!isAppleCardLine(line)).join('\n'):d.body;
  let content=renderBody(body);
- const frameAssets=noteRegion==='us'?'<script src="/cards/app.js?v=3-mobile" type="module"></script>':noteRegion?'<script src="/cards/frame.js?v=2" defer></script>':'';
+ const frameAssets=noteRegion==='us'?'<script src="/cards/app.js?v=4-layout" type="module"></script>':noteRegion?'<script src="/cards/frame.js?v=2" defer></script>':'';
  const noteFrame=noteRegion==='us'?'<div id="us-public-cards" data-note-region="us" style="display:block;width:100%;min-width:0;scroll-margin-top:92px"><div data-card-mount></div><a href="/cards/?region=us&amp;embed=1">单独打开美区卡片</a></div>':noteRegion?'<iframe title="地区公开卡片" data-note-region="' + noteRegion + '" src="/cards/?region=' + noteRegion + '&amp;embed=1" width="100%" height="0" style="display:block;border:0;max-width:100%" allow="clipboard-write"></iframe>':'';
  const url=BASE+urlFor(d.slug),title=esc(d.title),desc=esc(d.description);
  if(noteRegion)content=content.startsWith('<p>')?content.replace('</p>','</p>\n'+noteFrame):noteFrame+content;
