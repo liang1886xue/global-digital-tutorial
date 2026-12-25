@@ -1,0 +1,97 @@
+/* Loaded only by index.html, after guide-navigation.css */
+.ms-front { --shop-blue:#174fbf; --shop-ink:#132e58; }
+.ms-front .site-header {height:auto;padding:9px 0;position:static}
+.ms-front .nav-wrap {min-height:42px;gap:8px 20px;flex-wrap:wrap}
+.ms-front .main-nav {flex-wrap:wrap;gap:4px 18px;justify-content:flex-start}
+.ms-front .main-nav a {display:inline-flex;align-items:center;min-height:34px}
+.ms-front .ms-home-hero {padding:22px 0 18px}
+.ms-front .hero-inner {display:grid;grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr);column-gap:40px;align-items:center}
+.ms-front .hero h1 {font-size:clamp(28px,3vw,40px);letter-spacing:0;margin:0 0 6px}
+.ms-front .hero-copy {font-size:14px;margin:0;line-height:1.65;grid-column:1;grid-row:2/4}
+.ms-front .search-box {width:100%;grid-column:2;grid-row:1;box-shadow:0 4px 15px #041d3f2e}
+.ms-front .search-box:focus-within {outline:3px solid #82d6ff}
+.ms-front .search-box input {font-size:16px}
+.home-terms {display:flex;flex-wrap:wrap;gap:6px;grid-column:2;margin-top:10px}
+.home-terms a {color:#fff;border:1px solid #ffffff65;background:#ffffff12;display:flex;align-items:center;justify-content:center;font-size:13px;min-height:34px;border-radius:24px;padding:4px 13px}
+.home-terms a:hover {background:#ffffff30}
+.ms-front .search-hint {grid-column:2;margin:4px 0 0}
+.ms-front .search-results {grid-column:1/-1;max-width:100%}
+.home-pick,.home-route {display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:16px auto;padding:15px 20px;border-radius:16px;background:linear-gradient(110deg,#eaf3ff,#f5f9ff);border:1px solid #cbdffc;color:var(--shop-ink)}
+.home-pick>div {flex:1 1 410px}
+.home-pick strong,.home-route strong {font-size:18px;line-height:1.45}
+.home-pick span {font-size:15px;color:#354f72}
+.home-pick small,.home-route small {display:block;color:#44618a;font-size:12px;line-height:1.6}
+.ms-front .home-buy,.ms-front .home-help {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;background:var(--shop-blue);color:white;font-size:15px;font-weight:700;border-radius:10px;white-space:nowrap;text-decoration:none}
+.ms-front .home-buy:hover,.ms-front .home-help:hover {background:#113b90}
+.ms-front #quick-apps {padding:20px 0 26px}
+.ms-front #quick-apps .section-heading {margin:0 0 15px;gap:6px 16px}
+.ms-front #quick-apps h2 {font-size:clamp(21px,2vw,26px)}
+.ms-front #quick-apps .section-heading p {margin:0;font-size:13px}
+.ms-front .ms-app-group-head {margin:0 0 8px}
+.ms-front .ms-app-group-head p {margin:0}
+.ms-front .ms-app-groups {gap:22px}
+.ms-front .ms-direct-card {align-self:start}
+.ms-front .home-card-shop {display:flex;justify-content:center;align-items:center;min-height:40px;font-size:13px;font-weight:650;color:#174da8;background:#f2f7ff;border-top:1px solid #e0ecfc}
+.ms-front .home-card-shop:hover,.home-cats a:hover {background:#dcecff}
+.home-route {margin:22px auto;justify-content:space-between}
+.home-cats {display:flex;gap:6px;flex:1 1 480px;flex-wrap:wrap;justify-content:center}
+.home-cats a {display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #cbdef7;border-radius:9px;color:#174da8;font-weight:600;min-height:42px;padding:5px 10px;font-size:14px}
+.ms-front .footer-links {flex-wrap:wrap;gap:10px 18px}
+.ms-front .footer-links .home-help {background:#ffdc87;color:#34250d;font-size:14px;min-height:44px}
+.ms-front .footer-links .home-help:hover {background:#ffedbf}
+.ms-front :is(.home-pick,.home-route,.home-terms,.ms-direct-card,.footer-links) a:focus-visible,.home-contact:focus-visible {outline:3px solid #ef9020;outline-offset:-3px}
+.home-contact {display:none}
+@media(min-width:980px){
+ .ms-front .ms-app-group .quick-app-grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* A 48px launcher only fits outside the 1120px container on wide screens. */
+@media(min-width:1280px) and (min-height:500px){
+ .home-contact {position:fixed;right:20px;bottom:24px;z-index:9;display:grid;place-items:center;width:48px;height:48px;background:var(--shop-blue);border:2px solid white;color:white;border-radius:50%;box-shadow:0 4px 15px #102f6138}
+}
+@media(max-width:900px){
+ .ms-front .hero-inner {display:block}
+ .ms-front .hero-copy {max-width:none;margin-bottom:12px}
+ .ms-front .nav-wrap {flex-direction:column;align-items:flex-start;gap:4px}
+ .ms-front .main-nav {width:100%;font-size:13px;column-gap:14px}
+ .home-cats {order:3;flex-basis:100%;justify-content:start}
+}
+@media(max-width:680px){
+ .ms-front .ms-home-hero {padding:15px 0}
+ .ms-front .hero-copy {font-size:13px}
+ .ms-front .main-nav {gap:0 13px}
+ .ms-front .main-nav a {min-height:32px}
+ .home-terms {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .home-terms a {min-height:36px;padding:3px 6px}
+ .home-pick,.home-route {margin:12px auto;padding:13px;gap:10px}
+ .home-pick span,.home-pick strong {display:block}
+ .home-pick span {font-size:14px}
+ .home-pick .home-buy {width:100%}
+ .home-route .home-help {font-size:13px;padding:8px 10px}
+ .home-cats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ms-front #quick-apps {padding:15px 0 20px}
+ .ms-front #quick-apps .section-heading {margin-bottom:10px}
+ .ms-front .home-card-shop {min-height:44px}
+ .ms-front .footer-links {gap:9px 14px}
+}
+@media(max-width:359px){
+ .ms-front .ms-app-group .quick-app-grid {grid-template-columns:1fr}
+ .home-route .home-help {width:100%}
+}
+@media(min-width:375px) and (max-width:680px){
+ .home-terms {grid-template-columns:repeat(4,auto);gap:4px;margin-top:8px}
+ .home-terms a {font-size:12px;padding:3px 2px;line-height:1.35;text-align:center}
+ .home-pick {display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px;gap:8px}
+ .home-pick strong {font-size:16px}
+ .home-pick span {font-size:13px;line-height:1.5}
+ .home-pick .home-buy {padding:8px 10px;font-size:14px}
+}
+@media(max-width:680px){
+ .ms-front .site-header {padding:6px 0}
+ .ms-front .main-nav {gap:0 10px;font-size:12px}
+ .ms-front .ms-home-hero {padding:12px 0}
+ .ms-front .hero-copy {margin-bottom:8px}
+ .ms-front #quick-apps .section-heading {gap:4px}
+ .ms-front #quick-apps .section-heading p {line-height:1.5}
+ .ms-front .ms-app-group-head {display:flex;flex-wrap:wrap;gap:0 8px}
+ .ms-front .ms-app-group-head p {font-size:12px}
+}
