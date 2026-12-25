@@ -20,14 +20,21 @@ export async function manageInvites(env,c,input){
  if(!regions.includes(region)||typeof id!=='string'||!id)reject();
  const kv=env.CMS_ACCOUNT_VAULT;
  const versionKey='invite-version:'+id;
+ if(action==='switch'){
+  if(typeof input.enabled!=='boolean')reject();
+  await eligible(env,c,id,region);
+  await kv.put(versionKey,(input.enabled?'on:':'off:')+random());
+  return {enabled:input.enabled};
+ }
  if(action==='revoke'){
   if(!/^[a-f0-9-]{36}$/.test(id))reject();
-  await kv.put(versionKey,random());
+  if(!(await kv.get(versionKey))?.startsWith('off:'))await kv.put(versionKey,random());
   return {revoked:true};
  }
  if(action!=='issue'||input.confirm!==true||!Number.isInteger(count)||count<1||count>20||![10,30,60].includes(minutes))reject();
  const record=await eligible(env,c,id,region);
  const version=await kv.get(versionKey);
+ if(version?.startsWith('off:'))reject();
  const expires=Date.now()+minutes*60000;
  const data=JSON.stringify({id,region,updatedAt:record.updatedAt,expires,version});
  const codes=await Promise.all(Array.from({length:count},async()=>{
@@ -43,7 +50,7 @@ export async function redeem(env,c,input){
   if(!regions.includes(region)||typeof code!=='string'||!/^[0-9a-f]{48}$/.test(code)||!['check','view'].includes(action))reject();
   const kv=env.CMS_ACCOUNT_VAULT;
   const g=JSON.parse(await kv.get(await lookup(code)));
-  if(!g||g.region!==region||!(g.expires>Date.now())||g.version!==await kv.get('invite-version:'+g.id))reject();
+  if(!g||g.version?.startsWith("off:")||g.region!==region||!(g.expires>Date.now())||g.version!==await kv.get('invite-version:'+g.id))reject();
   const r=await eligible(env,c,g.id,region);
   if(r.updatedAt!==g.updatedAt||g.expires<=Date.now())reject();
   return {email:r.email,expires:g.expires,remaining:g.expires-Date.now(),...(action==='view'?{password:r.password}:{})};

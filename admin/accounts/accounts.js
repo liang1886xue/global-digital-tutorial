@@ -33,7 +33,27 @@ function render(){
  const reveal=button('查看密码',async()=>{if(reveal.textContent==='隐藏密码'){hideSecret();return}reveal.disabled=true;const g=generation;try{const x=await api('accounts-reveal',{id:r.id});if(!isLogged||g!==generation||!card.isConnected)return;secret.textContent=x.record.password;reveal.textContent='隐藏密码';timer=setTimeout(hideSecret,20000)}catch(e){message(e.message,true)}finally{reveal.disabled=false}});
  actions.append(button('复制邮箱',()=>copy(r.email)),reveal,button('复制密码',async()=>{const g=generation;try{const x=await api('accounts-reveal',{id:r.id});if(isLogged&&generation===g&&card.isConnected)await copy(x.record.password)}catch(e){message(e.message,true)}}),button('编辑',()=>edit(r)));
  head.append(node('span',r.shared&&r.status==='active'?'访客可见':'仅后台可见','pill'));
- if(r.shared&&r.status==='active')actions.append(button('生成授权链接',()=>inviteDialog(r)));
+ if(r.shared&&r.status==='active'){
+  const enabled=r.invitesEnabled!==false;
+  const toggle=button('授权访客查看密码：'+(enabled?'已开启':'已关闭'),async()=>{
+   if(busy||!isLogged)return;
+   if(enabled&&!confirm('关闭后，此账号的所有旧授权链接将失效。已经复制的密码不受影响。确定关闭？'))return;
+   const g=generation;
+   busy=true;toggle.disabled=true;
+   try{
+    const result=await api('invite-manage',{action:'switch',region:r.region||'us',id:r.id,enabled:!enabled});
+    if(g!==generation||!isLogged)return;
+    r.invitesEnabled=result.enabled;render();
+    message(result.enabled?'已开启。请生成新链接，只有持链接的访客能查看密码。':'已关闭并撤销旧链接。各地同步可能需要约一分钟。');
+   }catch(e){message(e.message,true)}finally{busy=false;toggle.disabled=false}
+  });
+  toggle.setAttribute('role','switch');toggle.setAttribute('aria-checked',String(enabled));
+  toggle.setAttribute('aria-label','授权访客查看密码');
+  toggle.style.backgroundColor=enabled?'#e5f6eb':'#f0f3f7';
+  toggle.style.color=enabled?'#13633a':'#39485b';
+  actions.append(toggle);
+  if(enabled)actions.append(button('生成授权链接',()=>inviteDialog(r)));
+ }
  actions.append(button('撤销授权链接',async()=>{
   if(!confirm('撤销此账号所有临时链接？已复制的密码不会失效。'))return;
   try{await api('invite-manage',{action:'revoke',id:r.id,region:r.region||'us'});message('已提交撤销。各地同步可能需要约一分钟。')}catch(e){message(e.message,true)}
@@ -48,7 +68,7 @@ $('login-form').addEventListener('submit',async e=>{e.preventDefault();if(busy)r
 for(const b of $('regions').querySelectorAll('[data-region]'))b.onclick=()=>{if(busy)return;selectedRegion=b.dataset.region;clearEditor();render()};
 $('new').onclick=()=>edit(null);$('cancel').onclick=clearEditor;$('refresh').onclick=()=>refresh().catch(e=>message(e.message,true));
 $('logout').onclick=async()=>{try{await api('logout',{});lock();notifyAccountChange();message('已退出登录。')}catch(e){lock();message(e.message,true)}};
-$('account-form').addEventListener('submit',async e=>{e.preventDefault();if(busy||!isLogged)return;busy=true;$('save').disabled=true;try{const data=await api('accounts-save',{id:currentId,shared:$('shared').value==='yes',region:selectedRegion,email:$('email').value,password:$('account-password').value,status:$('state').value,notes:$('notes').value});$('account-password').value='';if(!isLogged)return;records=[data.record,...records.filter(r=>r.id!==data.record.id)];render();clearEditor();notifyAccountChange();message(data.publicStatusSynced===false?'账号已保存，但公开状态同步失败；请稍后刷新列表。':'已保存，公开状态将在缓存刷新后同步。',data.publicStatusSynced===false)}catch(e){message(e.message,true)}finally{busy=false;$('save').disabled=false}});
+$('account-form').addEventListener('submit',async e=>{e.preventDefault();if(busy||!isLogged)return;busy=true;$('save').disabled=true;try{const data=await api('accounts-save',{id:currentId,shared:$('shared').value==='yes',region:selectedRegion,email:$('email').value,password:$('account-password').value,status:$('state').value,notes:$('notes').value});$('account-password').value='';if(!isLogged)return;data.record.invitesEnabled=records.find(r=>r.id===data.record.id)?.invitesEnabled??true;records=[data.record,...records.filter(r=>r.id!==data.record.id)];render();clearEditor();notifyAccountChange();message(data.publicStatusSynced===false?'账号已保存，但公开状态同步失败；请稍后刷新列表。':'已保存，公开状态将在缓存刷新后同步。',data.publicStatusSynced===false)}catch(e){message(e.message,true)}finally{busy=false;$('save').disabled=false}});
 window.addEventListener('pagehide',lock);
 (async()=>{try{if((await api('session')).authenticated)await unlock()}catch(e){message(e.message,true)}})();
 

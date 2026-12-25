@@ -79,7 +79,13 @@ export async function onRequest({request,env,params}){
 
 
  if(route==='invite-manage'&&method==='POST')return response(await manageInvites(env,c,await json(request,1024)));
- if(route==='accounts-list'&&method==='GET')return response(await accountVault(env,c,route));
+ if(route==='accounts-list'&&method==='GET'){
+  const data=await accountVault(env,c,route);
+  await Promise.all(data.records.map(async r=>{
+   r.invitesEnabled=!(await env.CMS_ACCOUNT_VAULT.get('invite-version:'+r.id))?.startsWith('off:');
+  }));
+  return response(data);
+ }
  if(['accounts-save','accounts-reveal'].includes(route)&&method==='POST')return response(await accountVault(env,c,route,await json(request,8192)));
  if(route==='logout'&&method==='POST')return response({ok:true},200,cookies(''));
  if(route==='list'&&method==='GET')return response({records:C.parseCatalog(await read(env,'assets/tutorials.js'))});
