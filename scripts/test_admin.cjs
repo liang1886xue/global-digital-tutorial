@@ -45,12 +45,31 @@ assert.ok(!renderedCard.includes('tawk.js'));
 const support = 'https://tawk.to/chat/6b223f0109ad0043b3f7f062/1k9usc7tq';
 assert.equal(renderedCard.split(support).length,2);
 assert.match(renderedCard, /class="ms-customer"/);
-for (const region of ['hk','jp','tw','kr']) {
- const regional = C.page({...d, slug:'apple-id-'+region+'-app-store-login'});
- assert.ok(regional.includes('data-region="'+region+'"'));
- assert.equal(regional.split(support).length,2);
- assert.ok(!regional.includes('tawk.js'));
- assert.match(regional,/script-src &apos;self&apos;/);
+// Validate both the editor output and the deployed template, including region isolation.
+function checkRegion(page, region, label) {
+ const mounts=page.match(/<(?:div|iframe)\b[^>]*\bdata-note-region="[^"]*"[^>]*>/g)||[];
+ assert.equal(mounts.length,1,label+' must contain exactly one regional card');
+ assert.ok(mounts[0].includes('data-note-region="'+region+'"'),label+' wrong card region');
+ const target='/cards/?region='+region+'&amp;embed=1';
+ if(region==='us'){
+  assert.match(mounts[0],/^<div\b/);
+  assert.equal((page.match(/\bdata-card-mount\b/g)||[]).length,1);
+  assert.match(page,/<script\b[^>]*src="\/cards\/app\.js(?:\?[^"]*)?"/);
+  assert.ok(page.includes('href="'+target+'"'),label+' wrong fallback link');
+ }else{
+  assert.match(mounts[0],/^<iframe\b/);
+  assert.ok(mounts[0].includes('src="'+target+'"'),label+' wrong frame source');
+  assert.match(page,/<script\b[^>]*src="\/cards\/frame\.js(?:\?[^"]*)?"/);
+ }
+ assert.ok(!page.includes('data-apple-id-card'),label+' duplicate legacy card');
+ assert.equal(page.split(support).length,2,label+' support link');
+ assert.ok(!page.includes('tawk.js'),label+' embedded widget');
+ assert.match(page,/script-src &apos;self&apos;/);
+}
+for (const region of ['us','hk','jp','tw','kr']) {
+ const slug=region==='us'?'tutorial-20261224-49c0fe32':'apple-id-'+region+'-app-store-login';
+ checkRegion(C.page({...d,slug}),region,slug+' preview');
+ checkRegion(read('articles/'+slug+'/index.html'),region,slug+' published');
 }
 assert.ok(!html.includes(support));
 
