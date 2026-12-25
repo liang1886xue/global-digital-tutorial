@@ -1,0 +1,21 @@
+.site-header{position:static;height:auto}
+.site-header .nav-wrap{height:auto;min-height:75px;flex-wrap:wrap}
+.site-header,.article-page-head{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.article-page-head :is(.page-title,.page-intro,.breadcrumbs),.site-header .brand{height:auto;max-height:none;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.article-page-head .page-title{line-height:1.45;text-wrap:pretty}
+.article-page-head .page-intro{display:block;font-size:16px;line-height:1.85}
+.article-content .region-offer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-left:5px solid var(--accent);margin:20px 0;padding:18px 20px}
+.region-offer>div{flex:1 1 340px;min-width:0;color:var(--muted);font-size:14px}
+.region-offer strong{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.article-content .region-offer a.region-buy{display:block;background:var(--accent);color:white;text-decoration:none;padding:11px 16px;border-radius:10px;text-align:center;line-height:1.6;font-weight:650}
+.region-buy:hover{filter:brightness(.9)}
+.article-content table.region-fix{display:table;width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:15px;line-height:1.75}
+.region-fix :is(th,td){padding:10px;border:1px solid #dce4ed;vertical-align:top;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.region-fix th:first-child{width:31%}
+.region-fix th{background:#f3f7fc;color:#203755}
+@media(max-width:600px){
+ .article-content .region-offer{padding:15px;gap:12px}
+ .region-buy{width:100%}
+ .article-content table.region-fix{font-size:14px}
+ .region-fix :is(th,td){padding:7px}
+}
