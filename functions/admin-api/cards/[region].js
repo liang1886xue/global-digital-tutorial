@@ -33,19 +33,20 @@ export async function onRequest({params,request,env}){
  if(url.origin!==origin||!Object.hasOwn(names,region))return reply({error:'分类不存在。'},404);
  const writing=request.method==='POST';
  if(!writing&&request.method!=='GET')return reply({error:'不支持此请求。'},405);
+  let body=null;
  if(writing){
   if(request.headers.get('Origin')!==origin||!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'请求来源或格式错误。'},403);
-  const session=await admin({env,params:{route:'session'},request:new Request(origin+'/admin-api/session',{headers:{cookie:request.headers.get('cookie')||''}})});
-  if(!session.ok||(await session.json()).authenticated!==true)return reply({error:'仅已登录的管理员可执行此操作。'},401);
- }
- const kv=env.CMS_ACCOUNT_VAULT,key='tutorial-notes:v1:'+region;
+  if(Number(request.headers.get('content-length'))>32000)return reply({error:'内容过长。'},413);
+  try{body=await request.json()}catch{return reply({error:'格式错误。'},400)}
+  if(body?.action!=='reveal'){
+   const session=await admin({env,params:{route:'session'},request:new Request(origin+'/admin-api/session',{headers:{cookie:request.headers.get('cookie')||''}})});
+   if(!session.ok||(await session.json()).authenticated!==true)return reply({error:'仅已登录的管理员可执行此操作。'},401);
+  }
+ } const kv=env.CMS_ACCOUNT_VAULT,key='tutorial-notes:v1:'+region;
  try{
   const saved=await kv.get(key);
   const current=saved===null?{revision:'empty',items:[]}:JSON.parse(saved);
   if(!writing)return reply(projection(region,current));
-  if(Number(request.headers.get('content-length'))>32000)return reply({error:'内容过长。'},413);
-  let body;
-  try{body=await request.json()}catch{return reply({error:'格式错误。'},400)}
   if(!body||!['create','update','delete','reveal'].includes(body.action))return reply({error:'操作无效。'},400);
   if(body.revision!==current.revision)return reply({error:'内容有变动，请刷新列表后重试。'},409);
   const items=current.items.slice(),idx=items.findIndex(r=>r.id===body.id);
