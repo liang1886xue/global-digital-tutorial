@@ -1,3 +1,4 @@
+import {manageInvites,redeem} from '../_lib/invitations.mjs';
 import {CMS as C} from '../_lib/cms.mjs';
 import {accountVault} from '../_lib/account-vault.mjs';
 const REPO='https://api.github.com/repos/liang1886xue/global-digital-tutorial';
@@ -73,9 +74,11 @@ export async function onRequest({request,env,params}){
  return response({authenticated:true,configured:!!env.CMS_GITHUB_TOKEN},200,cookies(v+'.'+await sign(v,c.sessionKey)));
  }
  if(route==='session'&&method==='GET')return response({authenticated:await logged(request,c),configured:!!env.CMS_GITHUB_TOKEN});
+ if(route==='invite-use'&&method==='POST')return response(await redeem(env,c,await json(request,512)));
  if(!await logged(request,c))return response({error:'请重新登录。'},401);
 
 
+ if(route==='invite-manage'&&method==='POST')return response(await manageInvites(env,c,await json(request,1024)));
  if(route==='accounts-list'&&method==='GET')return response(await accountVault(env,c,route));
  if(['accounts-save','accounts-reveal'].includes(route)&&method==='POST')return response(await accountVault(env,c,route,await json(request,8192)));
  if(route==='logout'&&method==='POST')return response({ok:true},200,cookies(''));
