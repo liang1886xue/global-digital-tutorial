@@ -23,7 +23,9 @@ async function open(key,id,value){
  }catch{fail('无法解密记录，请联系站长检查密钥配置。',503)}
 }
 const small=(v,max)=>typeof v==='string'&&v.length<=max;
-const safeRecord=r=>({id:r.id,email:r.email,status:r.status,notes:r.notes,updatedAt:r.updatedAt});
+const regions=['us','hk','jp','tw','kr'];
+const regionOf=r=>r.region||'us';
+const safeRecord=r=>({id:r.id,email:r.email,status:r.status,notes:r.notes,updatedAt:r.updatedAt,region:regionOf(r)});
 const summaryKey='public:apple-id-status:v1';
 async function listRecords(kv,key){
  const out=[];let cursor;
@@ -41,6 +43,7 @@ async function listRecords(kv,key){
  return out.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
 }
 async function synchronizeStatus(kv,records){
+ records=records.filter(r=>regionOf(r)==='us');
  const status=records.some(r=>r.status==='active')?'active':records.length?'paused':'empty';
  const updatedAt=records.reduce((latest,r)=>r.updatedAt>latest?r.updatedAt:latest,'')||null;
  const data=JSON.stringify({status,updatedAt});
@@ -72,7 +75,10 @@ export async function accountVault(env,config,route,input){
  if(!small(input.email,254)||!/^\S+@[^\s@]+\.[^\s@]+$/.test(input.email.trim())||!small(input.password,512)||!small(input.notes,500)||!['active','paused'].includes(input.status))fail('请检查邮箱、密码、状态和备注。');
  const previous=raw?await open(key,id,raw):null;
  if(!input.password&&!previous)fail('请输入账号密码。');
- const record={id,email:input.email.trim(),password:input.password||previous.password,status:input.status,notes:input.notes,updatedAt:new Date().toISOString()};
+ const region=input.region===undefined?(previous?regionOf(previous):'us'):input.region;
+ if(!regions.includes(region))fail('请选择有效账号地区。');
+ if(previous&&region!==regionOf(previous))fail('已有账号不能更换地区，请在对应地区添加新账号。');
+ const record={id,region,email:input.email.trim(),password:input.password||previous.password,status:input.status,notes:input.notes,updatedAt:new Date().toISOString()};
  await kv.put(prefix+id,await seal(key,id,record));
  let publicStatusSynced=true;
  try{

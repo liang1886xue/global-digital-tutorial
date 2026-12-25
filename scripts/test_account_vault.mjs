@@ -46,6 +46,20 @@ assert.equal((await (await status('https://preview.example.invalid')).json()).pu
 assert.deepEqual(await (await call('accounts-public')).json(),{publicEmail});
 assert.equal((await call('accounts-public',{email:'',confirmPublic:false})).status,200);
 assert.equal((await (await status()).json()).publicEmail,null);
+// Region separation and backwards-compatible US records.
+const hk={...demo,email:'hk@example.invalid',region:'hk'};
+res=await call('accounts-save',hk);assert.equal(res.status,200);
+const hkRecord=(await res.json()).record;assert.equal(hkRecord.region,'hk');
+assert.equal((await call('accounts-save',{...hk,id:hkRecord.id,region:'jp'})).status,400);
+assert.equal((await call('accounts-save',{...hk,region:'invalid'})).status,400);
+for(const region of ['jp','tw','kr']){
+ res=await call('accounts-save',{...demo,region,email:region+'@example.invalid'});
+ assert.equal(res.status,200);assert.equal((await res.json()).record.region,region);
+}
+res=await call('accounts-list');const regional=(await res.json()).records;
+assert.equal(regional.find(r=>r.id===record.id).region,'us');
+assert.equal(regional.filter(r=>r.region==='hk').length,1);
+assert.ok(!JSON.stringify(await (await status()).json()).includes(hk.email));
 cookie=undefined;assert.equal((await call('accounts-reveal',{id:record.id})).status,401);
 console.log('Public status: explicitly designated email only; anonymous GET, authenticated opt-in and clear, preview isolation verified.');
 console.log('Private account vault: authentication, CSRF, encrypted KV, list without password, reveal, update, and unauthorized denial passed.');

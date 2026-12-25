@@ -1,5 +1,69 @@
 window.TUTORIALS = [
   {
+    "title": "韩国 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍韩区 Apple ID 的商店登录、退出、应用查找与账号安全，说明韩元（KRW）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-25",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "韩国 Apple ID",
+      "韩区苹果账号",
+      "韩国 App Store",
+      "韩区 App Store 登录教程",
+      "韩区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-kr-app-store-login/",
+    "cms": true
+  },
+  {
+    "title": "台湾 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍台区 Apple ID 的商店登录、退出、应用查找与账号安全，说明新台币（TWD）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-25",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "台湾 Apple ID",
+      "台区苹果账号",
+      "台湾 App Store",
+      "台区 App Store 登录教程",
+      "台区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-tw-app-store-login/",
+    "cms": true
+  },
+  {
+    "title": "日本 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍日区 Apple ID 的商店登录、退出、应用查找与账号安全，说明日元（JPY）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-25",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "日本 Apple ID",
+      "日区苹果账号",
+      "日本 App Store",
+      "日区 App Store 登录教程",
+      "日区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-jp-app-store-login/",
+    "cms": true
+  },
+  {
+    "title": "香港 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍港区 Apple ID 的商店登录、退出、应用查找与账号安全，说明港币（HKD）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-25",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "香港 Apple ID",
+      "港区苹果账号",
+      "香港 App Store",
+      "港区 App Store 登录教程",
+      "港区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-hk-app-store-login/",
+    "cms": true
+  },
+  {
     "title": "免费共享美区 Apple ID：账号与登录教程",
     "description": "了解 iPhone 和 iPad 的 App Store 账户登录、退出、应用下载与常见验证问题处理方法，以及 Apple 账户安全和官方管理入口。",
     "category": "software",
