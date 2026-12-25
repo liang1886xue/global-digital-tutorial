@@ -33,3 +33,36 @@
 .ms-promo.ms-banner a.ms-go::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;cursor:pointer}
 .ms-promo.ms-banner:hover{border-color:#a9baf0;box-shadow:0 4px 14px rgba(64,91,215,.10)}
 .ms-promo.ms-banner:focus-within{outline:3px solid #a7c0ff;outline-offset:3px}
+
+/* Store recommendations */
+.ms-promo.ms-banner .ms-banner-ad{background:#eaf2ff;color:#22529a;font-size:11px;font-weight:650;border:0;border-radius:12px;padding:3px 8px;top:6px;right:9px}
+.ms-promo.ms-banner .ms-banner-title{font-weight:700}
+.ms-promo.ms-banner a.ms-go{margin-top:10px;min-height:40px}
+.ms-choice,.ms-choice *{box-sizing:border-box}
+.ms-choice{--accent:#1853bf;--ink:#172e50;--muted:#415675;--tone:#edf4ff;--edge:#d1dff6;display:block;clear:both;max-width:100%;background:linear-gradient(112deg,#f6faff,#fff 75%);border:1px solid var(--edge);border-radius:16px;padding:clamp(16px,3vw,24px);margin:30px 0;font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.ms-choice.ms-choice-end{--accent:#087365;--ink:#143c3b;--muted:#385b5a;--tone:#e4f6ef;--edge:#c7e5db;background:linear-gradient(112deg,#f1fbf8,#fff 75%)}
+.ms-choice-top,.ms-choice-row,.ms-benefits{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px}
+.ms-choice .ms-choice-top strong{font-size:clamp(17px,2vw,20px);font-weight:750;color:var(--ink);line-height:1.45}
+.ms-choice-top strong span{font-size:.79em;color:var(--accent);margin:0 2px}
+.ms-choice-top small{font-size:12px;color:var(--muted)}
+.ms-choice-options{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0;color:var(--muted)}
+.ms-choice-options div+div{border-left:1px solid var(--edge);padding-left:18px}
+.ms-choice-options b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}
+.ms-choice-options div+div b{color:var(--accent)}
+.ms-choice-row{border-top:1px solid var(--edge);padding-top:15px;gap:12px}
+.ms-choice .ms-benefits{justify-content:flex-start;gap:5px 12px;color:var(--muted);font-size:12px;font-weight:550}
+.ms-benefits span::before{content:"✓";color:var(--accent);font-weight:750;margin-right:4px}
+.ms-choice .ms-choice-row a.ms-choice-link{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:10px 17px;background:var(--accent);color:white;font-size:15px;font-weight:650;border-radius:10px;line-height:1.45;text-decoration:none;max-width:100%;border:0}
+.ms-choice .ms-choice-row a.ms-choice-link:hover{filter:brightness(.91)}
+.ms-choice a.ms-choice-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:780px){.ms-choice .ms-choice-row a.ms-choice-link{width:100%}}
+@media(max-width:600px){
+.ms-promo.ms-banner .ms-banner-ad{position:static;grid-column:1/2;grid-row:2;justify-self:start;align-self:center;white-space:nowrap}
+.ms-promo.ms-banner a.ms-go{grid-column:2/3;grid-row:2;margin:0;width:100%;padding:9px 6px}
+.ms-promo.ms-banner .ms-banner-title{padding-right:0}
+.ms-choice{margin:24px 0;font-size:14px}
+.ms-choice-options{grid-template-columns:1fr;gap:11px;margin:12px 0}
+.ms-choice-options div+div{border:0;padding:0}
+.ms-choice-options b{display:inline;margin-right:8px}
+.ms-choice .ms-benefits{gap:5px 9px}
+}

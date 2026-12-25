@@ -30,8 +30,8 @@
     // A versioned stylesheet also covers older pages without an ad stylesheet.
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '/assets/misheng-store.css?v=20261223-banner-click';
-    if (!document.querySelector('link[href="/assets/misheng-store.css?v=20261223-banner-click"]')) document.head.appendChild(style);
+    style.href = '/assets/misheng-store.css?v=20261225-choice';
+    if (!document.querySelector('link[href="/assets/misheng-store.css?v=20261225-choice"]')) document.head.appendChild(style);
     const isHome = location.pathname === '/';
     const title = '米盛商城 | 海外App应用账号';
     function render(box) {
@@ -42,7 +42,7 @@
       box.classList.add('ms-promo', 'ms-banner');
       box.classList.toggle('ms-home', isHome);
       box.setAttribute('role','region');
-      box.setAttribute('aria-label','米盛商城广告');
+      box.setAttribute('aria-label','米盛商城推荐方案');
       const logo = document.createElement('span');
       logo.className = 'ms-banner-logo';
       logo.setAttribute('aria-hidden','true');
@@ -61,11 +61,11 @@
       button.href = url.href;
       button.target = '_blank';
       button.rel = 'sponsored noopener noreferrer';
-      button.setAttribute('aria-label','了解详情 · 米盛商城（新窗口打开）');
-      button.textContent = '了解详情 ↗';
+      button.setAttribute('aria-label','自动发货直通 · 米盛商城（新窗口打开）');
+      button.textContent = '自动发货直通 ↗';
       const ad = document.createElement('span');
       ad.className = 'ms-banner-ad';
-      ad.textContent = '广告';
+      ad.textContent = '推荐方案';
       box.replaceChildren(logo,body,button,ad);
     }
     let boxes = [...document.querySelectorAll('.ms-promo')];
@@ -123,7 +123,7 @@
     a.href = url.href;
     if (!a.classList.contains('ms-go')) return;
     // Preserve the unified banner call to action after attribution parameters are added.
-    if (!a.closest('.ms-banner')) a.textContent = '了解详情 ↗';
+    if (!a.closest('.ms-banner')) a.textContent = '自动发货直通 ↗';
     const box = a.closest('.ms-promo');
     const footer = box && box.previousElementSibling;
     if (footer && footer.matches('article > footer')) footer.before(box);
