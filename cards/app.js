@@ -1,7 +1,16 @@
-const $=id=>document.getElementById(id),admin=document.body.hasAttribute('data-admin')
+// The US article participates in normal document flow, without iframe sizing.
+const inline=document.getElementById('us-public-cards')
+const admin=!inline&&document.body.hasAttribute('data-admin')
+let root=document
+if(inline){
+ const mount=inline.querySelector('[data-card-mount]')
+ root=mount.attachShadow({mode:'open'})
+ root.innerHTML='<link rel="stylesheet" href="/cards/style.css?v=3-mobile"><div class="embed" style="font:16px/1.6 system-ui,sans-serif;color:#142b4a;text-align:left"><main><nav id="tabs" hidden></nav><header><h2 id="title"></h2><span id="count"></span></header><div id="list"></div><p id="notice" role="status"></p></main></div>'
+}
+const $=id=>root.getElementById(id)
 const regions={us:'美国',hk:'香港',tw:'台湾',jp:'日本',kr:'韩国'}
 const query=new URLSearchParams(location.search),embed=!admin&&(query.get('embed')==='1'||self!==top)
-let region=Object.hasOwn(regions,query.get('region'))?query.get('region'):'us'
+let region=!inline&&Object.prototype.hasOwnProperty.call(regions,query.get('region'))?query.get('region'):'us'
 let data=null,editId=null,busy=false,timer
 function note(s,temporary=false){clearTimeout(timer);$('notice').textContent=s;if(temporary)timer=setTimeout(()=>note(''),3000)}
 function el(tag,text,cls){const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n}
@@ -89,6 +98,10 @@ async function load(){
   $('embed').onclick=()=>copy('<iframe title="'+regions[region]+'公开卡片" src="'+link.replace('&','&amp;')+'" width="100%" height="440" style="border:0" loading="lazy" allow="clipboard-write"></iframe>')
  }
  data=await api('cards/'+region);render();note('')
+ if(inline){
+  inline.style.display=data.items.length?'block':'none'
+  inline.querySelector('a').hidden=true
+ }
  if(admin)$('add').disabled=false
 }
 async function unlock(){
@@ -104,11 +117,23 @@ if(admin){
  $('editor').onsubmit=e=>{e.preventDefault();save({action:editId?'update':'create',id:editId,title:$('heading').value,status:$('tag').value,text:$('text').value})}
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
  lock();run(async()=>{if((await api('session')).authenticated)await unlock();else note('')})
+}else if(inline){
+ const refresh=()=>run(async()=>{
+  try{await load()}catch{
+   inline.style.display='block'
+   inline.querySelector('a').hidden=false
+   note('卡片加载失败，请重试或单独打开。')
+   $('list').replaceChildren(button('重试',refresh))
+  }
+ })
+ refresh()
+ window.addEventListener('pageshow',e=>{if(e.persisted)refresh()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 }else{
  document.body.classList.toggle('embed',embed);$('tabs').hidden=embed;run(load)
 }
 
-if(embed&&self!==top){
+if(!inline&&embed&&self!==top){
  const send=()=>parent.postMessage({type:'tutorial-card-height',region,height:data&&!data.items.length?0:Math.ceil(document.querySelector('main').getBoundingClientRect().height)},location.origin)
  new ResizeObserver(send).observe(document.querySelector('main'))
  window.addEventListener('load',send)
