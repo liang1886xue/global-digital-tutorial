@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "免费共享台湾 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍台区 Apple ID 的商店登录、退出、应用查找与账号安全，说明新台币（TWD）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-26",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "台湾 Apple ID",
+      "台区苹果账号",
+      "台湾 App Store",
+      "台区 App Store 登录教程",
+      "台区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-tw-app-store-login/",
+    "cms": true
+  },
+  {
     "title": "免费共享韩国 Apple ID：账号与 App Store 登录教程",
     "description": "介绍韩区 Apple ID 的商店登录、退出、应用查找与账号安全，说明韩元（KRW）价格、地区设置及常见下载问题。",
     "category": "software",
@@ -29,22 +45,6 @@ window.TUTORIALS = [
       "港区苹果商店下载"
     ],
     "url": "/articles/apple-id-hk-app-store-login/",
-    "cms": true
-  },
-  {
-    "title": "台湾 Apple ID：账号与 App Store 登录教程",
-    "description": "介绍台区 Apple ID 的商店登录、退出、应用查找与账号安全，说明新台币（TWD）价格、地区设置及常见下载问题。",
-    "category": "software",
-    "date": "2026-12-25",
-    "readTime": "约 3 分钟",
-    "keywords": [
-      "台湾 Apple ID",
-      "台区苹果账号",
-      "台湾 App Store",
-      "台区 App Store 登录教程",
-      "台区苹果商店下载"
-    ],
-    "url": "/articles/apple-id-tw-app-store-login/",
     "cms": true
   },
   {
