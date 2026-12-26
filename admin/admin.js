@@ -97,7 +97,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearApple
 window.addEventListener('pagehide',clearApplePrivatePreview);
 if(typeof BroadcastChannel!=='undefined'){const ch=new BroadcastChannel('misheng-account-updated');ch.onmessage=()=>{if(logged&&!$('previewPanel').hidden&&applePreviewMode==='manager')refreshAppleAdmin()}}
 function usedImages(body){return [...body.matchAll(/^!\[([^\]\n]+)\]\(([^)]+)\)\s*$/gm)].map(x=>x[2])}
-$('previewBtn').addEventListener('click',()=>{const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(d.description||C.summary(d.body))+'</p><div class="ad-preview">米盛商城 | 海外App应用账号 · 推荐方案</div>'+C.renderBody(d.body,map);$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
+$('previewBtn').addEventListener('click',()=>{const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(C.pageIntro(d)||C.summary(d.body))+'</p>'+C.renderPreviewBody(d,map);$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
 $('closePreview').addEventListener('click',closePreview);
 let draftDownload=null;
 function clearDraftDownload(){
