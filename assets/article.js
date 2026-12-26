@@ -1,3 +1,49 @@
+// The CMS can republish the old card or an iframe. Normalize only the five
+// regional tutorials before the legacy deferred scripts inspect the document.
+(() => {
+  const match = /^\/articles\/(?:apple-id-(hk|jp|tw|kr)-app-store-login|tutorial-20261224-49c0fe32)(?:\/index\.html|\/)?$/.exec(location.pathname);
+  if (!match) return;
+  const region = match[1] || 'us';
+  const label = {us:'美区',hk:'香港',tw:'台湾',jp:'日本',kr:'韩国'}[region];
+  const content = document.querySelector('[data-article-content]');
+  if (!content) return;
+  const mount = content.querySelector('div[data-note-region] [data-card-mount]');
+  if (!mount) {
+    content.querySelectorAll('[data-apple-id-card], iframe[data-note-region]').forEach(el => el.remove());
+    const first = content.querySelector(':scope > p');
+    const card = '<div id="'+region+'-public-cards" data-note-region="'+region+'" style="min-width:0;scroll-margin-top:92px"><div data-card-mount></div><a href="/cards/?region='+region+'&amp;embed=1">单独打开'+label+'卡片</a></div>';
+    (first || content).insertAdjacentHTML(first ? 'afterend' : 'afterbegin', card);
+  }
+  if (!document.querySelector('script[src^="/cards/app.js"]')) {
+    const script = document.createElement('script');
+    script.type = 'module';
+    script.src = '/cards/app.js?v=5-regional';
+    document.head.append(script);
+  }
+  const layout = content.closest('.article-layout');
+  if (layout) {
+    layout.querySelector('.article-toc')?.remove();
+    layout.style.cssText='display:block;max-width:860px;margin-inline:auto';
+  }
+  if (!document.querySelector('link[href^="/assets/region-guide.css"]')) {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = '/assets/region-guide.css';
+    document.head.append(css);
+  }
+  const banner = document.querySelector('.ms-banner');
+  if (banner) {
+    banner.setAttribute('aria-label','米盛商城推荐方案');
+    const badge = banner.querySelector('.ms-banner-ad');
+    if (badge) badge.textContent='推荐方案';
+    const go = banner.querySelector('.ms-go');
+    if (go) {
+      go.textContent='自动发货直通 ↗';
+      go.setAttribute('aria-label','自动发货直通 · 米盛商城（新窗口打开）');
+    }
+  }
+})();
+
 (() => {
   const content = document.querySelector('[data-article-content]');
   const toc = document.getElementById('article-toc-list');

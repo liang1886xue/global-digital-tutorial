@@ -1,5 +1,5 @@
-// The US article participates in normal document flow, without iframe sizing.
-const inline=document.getElementById('us-public-cards')
+// Match only the public article mount, never the management form.
+const inline=document.querySelector("article div[data-note-region] > [data-card-mount]")?.parentElement
 const admin=!inline&&document.body.hasAttribute('data-admin')
 let root=document
 if(inline){
@@ -10,7 +10,7 @@ if(inline){
 const $=id=>root.getElementById(id)
 const regions={us:'美国',hk:'香港',tw:'台湾',jp:'日本',kr:'韩国'}
 const query=new URLSearchParams(location.search),embed=!admin&&(query.get('embed')==='1'||self!==top)
-let region=!inline&&Object.prototype.hasOwnProperty.call(regions,query.get('region'))?query.get('region'):'us'
+let region=inline?inline.dataset.noteRegion:Object.prototype.hasOwnProperty.call(regions,query.get('region'))?query.get('region'):'us'
 const updates=typeof BroadcastChannel==="function"?new BroadcastChannel("region-card-saves"):null
 let data=null,editId=null,busy=false,timer
 function note(s,temporary=false){clearTimeout(timer);$('notice').textContent=s;if(temporary)timer=setTimeout(()=>note(''),3000)}
