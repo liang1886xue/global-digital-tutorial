@@ -4,7 +4,32 @@ const C=window.CMS,$=id=>document.getElementById(id),api='/admin-api/';
 let logged=false,configured=false,records=[],editing=null,images=new Map(),busy=false,uploading=false,applePreviewGeneration=0,applePreviewMode="manager";
 const fields=['title','slug','category','body','description','keywords'];
 function status(message,error=false){$('status').hidden=false;$('status').textContent=message;$('status').classList.toggle('error',error)}
-function setBusy(value){busy=value;for(const id of ['connect','publish','new','listBtn','disconnect','saveDraft','importDraft','files','insertImages'])$(id).disabled=value}
+const protectedSlugs=new Set([
+  'tutorial-20261224-49c0fe32',
+  'apple-id-hk-app-store-login',
+  'apple-id-tw-app-store-login',
+  'apple-id-jp-app-store-login',
+  'apple-id-kr-app-store-login',
+  'us-apple-id-security-question-change',
+  'us-apple-id-app-update-device-change',
+  'us-apple-id-first-login-verification',
+  'us-apple-id-purchase-download-guide',
+  'us-apple-id-private-vs-shared'
+]);
+const protectionNote=document.createElement('p');
+protectionNote.hidden=true;
+protectionNote.setAttribute('role','status');
+protectionNote.textContent='此网址已受保护，后台发布会覆盖定制内容。可继续编辑、预览和导出草稿。请通过仓库更新原文。';
+$('articleForm').before(protectionNote);
+function isProtected(){
+  return protectedSlugs.has(editing?.slug)||protectedSlugs.has($('slug').value.trim());
+}
+function syncPublish(){
+  const locked=isProtected();
+  protectionNote.hidden=!locked;
+  $('publish').disabled=busy||uploading||locked;
+}
+function setBusy(value){busy=value;for(const id of ['connect','new','listBtn','disconnect','saveDraft','importDraft','files','insertImages'])$(id).disabled=value;syncPublish()}
 async function request(path,method='GET',data){
  const r=await fetch(api+path,{method,headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined,cache:'no-store',credentials:'same-origin',redirect:'error'});
  let result;try{result=await r.json()}catch{throw Error('后台接口尚未部署或不可用。')}
@@ -20,7 +45,7 @@ $('loginForm').addEventListener('submit',async ev=>{ev.preventDefault();if(busy)
 $('disconnect').addEventListener('click',async()=>{closePreview();try{await request('logout','POST');updateSession({authenticated:false,configured});records=[];$('listing').hidden=true;closePreview();status('已退出登录。')}catch(e){status(e.message,true)}});
 function draft(){return Object.fromEntries(fields.map(id=>[id,$(id).value]))}
 function ensureSlug(){if(!$('slug').value.trim())$('slug').value='tutorial-'+C.today().replace(/-/g,'')+'-'+crypto.randomUUID().slice(0,8);if(!C.validSlug($('slug').value.trim()))throw Error('请填写有效的网址短名。');return $('slug').value.trim()}
-function seo(){const d=draft();$('seoTitle').textContent=(d.title||'文章标题')+'｜米盛教程';$('seoUrl').textContent=C.BASE+'/articles/'+(d.slug||'…')+'/';$('seoDescription').textContent=d.description||C.summary(d.body)||'这里显示搜索摘要。'}
+function seo(){syncPublish();const d=draft();$('seoTitle').textContent=(d.title||'文章标题')+'｜米盛教程';$('seoUrl').textContent=C.BASE+'/articles/'+(d.slug||'…')+'/';$('seoDescription').textContent=d.description||C.summary(d.body)||'这里显示搜索摘要。'}
 fields.forEach(id=>$(id).addEventListener('input',seo));
 function clearEditor(){editing=null;for(const id of fields)$(id).value='';$('category').value='software';images.clear();$('slug').readOnly=false;$('editorTitle').textContent='新建文章';$('mode').textContent='草稿';$('publish').textContent='发布文章';$('listing').hidden=true;$('editor').hidden=false;closePreview();$('imagePanel').hidden=true;$('images').replaceChildren();$('files').value='';seo()}
 $('new').addEventListener('click',()=>{if(($('body').value||$('title').value)&&!confirm('新建会清空当前编辑内容，继续吗？'))return;clearEditor()});
@@ -39,7 +64,7 @@ async function processFile(file,slug){
  images.set(path,{data,alt:'',inserted:false});
 }
 function drawImages(){const box=$('images');box.replaceChildren();for(const [path,im] of images){const row=document.createElement('div');row.className='image-row';const img=document.createElement('img');img.src=im.data;img.alt='待上传图片预览';const label=document.createElement('label');label.textContent=im.inserted?'已插入图片说明':'图片说明（必填）';const input=document.createElement('input');input.value=im.alt;input.placeholder='例如：设置页面中的 Apple 账户入口';input.disabled=im.inserted;input.addEventListener('input',()=>im.alt=input.value);label.append(input);row.append(img,label);box.append(row)}}
-$('files').addEventListener('change',async()=>{if(busy||uploading)return;uploading=true;$('publish').disabled=true;try{const slug=ensureSlug(),files=[...$('files').files];if(images.size+files.length>10)throw Error('每次最多添加 10 张图片。');for(const file of files)await processFile(file,slug);$('slug').readOnly=true;drawImages();seo();status('图片已压缩。填写说明后点击“插入已选图片”。')}catch(e){drawImages();status(e.message,true)}finally{uploading=false;$('publish').disabled=false;$('files').value=''}});
+$('files').addEventListener('change',async()=>{if(busy||uploading)return;uploading=true;syncPublish();try{const slug=ensureSlug(),files=[...$('files').files];if(images.size+files.length>10)throw Error('每次最多添加 10 张图片。');for(const file of files)await processFile(file,slug);$('slug').readOnly=true;drawImages();seo();status('图片已压缩。填写说明后点击“插入已选图片”。')}catch(e){drawImages();status(e.message,true)}finally{uploading=false;syncPublish();$('files').value=''}});
 $('insertImages').addEventListener('click',()=>{const pending=[...images].filter(([,x])=>!x.inserted);if(pending.some(([,x])=>!x.alt.trim()||/[\[\]\n]/.test(x.alt))){status('每张图片都需要清晰说明，不能包含方括号。',true);return}for(const [path,im] of pending){insert('\n\n!['+im.alt.trim()+']('+path+')\n\n');im.inserted=true}drawImages();if(pending.length)status('已插入正文，发布时将一起上传图片。')});
 $('appleCardBtn').addEventListener('click',()=>{if($('body').value.split(/\r?\n/).some(C.isAppleCardLine)){status('正文已有 Apple ID 卡片。');return}insert('\n\n[apple-id-card]\n\n');status('已插入 Apple ID 卡片，点击预览检查。')});
 $('copyAppleCard').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('[apple-id-card]');status('已复制简码，请粘贴至正文独立一行。')}catch{status('请手动复制：[apple-id-card]')}});
@@ -78,6 +103,7 @@ $('saveDraft').addEventListener('click',()=>{if(images.size){status('草稿导�
 $('importDraft').addEventListener('change',async()=>{const f=$('importDraft').files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('草稿文件过大。');const d=JSON.parse(await f.text());if(!fields.every(id=>typeof d[id]==='string'))throw Error('草稿格式不正确。');if(($('body').value||$('title').value)&&!confirm('导入会替换当前草稿，继续吗？'))return;clearEditor();fields.forEach(id=>$(id).value=d[id]);seo();status('草稿已导入，请检查图片并重新上传未发布的截图。')}catch(e){status(e.message,true)}finally{$('importDraft').value=''}});
 $('articleForm').addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy||uploading)return;if(!logged||!configured){status('请先登录并确认发布密钥已配置，内容不会丢失。',true);return}
+ if(isProtected()){syncPublish();status(protectionNote.textContent,true);return}
  let d;
  try{ensureSlug();d=C.normalize({...draft(),datePublished:editing?.datePublished});if([...images.values()].some(x=>!x.inserted))throw Error('还有图片未插入正文，请插入后再发布。');const prior=new Set(usedImages(editing?.body||''));for(const p of usedImages(d.body)){if(!C.validImage(p)||(!images.has(p)&&!prior.has(p)))throw Error('有尚未上传的图片，请重新选择并插入。')}if(!confirm((editing?'更新':'正式发布')+'文章：'+d.title+'？\n文章和图片将公开，并自动部署到米盛教程。'))return}catch(e){status(e.message,true);return}
  setBusy(true);
