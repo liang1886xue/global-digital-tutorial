@@ -9,7 +9,7 @@
 <section class="panel" id="login"><h2>站长登录</h2><p>请输入米盛教程后台账号和密码。登录后可直接发布文章，无需填写 GitHub 令牌。</p><form id="loginForm"><label>管理账号<input id="username" type="text" autocomplete="username" required placeholder="管理账号"></label><label>管理密码<input id="password" type="password" autocomplete="current-password" required placeholder="管理密码"></label><button id="connect" class="primary" type="submit">登录后台</button></form></section>
 <div id="status" role="status" aria-live="polite" hidden></div>
 <section id="listing" class="panel" hidden><div class="section-top"><h2>已发布文章</h2><input id="search" type="search" placeholder="搜索标题或分类" aria-label="搜索文章"></div><p class="muted">旧文章可查看原文；使用本后台新建的文章支持重新编辑。</p><div id="results"></div></section>
-<section id="editor" class="panel" hidden><div class="section-top"><div><h2 id="editorTitle">新建文章</h2><p class="muted">填写正文，自动生成 SEO、商城广告、教程目录和首页推荐。</p></div><span id="mode" class="pill">草稿</span></div>
+<section id="editor" class="panel" hidden><div class="section-top"><div><h2 id="editorTitle">新建文章</h2><p class="muted">填写正文，自动生成 SEO、商城推荐方案、教程目录和首页推荐。</p></div><span id="mode" class="pill">草稿</span></div>
 <form id="articleForm">
 <label>文章标题 <span>必填</span><input id="title" required maxlength="100" placeholder="例如：iPhone App Store 下载失败怎么办？"></label>
 <div class="two"><label>文章分类<select id="category"><option value="software">海外软件教程</option><option value="accounts">账号注册指南</option><option value="security">账号安全</option><option value="tools">实用工具</option><option value="faq">常见问题</option></select></label><label>网址短名 <span>可自动生成</span><input id="slug" maxlength="80" placeholder="例如 iphone-appstore-download-help" pattern="[a-z0-9]+(-[a-z0-9]+)*"></label></div>

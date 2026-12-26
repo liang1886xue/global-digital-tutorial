@@ -1469,7 +1469,7 @@ window.TUTORIALS = [
   },
   {
     "title": "OKX 欧易官方网站识别指南：如何核对网址与官方信息",
-    "description": "介绍如何通过官方域名、帮助中心和应用发布者信息核对 OKX 来源，并识别仿冒网站、搜索广告与假客服。",
+    "description": "介绍如何通过官方域名、帮助中心和应用发布者信息核对 OKX 来源，并识别仿冒网站、搜索推广与假客服。",
     "category": "exchanges",
     "platform": "okx",
     "date": "2026-12-08",
