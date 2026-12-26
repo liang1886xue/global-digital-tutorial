@@ -42,12 +42,12 @@ async function restore(){try{updateSession(await request('session'));if(logged&&
 function drawList(){const q=$('search').value.toLowerCase();const container=$('results');container.replaceChildren();const matches=records.filter(x=>(x.title+' '+C.CATS[x.category]).toLowerCase().includes(q));for(const x of matches){const row=document.createElement('div');row.className='list-row';const text=document.createElement('div'),title=document.createElement('strong'),meta=document.createElement('small');title.textContent=x.title;meta.textContent=(C.CATS[x.category]||'教程')+' · '+x.date+(x.cms?' · 后台文章':'');text.append(title,meta);const action=document.createElement(x.cms?'button':'a');if(x.cms){action.textContent='编辑';action.type='button';action.addEventListener('click',()=>openEdit(x))}else{action.textContent='查看原文 ↗';action.href=C.BASE+x.url;action.target='_blank';action.rel='noopener noreferrer'}row.append(text,action);container.append(row)}if(!matches.length)container.textContent='没有匹配文章。'}
 $('search').addEventListener('input',drawList);
 $('loginForm').addEventListener('submit',async ev=>{ev.preventDefault();if(busy)return;setBusy(true);try{const result=await request('login','POST',{username:$('username').value.trim(),password:$('password').value});$('password').value='';updateSession(result);if(configured){await loadList();status('登录成功，可以直接发布或编辑文章。')}}catch(e){$('password').value='';status(e.message,true)}finally{setBusy(false);$('new').disabled=!logged;$('listBtn').disabled=!logged}});
-$('disconnect').addEventListener('click',async()=>{closePreview();try{await request('logout','POST');updateSession({authenticated:false,configured});records=[];$('listing').hidden=true;closePreview();status('已退出登录。')}catch(e){status(e.message,true)}});
+$('disconnect').addEventListener('click',async()=>{closePreview();try{await request('logout','POST');updateSession({authenticated:false,configured});clearDraftDownload();records=[];$('listing').hidden=true;closePreview();status('已退出登录。')}catch(e){status(e.message,true)}});
 function draft(){return Object.fromEntries(fields.map(id=>[id,$(id).value]))}
 function ensureSlug(){if(!$('slug').value.trim())$('slug').value='tutorial-'+C.today().replace(/-/g,'')+'-'+crypto.randomUUID().slice(0,8);if(!C.validSlug($('slug').value.trim()))throw Error('请填写有效的网址短名。');return $('slug').value.trim()}
 function seo(){syncPublish();const d=draft();$('seoTitle').textContent=(d.title||'文章标题')+'｜米盛教程';$('seoUrl').textContent=C.BASE+'/articles/'+(d.slug||'…')+'/';$('seoDescription').textContent=d.description||C.summary(d.body)||'这里显示搜索摘要。'}
 fields.forEach(id=>$(id).addEventListener('input',seo));
-function clearEditor(){editing=null;for(const id of fields)$(id).value='';$('category').value='software';images.clear();$('slug').readOnly=false;$('editorTitle').textContent='新建文章';$('mode').textContent='草稿';$('publish').textContent='发布文章';$('listing').hidden=true;$('editor').hidden=false;closePreview();$('imagePanel').hidden=true;$('images').replaceChildren();$('files').value='';seo()}
+function clearEditor(){clearDraftDownload();editing=null;for(const id of fields)$(id).value='';$('category').value='software';images.clear();$('slug').readOnly=false;$('editorTitle').textContent='新建文章';$('mode').textContent='草稿';$('publish').textContent='发布文章';$('listing').hidden=true;$('editor').hidden=false;closePreview();$('imagePanel').hidden=true;$('images').replaceChildren();$('files').value='';seo()}
 $('new').addEventListener('click',()=>{if(($('body').value||$('title').value)&&!confirm('新建会清空当前编辑内容，继续吗？'))return;clearEditor()});
 $('listBtn').addEventListener('click',async()=>{if(!logged){status('请先登录。',true);return}if(busy)return;setBusy(true);try{await loadList();$('listing').hidden=false;$('listing').scrollIntoView({behavior:'smooth'})}catch(e){status(e.message,true)}finally{setBusy(false)}});
 async function openEdit(x){if(busy)return;if(($('body').value||$('title').value)&&!confirm('打开其他文章会清空当前编辑内容，继续吗？'))return;setBusy(true);try{const slug=x.url.split('/')[2],source=(await request('article?slug='+encodeURIComponent(slug))).article;if(source.slug!==slug||typeof source.body!=='string')throw Error('文章源文件格式错误。');clearEditor();editing={slug,datePublished:source.datePublished,body:source.body,source:JSON.stringify(source)};for(const id of fields)$(id).value=id==='keywords'?(source.keywords||[]).join('，'):source[id]||'';$('slug').readOnly=true;$('mode').textContent='编辑已发布文章';$('editorTitle').textContent='编辑文章';$('publish').textContent='更新文章';seo();$('editor').scrollIntoView({behavior:'smooth'})}catch(e){status(e.message,true)}finally{setBusy(false)}}
@@ -99,7 +99,47 @@ if(typeof BroadcastChannel!=='undefined'){const ch=new BroadcastChannel('misheng
 function usedImages(body){return [...body.matchAll(/^!\[([^\]\n]+)\]\(([^)]+)\)\s*$/gm)].map(x=>x[2])}
 $('previewBtn').addEventListener('click',()=>{const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(d.description||C.summary(d.body))+'</p><div class="ad-preview">米盛商城 | 海外App应用账号 · 推荐方案</div>'+C.renderBody(d.body,map);$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
 $('closePreview').addEventListener('click',closePreview);
-$('saveDraft').addEventListener('click',()=>{if(images.size){status('草稿导出仅保存文字；请保留原始截图，导入时重新上传图片。')}const d=draft();d.body=d.body.replace(/^!\[[^\]\n]+\]\(\/assets\/images\/cms\/[^)]+\)\s*$/gm,(m)=>usedImages(m).some(p=>images.has(p))?'':m);const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='misheng-article-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+let draftDownload=null;
+function clearDraftDownload(){
+  if(!draftDownload)return;
+  const {link,url,timer,message}=draftDownload;
+  draftDownload=null;
+  clearTimeout(timer);
+  link.remove();
+  URL.revokeObjectURL(url);
+  if($('status').textContent===message)$('status').hidden=true;
+}
+$('saveDraft').addEventListener('click',()=>{
+  clearDraftDownload();
+  try{
+    const d=draft();
+    d.body=d.body.replace(/^!\[[^\]\n]+\]\(\/assets\/images\/cms\/[^)]+\)\s*$/gm,m=>usedImages(m).some(p=>images.has(p))?'':m);
+    const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json;charset=utf-8'});
+    const link=document.createElement('a');
+    link.id='draftDownload';
+    link.className='button';
+    link.download='misheng-article-draft.json';
+    link.textContent='手动下载草稿 JSON';
+    const url=URL.createObjectURL(blob);
+    draftDownload={link,url};
+    link.href=url;
+    $('saveDraft').after(link);
+    draftDownload.timer=setTimeout(clearDraftDownload,60000);
+  }catch(e){
+    clearDraftDownload();
+    status('草稿导出未完成，编辑内容仍保留。请尝试使用 Chrome 或 Safari 打开后台。',true);
+    return;
+  }
+  let message='已发起草稿下载。请检查浏览器下载记录，若未下载，请在 60 秒内点击“手动下载草稿 JSON”。';
+  let failed=false;
+  try{draftDownload.link.click()}catch(e){
+    failed=true;
+    message='自动下载未能启动，请在 60 秒内点击“手动下载草稿 JSON”。';
+  }
+  if(images.size)message+=' 草稿仅保存文字，请保留原始截图。';
+  draftDownload.message=message;
+  status(message,failed);
+});
 $('importDraft').addEventListener('change',async()=>{const f=$('importDraft').files[0];if(!f)return;try{if(f.size>1024*1024)throw Error('草稿文件过大。');const d=JSON.parse(await f.text());if(!fields.every(id=>typeof d[id]==='string'))throw Error('草稿格式不正确。');if(($('body').value||$('title').value)&&!confirm('导入会替换当前草稿，继续吗？'))return;clearEditor();fields.forEach(id=>$(id).value=d[id]);seo();status('草稿已导入，请检查图片并重新上传未发布的截图。')}catch(e){status(e.message,true)}finally{$('importDraft').value=''}});
 $('articleForm').addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy||uploading)return;if(!logged||!configured){status('请先登录并确认发布密钥已配置，内容不会丢失。',true);return}
