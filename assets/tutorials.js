@@ -1,5 +1,35 @@
 window.TUTORIALS = [
   {
+    "title": "美区 Apple ID 密保修改前要确认哪些条件？先看这三种验证提示",
+    "description": "美区 Apple ID 密保修改前，先分清登录密码、安全问题和六位验证码。遇到陌生号码时，了解何时该暂停以及怎样描述问题。",
+    "category": "security",
+    "date": "2026-12-26",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "美区 Apple ID 密保修改",
+      "美区独享 Apple ID",
+      "安全问题",
+      "双重认证"
+    ],
+    "url": "/articles/us-apple-id-security-question-change/",
+    "cms": true
+  },
+  {
+    "title": "美区 Apple ID 应用更新与换机注意事项：旧手机先别急着抹掉",
+    "description": "美区 Apple ID 应用更新时弹出另一个邮箱，或换机后应用一直等候下载？从原下载账户、应用兼容性到本地数据，逐项检查再清空旧手机。",
+    "category": "software",
+    "date": "2026-12-26",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "美区 Apple ID 应用更新",
+      "美区独享 Apple ID",
+      "换机",
+      "App Store 重新下载"
+    ],
+    "url": "/articles/us-apple-id-app-update-device-change/",
+    "cms": true
+  },
+  {
     "title": "美区 Apple ID 首次登录验证失败怎么办？常见原因与解决方法",
     "description": "美区 Apple ID 首次登录验证失败时，按提示检查输入、登录入口与验证要求，了解如何保存报错记录并保护个人信息。",
     "category": "faq",
