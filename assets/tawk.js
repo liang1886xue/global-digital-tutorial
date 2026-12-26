@@ -35,6 +35,7 @@
     const isHome = location.pathname === '/';
     const title = '米盛商城 | 海外App应用账号';
     function render(box) {
+      if (box.hasAttribute("data-context-cta")) return;
       let anchor = box.querySelector('a.ms-go[href], a[href*="haiwaizhanghao.cn"]');
       const href = anchor ? anchor.href : 'https://haiwaizhanghao.cn/?utm_source=misheng88.cn&utm_medium=referral&utm_campaign=tutorials&utm_content=' + (isHome ? 'home' : 'article');
       const url = new URL(href);
@@ -121,6 +122,7 @@
     url.searchParams.set('ms_from', source);
     url.searchParams.set('ms_topic', topic);
     a.href = url.href;
+    if (a.closest("[data-context-cta]")) return;
     if (!a.classList.contains('ms-go')) return;
     // Preserve the unified banner call to action after attribution parameters are added.
     if (!a.closest('.ms-banner')) a.textContent = '自动发货直通 ↗';
