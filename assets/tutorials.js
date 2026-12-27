@@ -445,7 +445,7 @@ window.TUTORIALS = [
     "title": "Gmail 谷歌账号换手机收不到两步验证怎么办？备用方式与账号恢复",
     "description": "Google 账号旧手机丢失或停用，登录被两步验证卡住时，检查其他已登录设备、备用号码、备用码、通行密钥与官方恢复入口。",
     "category": "security",
-    "date": "2026-12-19",
+    "date": "2026-12-27",
     "readTime": "约 5 分钟",
     "keywords": [
       "Gmail换手机验证码",
@@ -1314,7 +1314,7 @@ window.TUTORIALS = [
     "title": "Gmail 邮箱怎么注册和登录？Google 账号创建与验证",
     "description": "Gmail 邮箱怎么注册和登录？区分 Google 账号和 Gmail 地址，处理手机号无法验证、短信未到、用户名被占用和旧设备验证，附官方账号恢复入口。",
     "category": "accounts",
-    "date": "2026-12-20",
+    "date": "2026-12-27",
     "readTime": "约 5 分钟",
     "keywords": [
       "Gmail 邮箱注册",
@@ -1394,7 +1394,7 @@ window.TUTORIALS = [
     "title": "Gmail 收不到邮件或验证码怎么办？谷歌邮箱收件故障排查",
     "description": "Gmail 谷歌邮箱收不到邮件或验证码？从网页版搜索、垃圾邮件、过滤规则、转发、存储容量及手机同步逐项排查，判断是否真正未送达。",
     "category": "faq",
-    "date": "2026-12-20",
+    "date": "2026-12-27",
     "readTime": "约 4 分钟",
     "keywords": [
       "Gmail收不到邮件",
@@ -1556,7 +1556,7 @@ window.TUTORIALS = [
     "title": "Google 账号安全检查教程：异常登录、恢复方式与两步验证",
     "description": "Google 谷歌账号出现异常登录怎么办？检查近期安全活动与已登录设备，更新恢复方式，启用两步验证，并排查 Gmail 陌生转发规则。",
     "category": "accounts",
-    "date": "2026-12-08",
+    "date": "2026-12-27",
     "readTime": "约 8 分钟",
     "keywords": [
       "Google账号安全",
@@ -2946,7 +2946,7 @@ window.TUTORIALS = [
     "title": "Google Maps（谷歌地图）下载：手机 App、电脑网页版",
     "description": "谷歌地图手机端从官方应用商店安装，Windows 和 Mac 使用网页版；了解 iPhone、安卓下载、离线地图和地图应用来源核验。",
     "category": "software",
-    "date": "2026-12-09",
+    "date": "2026-12-27",
     "readTime": "约 6–8 分钟",
     "keywords": [
       "Google Maps 下载",
