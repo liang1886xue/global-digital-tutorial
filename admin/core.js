@@ -275,6 +275,9 @@ const usGuides=new Map([
   oldEnd:"准备换机或重新下载应用，可以点击下方链接查看账号使用范围与相关规则。",
  }],
  ["us-apple-id-first-login-verification",{
+  storeImage:"<figure class=\"tutorial-figure\" style=\"max-width:572px;margin:24px auto;box-sizing:border-box\"><img src=\"/assets/screenshots/us-apple-id-first-login-verification.webp\" alt=\"App Store 右上角的账户入口\" width=\"572\" height=\"240\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;display:block;cursor:zoom-in\"><figcaption style=\"font-size:14px;text-align:center;line-height:1.65;padding-top:8px\">站内截图 · 在 App Store 的 Today 页点右上角头像，核对购买账号。 · 点击放大</figcaption></figure>",
+  checkImage:"<figure class=\"tutorial-figure\" style=\"max-width:540px;margin:24px auto;box-sizing:border-box\"><img src=\"/assets/screenshots/apple-check-guide.svg\" alt=\"收到登录请求怎么办？，确认是否刚刚发起登录，是本人操作 → 核对后允许，非本人或存疑 → 不允许（示意图）\" width=\"720\" height=\"468\" loading=\"lazy\" decoding=\"async\" style=\"width:100%;height:auto;display:block;cursor:zoom-in\"><figcaption style=\"font-size:14px;text-align:center;line-height:1.65;padding-top:8px\">步骤示意图 · 不要把验证码交给他人 · 点击放大</figcaption></figure>",
+  checkAfter:"如果是自己刚发起的登录，按[Apple 双重认证说明](https://support.apple.com/zh-cn/102660)检查受信任设备或电话号码。号码尾号陌生且无法核实时，先停止操作。",
   stepIds:["store-entry",null,"read-prompt"],
   checkFigure:"<!-- P0-FIG apple-check.webp | 仅截本人测试账号的提示标题和按钮，覆盖完整邮箱、受信任号码和六位码。 -->",
   lead:"先看提示要你做什么，别急着重置密码。",
@@ -381,7 +384,7 @@ function usGuideContent(d,p,imageMap){
  const [section,title]=p.steps.find(([n])=>n===p.figureSection);
  const paragraph='<p>'+esc(p.figureAfter)+'</p>';
  const marker=p.figureAfter&&body.includes(paragraph)?paragraph:heading(section,title);
- body=body.replace(marker,()=>marker+'\n'+p.figure);
+ if(!p.stepIds)body=body.replace(marker,()=>marker+'\n'+p.figure);
  if(p.stepIds){
   const targets=[
    ['<p><strong>2. 是否选对了登录入口</strong></p>',p.stepIds[0]],
@@ -396,7 +399,15 @@ function usGuideContent(d,p,imageMap){
    body=body.replace(tag,()=>tag.replace('<p>','<p id="'+id+'">'));
    last=pos;
   }
-  body=body.replace(next,()=>p.checkFigure+'\n'+next);
+  const attach=(tag,from,to,note,figure)=>{
+   const pos=body.indexOf(tag);
+   if(pos<0||pos!==body.lastIndexOf(tag)||body.indexOf(from)<0||
+      pos<=body.indexOf(from)||pos>=body.indexOf(to))
+    throw Error('请核对首次登录配图对应段落及顺序。');
+   body=body.replace(tag,()=>tag+'\n'+note+'\n'+figure);
+  };
+  attach(paragraph,'id="store-entry"','id="read-prompt"',p.figure,p.storeImage);
+  attach(renderBody(p.checkAfter),next,'<h2 id="section-3">',p.checkFigure,p.checkImage);
  }
  return regionPanel(p)+'<div class="article-notice">本站为独立教程网站，并非文中第三方平台的官方网站。功能、界面、地区资格和系统要求可能变化，请以实际所在地适用规则和平台官方最新说明为准。本站不会索取密码、验证码、恢复码、私钥或助记词。</div>'+
   '<div class="article-content" data-article-content>'+body+'</div>'+
