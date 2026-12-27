@@ -4,9 +4,7 @@ const C=window.CMS,$=id=>document.getElementById(id),api='/admin-api/';
 let logged=false,configured=false,records=[],editing=null,images=new Map(),busy=false,uploading=false,applePreviewGeneration=0,applePreviewMode="manager";
 const fields=['title','slug','category','body','description','keywords'];
 function status(message,error=false){$('status').hidden=false;$('status').textContent=message;$('status').classList.toggle('error',error)}
-const protectedSlugs=new Set([
-  'tutorial-20261224-49c0fe32'
-]);
+const protectedSlugs=new Set([]);
 const protectionNote=document.createElement('p');
 protectionNote.hidden=true;
 protectionNote.setAttribute('role','status');
