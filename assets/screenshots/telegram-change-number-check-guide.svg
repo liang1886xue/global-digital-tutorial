@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 468" width="720" height="468" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" fill="#172f49">
+<title>同时换机和换号 · 步骤示意图</title>
+<rect width="720" height="468" rx="26" fill="#f2f6fc"/>
+<text x="38" y="52" font-size="27" font-weight="600" fill="#2252a0">Telegram</text>
+<text x="680" y="52" text-anchor="end" font-size="26" fill="#46617d">步骤示意图</text>
+<text x="38" y="112" font-size="38" font-weight="700">同时换机和换号</text>
+<path d="M68 182V346" stroke="#2252a0" stroke-width="4"/>
+<g transform="translate(68 182)"><circle r="28" fill="#2252a0"/><text y="10" font-size="29" fill="white" text-anchor="middle">1</text><text x="53" y="11" font-size="33">旧设备保留原账号会话</text></g>
+<g transform="translate(68 264)"><circle r="28" fill="#2252a0"/><text y="10" font-size="29" fill="white" text-anchor="middle">2</text><text x="53" y="11" font-size="33">在原账号内更改号码</text></g>
+<g transform="translate(68 346)"><circle r="28" fill="#2252a0"/><text y="10" font-size="29" fill="white" text-anchor="middle">3</text><text x="53" y="11" font-size="33">核对成功后再登录新手机</text></g>
+<rect x="32" y="396" width="656" height="56" rx="12" fill="white"/>
+<text x="54" y="434" font-size="28" fill="#2252a0">新号码已被占用时先暂停</text>
+</svg>
