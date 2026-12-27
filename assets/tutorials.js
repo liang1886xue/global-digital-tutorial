@@ -1,5 +1,20 @@
 window.TUTORIALS = [
   {
+    "title": "美区 Apple ID 购买前必看：应用下载、账号权限与选购注意事项",
+    "description": "美区 Apple ID 购买前，先查目标应用的上架地区、系统版本和设备兼容性，再比较三种账号获取方式及更新条件。",
+    "category": "software",
+    "date": "2026-12-27",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "美区 Apple ID 购买",
+      "美区 App Store",
+      "应用下载",
+      "设备兼容性"
+    ],
+    "url": "/articles/us-apple-id-purchase-download-guide/",
+    "cms": true
+  },
+  {
     "title": "美区独享 Apple ID 和共享号有什么区别？密码、密保与使用成本对比",
     "description": "比较美区独享 Apple ID、共享号与自行注册的使用成本，厘清密码、密保和账户恢复权限的区别。",
     "category": "security",
@@ -57,21 +72,6 @@ window.TUTORIALS = [
       "登录失败"
     ],
     "url": "/articles/us-apple-id-first-login-verification/",
-    "cms": true
-  },
-  {
-    "title": "美区 Apple ID 购买前必看：应用下载、账号权限与选购注意事项",
-    "description": "美区 Apple ID 购买前，先查目标应用的上架地区、系统版本和设备兼容性，再比较三种账号获取方式及更新条件。",
-    "category": "software",
-    "date": "2026-12-26",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "美区 Apple ID 购买",
-      "美区 App Store",
-      "应用下载",
-      "设备兼容性"
-    ],
-    "url": "/articles/us-apple-id-purchase-download-guide/",
     "cms": true
   },
   {
