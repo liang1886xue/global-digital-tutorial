@@ -115,3 +115,15 @@ console.log('CMS publication transforms passed.');
 require("./test_private_card.cjs");
 
 require("./test_public_card_demo.cjs");
+
+for(const item of C.parseCatalog(read('assets/tutorials.js')).filter(x=>/^\/articles\/us-apple-id-(purchase-download-guide|private-vs-shared|security-question-change|first-login-verification|app-update-device-change)\/$/.test(x.url))){
+ const guide=JSON.parse(read(item.url.slice(1)+'source.json'));
+ for(const html of [C.page(guide),C.renderPreviewBody(guide,{}),read(item.url.slice(1)+'index.html')]){
+  assert.equal(html.split('haiwaizhanghao.cn/products/apple-id-us-private?').length-1,2,guide.slug);
+  for(const slot of ['mid','end'])assert.ok(html.includes('utm_content='+slot+'_'+guide.slug));
+  assert.ok(html.includes('href="/articles/us-apple-id-'));
+  assert.ok(html.includes('href="https://support.apple.com/zh-cn/'));
+  assert.equal((html.match(/<td>/g)||[]).length,15);
+ }
+ assert.throws(()=>C.page({...guide,body:guide.body.replace('apple-id-us-private','unapproved-target')}));
+}

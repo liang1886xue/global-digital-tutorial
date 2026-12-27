@@ -15,8 +15,9 @@ const summary=s=>s.split('\n').map(l=>l.trim()).filter(l=>l&&!isAppleCardLine(l)
 function safeLink(s){try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname!=='misheng88.cn'&&u.hostname!=='www.misheng88.cn'?u.href:null}catch{return null}}
 function inline(s){
  let result='',last=0;
- const re=/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g;
- for(const m of s.matchAll(re)){result+=esc(s.slice(last,m.index));const url=safeLink(m[2]);result+=url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(m[1])+'</a>':esc(m[0]);last=m.index+m[0].length}
+ const re=/\[([^\]\n]+)\]\((https:\/\/[^\s)]+|\/articles\/us-apple-id-[a-z0-9-]+\/)\)/g;
+ for(const m of s.matchAll(re)){result+=esc(s.slice(last,m.index));const local=m[2].startsWith('/articles/')&&usGuides.has(m[2].split('/')[2]);
+ const url=local?null:safeLink(m[2]);result+=local?'<a href="'+esc(m[2])+'">'+esc(m[1])+'</a>':url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(m[1])+'</a>':esc(m[0]);last=m.index+m[0].length}
  return result+esc(s.slice(last));
 }
 function renderBody(body,imageMap={}){
@@ -238,9 +239,7 @@ const usGuides=new Map([
   next:"/articles/us-apple-id-first-login-verification/",
   nextLabel:"首次登录验证 →",
   oldMid:"点击下方链接，查看这款账号列出的密码和密保修改范围。",
-  mid:"",
   oldEnd:"想确认这款账号是否符合你的使用需求，点击下方链接查看详情。",
-  keepEnd:false,
  }],
  ["us-apple-id-app-update-device-change",{
   lead:"先别清空旧手机，确认新设备能打开常用应用。",
@@ -257,10 +256,8 @@ const usGuides=new Map([
   label:"查看美区下载账号说明 →",
   next:"/articles/app-store-redownload-purchased-apps/",
   nextLabel:"重新下载已购应用 →",
-  oldMid:"如果你在比较美区独享 Apple ID 的管理权限，点击下方链接查看这款下载账号的规格与密保说明。",
-  mid:"",
+  oldMid:"如果还打算下载其他应用，可以点击下方链接查看美区账号的管理权限。换一个账号不能替代旧应用的购买记录。",
   oldEnd:"准备换机或重新下载应用，可以点击下方链接查看账号使用范围与相关规则。",
-  keepEnd:false,
  }],
  ["us-apple-id-first-login-verification",{
   lead:"先看提示要你做什么，别急着重置密码。",
@@ -277,11 +274,9 @@ const usGuides=new Map([
   label:"查看美区账号说明 →",
   next:"/articles/apple-account-locked-disabled/",
   nextLabel:"账户被锁定怎么办 →",
-  oldMid:"如果你想省去自行注册的准备工作，又比较在意密码和密保的管理权限，可以点击下方链接查看具体规格。",
-  mid:"需要比较账号管理权限时，可在文末查看商品规格。",
+  oldMid:"如果你准备另选下载账号，点击下方链接查看可修改的资料。现有账户的验证问题仍需单独处理。",
   oldEnd:"如果你正在挑选用于下载美区应用的账号，可以点击下方链接，查看这款商品的使用范围、密保权限及购买规则。",
   figureAfter:"如果购买账号的目的是下载美区应用，可以直接打开 App Store，点击右上角的头像，查看当前登录的账号。",
-  keepEnd:true,
  }],
  ["us-apple-id-purchase-download-guide",{
   lead:"先确认目标应用能下载，再比较账号规格。",
@@ -299,9 +294,7 @@ const usGuides=new Map([
   next:"/articles/us-apple-id-first-login-verification/",
   nextLabel:"首次登录验证 →",
   oldMid:"如果你已经选好需要下载的应用，可以点击下方链接，查看这款账号的使用范围和密保修改说明。",
-  mid:"确认应用可用后，可在文末查看账号使用范围和密保修改说明。",
   oldEnd:"想省去自行注册的准备工作，点击下方链接查看美区账号的具体规格与购买规则。",
-  keepEnd:false,
  }],
  ["us-apple-id-private-vs-shared",{
   lead:"先想清楚：这款应用以后还要更新或换机重装吗？",
@@ -319,9 +312,7 @@ const usGuides=new Map([
   next:"/articles/us-apple-id-security-question-change/",
   nextLabel:"核对密保权限 →",
   oldMid:"如果你更关注密码和密保能否自行修改，可以点击下方链接查看商品标明的具体权限。",
-  mid:"",
   oldEnd:"如果你希望减少自行注册的麻烦，同时重视密码和密保管理，点击下方链接查看对应商品的详细规则。",
-  keepEnd:false,
  }],
 ]);
 const usStoreCSS='<link rel="stylesheet" href="/assets/misheng-store.css?v=20261220-support">';
@@ -335,34 +326,36 @@ function usComparison(lines){
  }
  const head=rows[0].map(cell=>'<th scope="col">'+esc(cell)+'</th>').join('');
  const body=rows.slice(2).map(row=>'<tr>'+row.map(cell=>'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('');
- return '<div class="compare" role="region" tabindex="0" aria-label="三种账号获取方式对比">'+
+ return '<div class="compare" role="region" tabindex="0" aria-label="'+esc(rows[0].join("、"))+'">'+
   '<table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 }
 
 function usGuideContent(d,p,imageMap){
  const blocks=d.body.replace(/\r/g,'').trim().split(/\n[ \t]*\n+/).map(s=>s.trim());
- // Migrate only the exact, adjacent source paragraphs. Never strip an edited link.
- const offers=[
-  [p.oldMid,'查看美区 Apple ID 规格与改密保说明',p.mid],
-  [p.oldEnd,'查看美区 Apple ID 详情与规则',p.keepEnd?p.oldEnd:'']
- ];
- for(const [lead,label,replacement] of offers){
-  const link='👉 ['+label+']('+usProduct+')';
-  const i=blocks.indexOf(link);
-  if(i>0&&blocks[i-1]===lead)blocks.splice(i-1,2,replacement);
-  else if(i>=0||(!replacement&&blocks.includes(lead)))throw Error('旧商城引导段与链接不匹配，请核对正文。');
+ // Accept only the two configured product links, in their designated positions.
+ const midLabel='查看美区 Apple ID 规格与改密保说明';
+ const endLabel='查看美区 Apple ID 详情与规则';
+ const midIndex=blocks.indexOf('👉 ['+midLabel+']('+usProduct+')');
+ const endIndex=blocks.indexOf('👉 ['+endLabel+']('+usProduct+')');
+ if(midIndex<2||!blocks[midIndex-2].startsWith('|')||blocks[midIndex-1]!==p.oldMid||
+    endIndex!==blocks.length-1||blocks[endIndex-1]!==p.oldEnd){
+  throw Error('请保留表格后及文末的商城引导句和原商品链接。');
  }
+ blocks.splice(endIndex-1,2);
+ blocks.splice(midIndex-1,2);
  if(blocks.some(b=>/haiwaizhanghao\.cn/i.test(b)||b.split('\n').some(isAppleCardLine))){
   throw Error('请核对正文中手动修改的商城入口或卡片，已暂停生成。');
  }
  const tables=blocks.filter(b=>b.startsWith('|'));
- if(tables.length!==1)throw Error('请保留一张完整的账号对比表。');
+ if(tables.length!==1)throw Error('请保留一张完整的三列表格。');
  const table=usComparison(tables[0].split('\n').map(s=>s.trim()));
  const rawTable=renderBody(tables[0]);
  let body=renderBody(blocks.filter(Boolean).join('\n\n'),imageMap);
- if(!body.includes(rawTable))throw Error('无法定位账号对比表。');
+ if(!body.includes(rawTable))throw Error('无法定位三列表格。');
  // Only promote leading emphasis in escaped paragraph/list text, never in attributes.
- body=body.replace(rawTable,()=>table)
+ const productLink=position=>esc(usProduct+'?utm_source=misheng88.cn&utm_medium=referral&utm_campaign=tutorials&utm_content='+position+'_'+d.slug);
+ const middle='<p>'+esc(p.oldMid)+'</p><p class="shop-ref"><small>商城推广</small> 👉 <a href="'+productLink('mid')+'" target="_blank" rel="sponsored noopener noreferrer">'+midLabel+'</a></p>';
+ body=body.replace(rawTable,()=>table+'\n'+middle)
   .replace(/(<(?:p|li)>)\*\*([^*<\n]+)\*\*/g,'$1<strong>$2</strong>');
  const heading=(n,title)=>'<h2 id="section-'+n+'">'+esc(title)+'</h2>';
  if(!p.steps.every(([n,title])=>body.includes(heading(n,title)))){
@@ -372,11 +365,10 @@ function usGuideContent(d,p,imageMap){
  const paragraph='<p>'+esc(p.figureAfter)+'</p>';
  const marker=p.figureAfter&&body.includes(paragraph)?paragraph:heading(section,title);
  body=body.replace(marker,()=>marker+'\n'+p.figure);
- const url=usProduct+'?utm_source=misheng88.cn&utm_medium=referral&utm_campaign=tutorials&utm_content=end_'+d.slug;
  return regionPanel(p)+'<div class="article-notice">本站为独立教程网站，并非文中第三方平台的官方网站。功能、界面、地区资格和系统要求可能变化，请以实际所在地适用规则和平台官方最新说明为准。本站不会索取密码、验证码、恢复码、私钥或助记词。</div>'+
   '<div class="article-content" data-article-content>'+body+'</div>'+
   '<div class="ms-promo p0-route" data-context-cta><div><span>米盛商城 · 推广</span>'+esc(p.scene)+'</div>'+
-  '<a class="ms-go" href="'+esc(url)+'" rel="sponsored noopener noreferrer" target="_blank">'+esc(p.label)+'</a></div>'+
+  '<a class="ms-go" href="'+productLink('end')+'" rel="sponsored noopener noreferrer" target="_blank">'+endLabel+'</a></div>'+
   '<nav class="p0-back" aria-label="下一步"><a href="/articles/apple-id/">← Apple ID 教程</a>'+
   '<a href="'+esc(p.next)+'">'+esc(p.nextLabel)+'</a></nav>';
 }

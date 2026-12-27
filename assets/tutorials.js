@@ -63,7 +63,7 @@ window.TUTORIALS = [
     "title": "美区 Apple ID 首次登录验证失败怎么办？常见原因与解决方法",
     "description": "美区 Apple ID 首次登录验证失败时，按提示检查输入、登录入口与验证要求，了解如何保存报错记录并保护个人信息。",
     "category": "faq",
-    "date": "2026-12-26",
+    "date": "2026-12-27",
     "readTime": "约 5 分钟",
     "keywords": [
       "美区 Apple ID 首次登录验证失败",
