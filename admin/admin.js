@@ -63,7 +63,44 @@ function clearApplePrivatePreview(){
  for(const card of preview.querySelectorAll('[data-apple-id-card]')){const template=document.createElement('template');template.innerHTML=C.renderBody('[apple-id-card]');card.replaceWith(template.content.firstElementChild)}
  $('appleAdminSummary').textContent='';
 }
-function closePreview(){clearApplePrivatePreview();$('previewPanel').hidden=true;$('preview').replaceChildren();$('appleAdminPanel').hidden=true}
+let previewZoom=null;
+function closeZoom(){previewZoom?.close()}
+function enableZoom(){
+ for(const img of $('preview').querySelectorAll('figure.tutorial-figure > img')){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='preview-zoom';
+  button.setAttribute('aria-label','放大查看：'+(img.alt||'教程配图'));
+  img.replaceWith(button);
+  button.append(img);
+  button.addEventListener('click',()=>{
+   if(previewZoom?.open)return;
+   const box=document.createElement('dialog');
+   box.className='preview-viewer';
+   box.setAttribute('aria-label',button.getAttribute('aria-label'));
+   const exit=document.createElement('button');
+   exit.type='button';
+   exit.textContent='关闭 ✕';
+   exit.addEventListener('click',()=>box.close());
+   const pane=document.createElement('div');
+   const large=document.createElement('img');
+   large.alt=img.alt;
+   large.src=img.currentSrc||img.src;
+   pane.append(large);
+   box.append(exit,pane);
+   box.addEventListener('click',e=>{if(e.target===box)box.close()});
+   box.addEventListener('close',()=>{
+    box.remove();
+    if(previewZoom===box)previewZoom=null;
+   },{once:true});
+   document.body.append(box);
+   previewZoom=box;
+   box.showModal();
+  });
+ }
+}
+window.addEventListener('pagehide',closeZoom);
+function closePreview(){closeZoom();clearApplePrivatePreview();$('previewPanel').hidden=true;$('preview').replaceChildren();$('appleAdminPanel').hidden=true}
 async function refreshAppleAdmin(){
  clearApplePrivatePreview();
  const token=applePreviewGeneration,panel=$('appleAdminPanel'),summary=$('appleAdminSummary');
@@ -86,7 +123,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearApple
 window.addEventListener('pagehide',clearApplePrivatePreview);
 if(typeof BroadcastChannel!=='undefined'){const ch=new BroadcastChannel('misheng-account-updated');ch.onmessage=()=>{if(logged&&!$('previewPanel').hidden&&applePreviewMode==='manager')refreshAppleAdmin()}}
 function usedImages(body){return [...body.matchAll(/^!\[([^\]\n]+)\]\(([^)]+)\)\s*$/gm)].map(x=>x[2])}
-$('previewBtn').addEventListener('click',()=>{const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(C.pageIntro(d)||C.summary(d.body))+'</p>'+C.renderPreviewBody(d,map);$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
+$('previewBtn').addEventListener('click',()=>{closeZoom();const d=draft(),map=Object.fromEntries([...images].map(([p,i])=>[p,i.data]));$('preview').innerHTML='<h2>'+C.esc(d.title||'文章标题')+'</h2><p>'+C.esc(C.pageIntro(d)||C.summary(d.body))+'</p>'+C.renderPreviewBody(d,map);enableZoom();$('previewPanel').hidden=false;refreshAppleAdmin();$('previewPanel').scrollIntoView({behavior:'smooth'})});
 $('closePreview').addEventListener('click',closePreview);
 let draftDownload=null;
 function clearDraftDownload(){
