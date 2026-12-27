@@ -251,6 +251,8 @@ main a:focus-visible,main button:focus-visible{outline:3px solid #eb9823;outline
 <p>© <span id="year"></span> 米盛 · 全球数字教程。保留所有权利。</p>
 </div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script src="/assets/tutorials.js?v=20261226-us-maintenance"></script>
+<script src="/assets/tutorial-search.js?v=20261219kw"></script>
 <script>
 (() => {
   const input = document.querySelector('#pc-query');
@@ -258,21 +260,23 @@ main a:focus-visible,main button:focus-visible{outline:3px solid #eb9823;outline
   const groups = [...document.querySelectorAll('#pc-list .problem-group')];
   const all = document.querySelector('#pc-all');
   const base = all.getAttribute('href');
-  const normalize = text => text.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
-  const words = [['切区','切换商店地区','改区'],['验证码','收码','登录码','短信'],['苹果','apple','appstore'],['登录','登陆'],['gmail','谷歌邮箱'],['telegram','电报','纸飞机'],['chatgpt','gpt']];
+  const search = window.MS_TUTORIAL_SEARCH;
+  if (!search) return; // Keep the static directory usable without scripts.
+  const path = href => new URL(href, document.baseURI).pathname;
+  const index = new Map((window.TUTORIALS || []).map(item => [path(item.url), item]));
+  const cards = [...document.querySelectorAll('#pc-list .problem-card')];
+  const entries = cards.map(card => {
+    const url = path(card.href);
+    return index.get(url) || {url, title: card.textContent};
+  });
+  input.maxLength = 200; // Same limit as the directory's q parameter.
   function filter() {
     const query = input.value.trim();
-    const terms = query.toLowerCase().replace(/收不到验证码/g,'验证码').split(/\s+/).map(normalize);
+    const matches = new Set(search.rank(entries, query));
+    cards.forEach((card, i) => { card.hidden = !matches.has(entries[i]); });
     let total = 0;
     groups.forEach(group => {
-      let count = 0;
-      group.querySelectorAll('.problem-card').forEach(card => {
-        const text = normalize(card.textContent);
-        const match = terms.every(term => text.includes(term) ||
-          words.some(set => set.includes(term) && set.some(word => text.includes(word))));
-        card.hidden = !match;
-        if (match) count++;
-      });
+      const count = group.querySelectorAll('.problem-card:not([hidden])').length;
       group.hidden = count === 0;
       total += count;
     });
