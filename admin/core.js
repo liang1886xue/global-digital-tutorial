@@ -149,7 +149,7 @@ const regionPilots={
 };
 function regionPanel(p){
  const steps=p.steps.map(([n,,title,hint],i)=>
-  '<li><a href="#section-'+n+'"><b>0'+(i+1)+' ↗</b><strong>'+esc(title)+'</strong><span>'+esc(hint)+'</span></a></li>');
+  '<li><a href="#'+(p.stepIds?.[i]||"section-"+n)+'"><b>0'+(i+1)+' ↗</b><strong>'+esc(title)+'</strong><span>'+esc(hint)+'</span></a></li>');
  return '<section class="p0-panel" aria-label="先自查 · 3 步">'+
   '<span class="p0-kicker">先自查 · 3 步</span><strong class="p0-lead">'+esc(p.lead)+'</strong>'+
   '<ol>'+steps.join('')+'</ol><p class="p0-tip"><strong>容易忽略</strong>　'+esc(p.tip)+'</p>'+
@@ -275,6 +275,8 @@ const usGuides=new Map([
   oldEnd:"准备换机或重新下载应用，可以点击下方链接查看账号使用范围与相关规则。",
  }],
  ["us-apple-id-first-login-verification",{
+  stepIds:["store-entry",null,"read-prompt"],
+  checkFigure:"<!-- P0-FIG apple-check.webp | 仅截本人测试账号的提示标题和按钮，覆盖完整邮箱、受信任号码和六位码。 -->",
   lead:"先看提示要你做什么，别急着重置密码。",
   steps:[
    [1, "美区 Apple ID 首次登录验证失败，先检查这三个地方", "看入口", "确认打开的是 App Store 账户页。"],
@@ -380,6 +382,22 @@ function usGuideContent(d,p,imageMap){
  const paragraph='<p>'+esc(p.figureAfter)+'</p>';
  const marker=p.figureAfter&&body.includes(paragraph)?paragraph:heading(section,title);
  body=body.replace(marker,()=>marker+'\n'+p.figure);
+ if(p.stepIds){
+  const targets=[
+   ['<p><strong>2. 是否选对了登录入口</strong></p>',p.stepIds[0]],
+   ['<p><strong>3. 屏幕上具体提示了什么</strong></p>',p.stepIds[2]]
+  ];
+  const next='<h2 id="section-2">';
+  let last=body.indexOf('<h2 id="section-1">');
+  for(const [tag,id] of targets){
+   const pos=body.indexOf(tag);
+   if(pos<=last||pos!==body.lastIndexOf(tag)||pos>=body.indexOf(next))
+    throw Error('请核对首次登录自查段落及顺序。');
+   body=body.replace(tag,()=>tag.replace('<p>','<p id="'+id+'">'));
+   last=pos;
+  }
+  body=body.replace(next,()=>p.checkFigure+'\n'+next);
+ }
  return regionPanel(p)+'<div class="article-notice">本站为独立教程网站，并非文中第三方平台的官方网站。功能、界面、地区资格和系统要求可能变化，请以实际所在地适用规则和平台官方最新说明为准。本站不会索取密码、验证码、恢复码、私钥或助记词。</div>'+
   '<div class="article-content" data-article-content>'+body+'</div>'+
   '<div class="ms-promo p0-route" data-context-cta><div><span>米盛商城 · 推广</span>'+esc(p.scene)+'</div>'+
