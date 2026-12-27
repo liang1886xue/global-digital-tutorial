@@ -200,6 +200,11 @@ function regionBody(d,region,imageMap,preview=false){
    content=render(lines);
   }
  }
+ if(/<a href="https:\/\/(?:www\.)?haiwaizhanghao\.cn\.?(?::\d+)?\//i.test(content||'')){
+  const warning='正文已有商城链接，请核对旧入口。文末会自动生成地区商城入口。';
+  if(preview)return '<p role="alert">'+warning+'</p>';
+  throw Error(warning);
+ }
  const targets=p.steps.map(([n,title])=>'<h2 id="section-'+n+'">'+esc(title)+'</h2>');
  const valid=content?.startsWith('<p>')&&targets.every(h=>content.includes(h));
  if(!valid){
@@ -420,7 +425,7 @@ function usGuidePage(d,p){
 <body class="p0">
   <header class="site-header"><div class="container nav-wrap">
     <a class="brand" href="/"><span class="brand-mark">米</span><span>米盛 · 全球数字教程</span></a>
-    <nav class="main-nav" aria-label="主导航"><a href="/#categories">教程分类</a><a href="/articles/">教程中心</a><a href="/#about">关于我们</a></nav>
+    <nav class="main-nav" aria-label="主导航"><a href="/#categories">教程分类</a><a href="/articles/">教程中心</a>${d.slug==='us-apple-id-first-login-verification'?'<a href="/articles/problems/">常见问题中心</a>':''}<a href="/#about">关于我们</a></nav>
   </div></header>
   <main>
     <section class="article-page-head"><div class="container">
