@@ -1,5 +1,20 @@
 window.TUTORIALS = [
   {
+    "title": "美区独享 Apple ID 和共享号有什么区别？密码、密保与使用成本对比",
+    "description": "比较美区独享 Apple ID、共享号与自行注册的使用成本，厘清密码、密保和账户恢复权限的区别。",
+    "category": "security",
+    "date": "2026-12-27",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "美区独享 Apple ID",
+      "共享号",
+      "账号权限",
+      "密保修改"
+    ],
+    "url": "/articles/us-apple-id-private-vs-shared/",
+    "cms": true
+  },
+  {
     "title": "美区 Apple ID 应用更新与换机注意事项：旧手机先别急着抹掉",
     "description": "美区 Apple ID 应用更新时弹出另一个邮箱，或换机后应用一直等候下载？从原下载账户、应用兼容性到本地数据，逐项检查再清空旧手机。",
     "category": "software",
@@ -57,21 +72,6 @@ window.TUTORIALS = [
       "设备兼容性"
     ],
     "url": "/articles/us-apple-id-purchase-download-guide/",
-    "cms": true
-  },
-  {
-    "title": "美区独享 Apple ID 和共享号有什么区别？密码、密保与使用成本对比",
-    "description": "比较美区独享 Apple ID、共享号与自行注册的使用成本，厘清密码、密保和账户恢复权限的区别。",
-    "category": "security",
-    "date": "2026-12-26",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "美区独享 Apple ID",
-      "共享号",
-      "账号权限",
-      "密保修改"
-    ],
-    "url": "/articles/us-apple-id-private-vs-shared/",
     "cms": true
   },
   {
