@@ -6,10 +6,6 @@ const fields=['title','slug','category','body','description','keywords'];
 function status(message,error=false){$('status').hidden=false;$('status').textContent=message;$('status').classList.toggle('error',error)}
 const protectedSlugs=new Set([
   'tutorial-20261224-49c0fe32',
-  'apple-id-hk-app-store-login',
-  'apple-id-tw-app-store-login',
-  'apple-id-jp-app-store-login',
-  'apple-id-kr-app-store-login',
   'us-apple-id-first-login-verification'
 ]);
 const protectionNote=document.createElement('p');
