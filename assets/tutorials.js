@@ -1,5 +1,20 @@
 window.TUTORIALS = [
   {
+    "title": "美区 Apple ID 密保修改前要确认哪些条件？先看这三种验证提示",
+    "description": "美区 Apple ID 密保修改前，先分清登录密码、安全问题和六位验证码。遇到陌生号码时，了解何时该暂停以及怎样描述问题。",
+    "category": "security",
+    "date": "2026-12-27",
+    "readTime": "约 4 分钟",
+    "keywords": [
+      "美区 Apple ID 密保修改",
+      "美区独享 Apple ID",
+      "安全问题",
+      "双重认证"
+    ],
+    "url": "/articles/us-apple-id-security-question-change/",
+    "cms": true
+  },
+  {
     "title": "美区 Apple ID 购买前必看：应用下载、账号权限与选购注意事项",
     "description": "美区 Apple ID 购买前，先查目标应用的上架地区、系统版本和设备兼容性，再比较三种账号获取方式及更新条件。",
     "category": "software",
@@ -42,21 +57,6 @@ window.TUTORIALS = [
       "App Store 重新下载"
     ],
     "url": "/articles/us-apple-id-app-update-device-change/",
-    "cms": true
-  },
-  {
-    "title": "美区 Apple ID 密保修改前要确认哪些条件？先看这三种验证提示",
-    "description": "美区 Apple ID 密保修改前，先分清登录密码、安全问题和六位验证码。遇到陌生号码时，了解何时该暂停以及怎样描述问题。",
-    "category": "security",
-    "date": "2026-12-26",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "美区 Apple ID 密保修改",
-      "美区独享 Apple ID",
-      "安全问题",
-      "双重认证"
-    ],
-    "url": "/articles/us-apple-id-security-question-change/",
     "cms": true
   },
   {
