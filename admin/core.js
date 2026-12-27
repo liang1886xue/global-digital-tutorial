@@ -217,6 +217,11 @@ function banner(slug){
  const target=regional?'categories/apple-app-id':'';
  return '<div class="ms-promo ms-banner" role="region" aria-label="米盛商城推荐方案"><span class="ms-banner-logo" aria-hidden="true"></span><span class="ms-banner-body"><strong class="ms-banner-title">米盛商城 | 海外App应用账号</strong><span class="ms-banner-icons" role="img" aria-label="App Store、Telegram、Google、Instagram、TikTok、ChatGPT、X、Facebook"></span></span><a class="ms-go" href="https://haiwaizhanghao.cn/'+target+'?utm_source=misheng88.cn&amp;utm_medium=referral&amp;utm_campaign=tutorials&amp;utm_content='+(regional?'banner_':'')+slug+'" target="_blank" rel="sponsored noopener noreferrer" aria-label="'+action+' · 米盛商城（新窗口打开）">'+action+' ↗</a><span class="ms-banner-ad">推荐方案</span></div>'}
 function renderPreviewBody(d,imageMap){
+ const guide=usGuides.get(d.slug);
+ if(guide){
+  try{return usStoreCSS+usTableCSS.replace(/\.(article-main|compare|shop-ref)\b/g,'.p0 .$1')+pilotCSS+'<div class="p0"><div class="article-main">'+usGuideContent(d,guide,imageMap)+'</div></div>'}
+  catch(error){return '<p role="alert">'+esc(error.message)+'</p>'}
+ }
  const region=regionGuides.get(d.slug);
  if(!region)return '<div class="ad-preview">米盛商城 | 海外App应用账号 · 推荐方案</div>'+renderBody(d.body,imageMap);
  const p=regionPilots[region],body=regionBody(d,region,imageMap,true);
@@ -224,7 +229,229 @@ function renderPreviewBody(d,imageMap){
  return shopCSS+regionCSS+pilotCSS+'<div class="p0">'+regionPanel(p)+
   '<div class="article-content">'+body+'</div>'+regionFooter(p,d.slug)+'</div>';
 }
+// Dedicated US buying guides. Keep these separate from card-bearing regional pages.
+const usProduct='https://haiwaizhanghao.cn/products/apple-id-us-private';
+const usGuides=new Map([
+ ["us-apple-id-security-question-change",{
+  lead:"看到“可改密保”，先确认哪些资料需要原号码验证。",
+  steps:[
+   [2, "商品写着“可改密保”，还需要问什么？", "下单前要问什么？", "逐项核对密保、邮箱和受信任号码"],
+   [3, "准备改密码和密保，先做哪一步？", "准备修改资料", "先看当前验证条件，再决定操作顺序"],
+   [4, "验证发到了陌生号码，怎么办？", "验证发到陌生号码？", "暂停操作，核对现有的恢复方式"]
+  ],
+  tip:"改完密码后，受信任号码可能仍是原来的号码。",
+  limit:"不要向他人发送验证码、密保答案或完整的账户截图。",
+  figure:"<!-- P0-FIG us-apple-id-security-question-change.webp | 用空白核对表列出密码、密保、邮箱、受信任号码，不填写实际资料。 -->",
+  figureSection:2,
+  scene:"下单前，把你必须能修改的项目和商品说明逐项对照。未写明的权限先问清楚。",
+  label:"查看资料修改范围 →",
+  next:"/articles/us-apple-id-first-login-verification/",
+  nextLabel:"首次登录验证 →",
+  oldMid:"点击下方链接，查看这款账号列出的密码和密保修改范围。",
+  mid:"",
+  oldEnd:"想确认这款账号是否符合你的使用需求，点击下方链接查看详情。",
+  keepEnd:false,
+ }],
+ ["us-apple-id-app-update-device-change",{
+  lead:"先别清空旧手机，确认新设备能打开常用应用。",
+  steps:[
+   [1, "美区 Apple ID 应用更新时，为什么弹出另一个邮箱？", "更新时出现陌生邮箱", "先查最初下载应用的商店账号"],
+   [2, "换机前，在旧手机上做一次小检查", "还没换机", "在旧设备上核对下载记录和资料备份"],
+   [4, "新手机有图标，点进去却下载不了", "新手机只剩图标", "分清重新下载失败和数据恢复问题"]
+  ],
+  tip:"新手机上出现应用图标，不等于应用和数据都已恢复。",
+  limit:"换账号不能转移旧账号的购买记录。清空旧机前先确认重要数据可用。",
+  figure:"<!-- P0-FIG us-apple-id-app-update-device-change.webp | 对比等待下载和已完成安装的图标状态，裁去通知、头像和个人应用。 -->",
+  figureSection:4,
+  scene:"需要为以后下载新应用做准备？先看账号的使用范围。旧应用更新请先查原下载账号。",
+  label:"查看美区下载账号说明 →",
+  next:"/articles/app-store-redownload-purchased-apps/",
+  nextLabel:"重新下载已购应用 →",
+  oldMid:"如果你在比较美区独享 Apple ID 的管理权限，点击下方链接查看这款下载账号的规格与密保说明。",
+  mid:"",
+  oldEnd:"准备换机或重新下载应用，可以点击下方链接查看账号使用范围与相关规则。",
+  keepEnd:false,
+ }],
+ ["us-apple-id-first-login-verification",{
+  lead:"先看提示要你做什么，别急着重置密码。",
+  steps:[
+   [1, "美区 Apple ID 首次登录验证失败，先检查这三个地方", "看入口", "确认打开的是 App Store 账户页。"],
+   [1, "美区 Apple ID 首次登录验证失败，先检查这三个地方", "查输入", "检查邮箱和密码首尾是否多了空格。"],
+   [5, "登录仍然失败，怎样反馈问题更有效？", "记提示", "分清密码错误、验证码和账户锁定。"]
+  ],
+  tip:"复制邮箱时，末尾的空格很难看出来。先检查输入，再决定要不要重试。",
+  limit:"不要把他人账户登录到设备设置或 iCloud。遇到账户锁定，停止连续尝试。",
+  figure:"<!-- P0-FIG us-apple-id-first-login-verification.webp | App Store 头像入口与验证提示。遮住邮箱、设备名和验证码。 -->",
+  figureSection:1,
+  scene:"仅在考虑新账号时查看规格。原账号验证失败请先按上文处理。",
+  label:"查看美区账号说明 →",
+  next:"/articles/apple-account-locked-disabled/",
+  nextLabel:"账户被锁定怎么办 →",
+  oldMid:"如果你想省去自行注册的准备工作，又比较在意密码和密保的管理权限，可以点击下方链接查看具体规格。",
+  mid:"需要比较账号管理权限时，可在文末查看商品规格。",
+  oldEnd:"如果你正在挑选用于下载美区应用的账号，可以点击下方链接，查看这款商品的使用范围、密保权限及购买规则。",
+  figureAfter:"如果购买账号的目的是下载美区应用，可以直接打开 App Store，点击右上角的头像，查看当前登录的账号。",
+  keepEnd:true,
+ }],
+ ["us-apple-id-purchase-download-guide",{
+  lead:"先确认目标应用能下载，再比较账号规格。",
+  steps:[
+   [1, "美区 Apple ID 购买前，先确认目标应用能不能下载", "搜不到目标应用", "检查商店上架情况和系统要求"],
+   [3, "个人带密保、可改密码及密保，具体是什么意思？", "哪些资料能改？", "分清密码、密保与恢复方式的权限"],
+   [5, "应用下载完成后，账号资料还要留着吗？", "换机后还要更新？", "确认以后重新下载时能否完成验证"]
+  ],
+  tip:"能改密码，不代表邮箱、手机号和所有恢复方式都能修改。",
+  limit:"若应用本身不兼容，换账号也解决不了。请保留自己的 iCloud 登录。",
+  figure:"<!-- P0-FIG us-apple-id-purchase-download-guide.webp | 截取应用商品页中的兼容性和系统版本要求，标注商店地区，隐藏个人资料。 -->",
+  figureSection:1,
+  scene:"已确认应用在美区上架且设备兼容？下单前再核对可修改的资料和使用规则。",
+  label:"查看美区账号规格 →",
+  next:"/articles/us-apple-id-first-login-verification/",
+  nextLabel:"首次登录验证 →",
+  oldMid:"如果你已经选好需要下载的应用，可以点击下方链接，查看这款账号的使用范围和密保修改说明。",
+  mid:"确认应用可用后，可在文末查看账号使用范围和密保修改说明。",
+  oldEnd:"想省去自行注册的准备工作，点击下方链接查看美区账号的具体规格与购买规则。",
+  keepEnd:false,
+ }],
+ ["us-apple-id-private-vs-shared",{
+  lead:"先想清楚：这款应用以后还要更新或换机重装吗？",
+  steps:[
+   [3, "便宜共享号、成品号和自己注册，哪种更适合你？", "比较三种方案", "按使用频率和管理需求看对比表"],
+   [2, "能改密码和能改密保，为什么要分开看？", "看清能改哪些资料", "把密码、密保和恢复方式分开核对"],
+   [5, "经常更新应用的用户，还要留意哪些细节？", "准备长期用", "确认以后更新时还能完成验证"]
+  ],
+  tip:"能登录一次，不代表换机时还能通过验证。",
+  limit:"有重要数据的应用别急着卸载。保留自己的 iCloud 登录。",
+  figure:"<!-- P0-FIG us-apple-id-private-vs-shared.webp | 标出三种方案在后续更新和恢复权限上的区别，避免展示账号资料。 -->",
+  figureSection:3,
+  scene:"已经确定要在美区下载？先对照自己需要的管理权限，再看商品说明。",
+  label:"核对美区账号规格 →",
+  next:"/articles/us-apple-id-security-question-change/",
+  nextLabel:"核对密保权限 →",
+  oldMid:"如果你更关注密码和密保能否自行修改，可以点击下方链接查看商品标明的具体权限。",
+  mid:"",
+  oldEnd:"如果你希望减少自行注册的麻烦，同时重视密码和密保管理，点击下方链接查看对应商品的详细规则。",
+  keepEnd:false,
+ }],
+]);
+const usStoreCSS='<link rel="stylesheet" href="/assets/misheng-store.css?v=20261220-support">';
+const usTableCSS='<style>.article-main{min-width:0}.compare{max-width:100%;overflow-x:auto;margin:1.3em 0}.compare table{width:100%;min-width:34rem;border-collapse:collapse;table-layout:fixed}.compare th,.compare td{border:1px solid #cbd5e1;padding:.8em;text-align:left;vertical-align:top}.compare th,.shop-ref{background:#f1f6fb;color:#122b44}.shop-ref{padding:1em;border-radius:12px}.shop-ref small{color:#52677c}.shop-ref a{font-weight:700;overflow-wrap:anywhere}</style>';
+
+function usComparison(lines){
+ const rows=lines.map(line=>line.slice(1,-1).split('|').map(cell=>cell.trim()));
+ if(rows.length!==7||!lines.every(line=>line.endsWith('|'))||
+    !rows.every(row=>row.length===3&&row.every(Boolean))||!rows[1].every(cell=>/^-{3,}$/.test(cell))){
+  throw Error('请检查三列对比表的表头、分隔行和五行内容。');
+ }
+ const head=rows[0].map(cell=>'<th scope="col">'+esc(cell)+'</th>').join('');
+ const body=rows.slice(2).map(row=>'<tr>'+row.map(cell=>'<td>'+esc(cell)+'</td>').join('')+'</tr>').join('');
+ return '<div class="compare" role="region" tabindex="0" aria-label="三种账号获取方式对比">'+
+  '<table><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>';
+}
+
+function usGuideContent(d,p,imageMap){
+ const blocks=d.body.replace(/\r/g,'').trim().split(/\n[ \t]*\n+/).map(s=>s.trim());
+ // Migrate only the exact, adjacent source paragraphs. Never strip an edited link.
+ const offers=[
+  [p.oldMid,'查看美区 Apple ID 规格与改密保说明',p.mid],
+  [p.oldEnd,'查看美区 Apple ID 详情与规则',p.keepEnd?p.oldEnd:'']
+ ];
+ for(const [lead,label,replacement] of offers){
+  const link='👉 ['+label+']('+usProduct+')';
+  const i=blocks.indexOf(link);
+  if(i>0&&blocks[i-1]===lead)blocks.splice(i-1,2,replacement);
+  else if(i>=0||(!replacement&&blocks.includes(lead)))throw Error('旧商城引导段与链接不匹配，请核对正文。');
+ }
+ if(blocks.some(b=>/haiwaizhanghao\.cn/i.test(b)||b.split('\n').some(isAppleCardLine))){
+  throw Error('请核对正文中手动修改的商城入口或卡片，已暂停生成。');
+ }
+ const tables=blocks.filter(b=>b.startsWith('|'));
+ if(tables.length!==1)throw Error('请保留一张完整的账号对比表。');
+ const table=usComparison(tables[0].split('\n').map(s=>s.trim()));
+ const rawTable=renderBody(tables[0]);
+ let body=renderBody(blocks.filter(Boolean).join('\n\n'),imageMap);
+ if(!body.includes(rawTable))throw Error('无法定位账号对比表。');
+ // Only promote leading emphasis in escaped paragraph/list text, never in attributes.
+ body=body.replace(rawTable,()=>table)
+  .replace(/(<(?:p|li)>)\*\*([^*<\n]+)\*\*/g,'$1<strong>$2</strong>');
+ const heading=(n,title)=>'<h2 id="section-'+n+'">'+esc(title)+'</h2>';
+ if(!p.steps.every(([n,title])=>body.includes(heading(n,title)))){
+  throw Error('自查步骤与正文章节不一致，请核对章节标题和顺序。');
+ }
+ const [section,title]=p.steps.find(([n])=>n===p.figureSection);
+ const paragraph='<p>'+esc(p.figureAfter)+'</p>';
+ const marker=p.figureAfter&&body.includes(paragraph)?paragraph:heading(section,title);
+ body=body.replace(marker,()=>marker+'\n'+p.figure);
+ const url=usProduct+'?utm_source=misheng88.cn&utm_medium=referral&utm_campaign=tutorials&utm_content=end_'+d.slug;
+ return regionPanel(p)+'<div class="article-notice">本站为独立教程网站，并非文中第三方平台的官方网站。功能、界面、地区资格和系统要求可能变化，请以实际所在地适用规则和平台官方最新说明为准。本站不会索取密码、验证码、恢复码、私钥或助记词。</div>'+
+  '<div class="article-content" data-article-content>'+body+'</div>'+
+  '<div class="ms-promo p0-route" data-context-cta><div><span>米盛商城 · 推广</span>'+esc(p.scene)+'</div>'+
+  '<a class="ms-go" href="'+esc(url)+'" rel="sponsored noopener noreferrer" target="_blank">'+esc(p.label)+'</a></div>'+
+  '<nav class="p0-back" aria-label="下一步"><a href="/articles/apple-id/">← Apple ID 教程</a>'+
+  '<a href="'+esc(p.next)+'">'+esc(p.nextLabel)+'</a></nav>';
+}
+
+function usGuidePage(d,p){
+ const title=esc(d.title),desc=esc(d.description),category=esc(CATS[d.category]),url=BASE+urlFor(d.slug);
+ const org={'@type':'Organization',name:'米盛 · 全球数字教程'};
+ const ld=JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:d.title,
+  description:d.description,datePublished:d.datePublished,dateModified:d.date,inLanguage:'zh-CN',
+  mainEntityOfPage:url,author:org,publisher:org}).replace(/</g,'\\u003c');
+ return `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${title}｜米盛教程</title>
+  <meta name="description" content="${desc}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="${url}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${title}｜米盛教程">
+  <meta property="og:description" content="${desc}">
+  <meta property="og:url" content="${url}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  ${usStoreCSS}
+  <script type="application/ld+json">${ld}</script>
+  <meta property="og:site_name" content="米盛教程">
+  ${usTableCSS}${pilotCSS}
+</head>
+<body class="p0">
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="/"><span class="brand-mark">米</span><span>米盛 · 全球数字教程</span></a>
+    <nav class="main-nav" aria-label="主导航"><a href="/#categories">教程分类</a><a href="/articles/">教程中心</a><a href="/#about">关于我们</a></nav>
+  </div></header>
+  <main>
+    <section class="article-page-head"><div class="container">
+      <div class="breadcrumbs"><a href="/">首页</a> / <a href="/articles/">教程中心</a> / ${category}</div>
+      <p class="eyebrow dark">GLOBAL DIGITAL TUTORIALS</p>
+      <h1 class="page-title">${title}</h1>
+      <p class="page-intro">${desc}</p>
+      <div class="article-byline"><span>分类：${category}</span><span>发布时间：${esc(d.datePublished)}</span><span>更新时间：<time data-updated>${esc(d.date)}</time></span></div>
+    </div></section>
+    <section class="container section">
+      <div class="article-layout p0-check">
+        <article class="article-main">
+${usGuideContent(d,p)}
+<div class="article-footer-nav"><a href="/articles/">← 返回教程中心</a><a href="/">返回首页 ↑</a></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <a class="brand footer-brand" href="/"><span class="brand-mark">米</span><span>米盛 · 全球数字教程</span></a>
+    <div class="footer-links"><a href="/privacy">隐私政策</a><a href="/disclaimer">免责声明</a></div>
+    <p>© <span id="year">${esc(d.date.slice(0,4))}</span> 米盛 · 全球数字教程。保留所有权利。</p>
+  </div></footer>
+  <script src="/assets/article.js"></script>
+  <script src="/assets/tawk.js?v=p0-1"></script>
+</body>
+</html>`;
+}
 function page(d){
+ const guide=usGuides.get(d.slug);
+ if(guide)return usGuidePage(d,guide);
  const region=regionGuides.get(d.slug);
  const pilot=regionPilots[region];
  const hasCard=!region&&d.body.split(/\r?\n/).some(isAppleCardLine);
