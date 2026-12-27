@@ -5,8 +5,7 @@ let logged=false,configured=false,records=[],editing=null,images=new Map(),busy=
 const fields=['title','slug','category','body','description','keywords'];
 function status(message,error=false){$('status').hidden=false;$('status').textContent=message;$('status').classList.toggle('error',error)}
 const protectedSlugs=new Set([
-  'tutorial-20261224-49c0fe32',
-  'us-apple-id-first-login-verification'
+  'tutorial-20261224-49c0fe32'
 ]);
 const protectionNote=document.createElement('p');
 protectionNote.hidden=true;
