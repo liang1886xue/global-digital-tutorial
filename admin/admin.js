@@ -10,9 +10,7 @@ const protectedSlugs=new Set([
   'apple-id-tw-app-store-login',
   'apple-id-jp-app-store-login',
   'apple-id-kr-app-store-login',
-  'us-apple-id-security-question-change',
-  'us-apple-id-first-login-verification',
-  'us-apple-id-purchase-download-guide'
+  'us-apple-id-first-login-verification'
 ]);
 const protectionNote=document.createElement('p');
 protectionNote.hidden=true;
