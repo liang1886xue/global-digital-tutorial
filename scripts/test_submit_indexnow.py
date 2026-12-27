@@ -10,6 +10,40 @@ URL = app.ORIGIN + "/articles/test/"
 PAGE = """<!doctype html><html><head><title>教程</title><meta name="description" content="说明"><meta name="robots" content="index,follow"><link rel="canonical" href="https://misheng88.cn/articles/test/"><script type="application/ld+json">{"name":"教程","@type":"Article"}</script></head><body><main><h1>教程</h1><p>新版操作步骤</p><a href="/articles/">相关教程</a></main><script src="/assets/tawk.js?v=new"></script></body></html>"""
 
 class PublicationTests(unittest.TestCase):
+    def test_article_edit_with_unchanged_sitemap_notifies_only_after_publication(self):
+        """A body-only edit must be submitted once, even without a lastmod change."""
+        other = app.ORIGIN + "/articles/unchanged/"
+        xml = "<urlset>" + "".join(
+            f"<url><loc>{u}</loc></url>" for u in (URL, other)
+        ) + "</urlset>"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            article = root / app.public_to_repo(URL)
+            article.parent.mkdir(parents=True)
+            article.write_text(PAGE, encoding="utf-8")
+            (root / "sitemap.xml").write_text(xml, encoding="utf-8")
+            (root / (app.KEY + ".txt")).write_text(app.KEY, encoding="utf-8")
+
+            def git(*args):
+                return {"rev-parse": "base", "show": xml, "diff": app.public_to_repo(URL)}[args[0]]
+
+            live = {app.KEY_URL: app.KEY, app.ORIGIN + "/sitemap.xml": xml, URL: PAGE}
+            with (
+                patch("sys.argv", ["submit_indexnow.py", "--base", "base", "--tries", "1"]),
+                patch.object(app, "ROOT", root),
+                patch.object(app, "git", side_effect=git),
+                patch.object(app.time, "sleep"),
+                patch.object(app, "fetch", side_effect=lambda url, **kw: live[url]),
+                patch.object(app, "notify") as notify,
+            ):
+                live[URL] = PAGE.replace("新版操作步骤", "旧版操作步骤")
+                with self.assertRaises(RuntimeError):
+                    app.main()
+                notify.assert_not_called()
+                live[URL] = PAGE
+                app.main()
+                notify.assert_called_once_with([URL])
+
     def digest(self, page):
         return app.page_evidence(URL, page).digest()
 
