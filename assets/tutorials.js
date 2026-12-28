@@ -1,5 +1,24 @@
 window.TUTORIALS = [
   {
+    "title": "米盛教程怎么用？查找 Apple ID、ChatGPT、Gmail 和 Telegram 教程的方法",
+    "description": "第一次访问米盛教程？查看 misheng88.cn 教程中心的搜索和分类方法，快速定位 Apple ID、ChatGPT、Gmail、Telegram 下载注册、登录验证及账号恢复教程。",
+    "category": "tools",
+    "date": "2026-12-28",
+    "readTime": "约 3 分钟",
+    "keywords": [
+      "米盛教程",
+      "米盛教程网站",
+      "misheng88.cn",
+      "海外软件教程",
+      "Apple ID教程",
+      "ChatGPT教程",
+      "Gmail教程",
+      "Telegram教程"
+    ],
+    "url": "/articles/misheng-tutorial-search-guide/",
+    "cms": true
+  },
+  {
     "title": "免费共享美区 Apple ID：账号与登录教程",
     "description": "了解 iPhone 和 iPad 的 App Store 账户登录、退出、应用下载与常见验证问题处理方法，以及 Apple 账户安全和官方管理入口。",
     "category": "software",
@@ -148,25 +167,6 @@ window.TUTORIALS = [
       "App Store 重新下载"
     ],
     "url": "/articles/us-apple-id-app-update-device-change/",
-    "cms": true
-  },
-  {
-    "title": "米盛教程怎么用？查找 Apple ID、ChatGPT、Gmail 和 Telegram 教程的方法",
-    "description": "第一次访问米盛教程？查看 misheng88.cn 教程中心的搜索和分类方法，快速定位 Apple ID、ChatGPT、Gmail、Telegram 下载注册、登录验证及账号恢复教程。",
-    "category": "tools",
-    "date": "2026-12-23",
-    "readTime": "约 3 分钟",
-    "keywords": [
-      "米盛教程",
-      "米盛教程网站",
-      "misheng88.cn",
-      "海外软件教程",
-      "Apple ID教程",
-      "ChatGPT教程",
-      "Gmail教程",
-      "Telegram教程"
-    ],
-    "url": "/articles/misheng-tutorial-search-guide/",
     "cms": true
   },
   {
