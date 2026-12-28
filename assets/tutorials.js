@@ -1,5 +1,20 @@
 window.TUTORIALS = [
   {
+    "title": "美区 Apple ID 首次登录验证失败怎么办？常见原因与解决方法",
+    "description": "美区 Apple ID 首次登录验证失败时，按提示检查输入、登录入口与验证要求，了解如何保存报错记录并保护个人信息。",
+    "category": "faq",
+    "date": "2026-12-28",
+    "readTime": "约 6 分钟",
+    "keywords": [
+      "美区 Apple ID 首次登录验证失败",
+      "美区苹果账号登录",
+      "App Store 验证",
+      "登录失败"
+    ],
+    "url": "/articles/us-apple-id-first-login-verification/",
+    "cms": true
+  },
+  {
     "title": "美区 Apple ID 密保修改前要确认哪些条件？先看这三种验证提示",
     "description": "美区 Apple ID 密保修改前，先分清登录密码、安全问题和六位验证码。遇到陌生号码时，了解何时该暂停以及怎样描述问题。",
     "category": "security",
@@ -57,21 +72,6 @@ window.TUTORIALS = [
       "App Store 重新下载"
     ],
     "url": "/articles/us-apple-id-app-update-device-change/",
-    "cms": true
-  },
-  {
-    "title": "美区 Apple ID 首次登录验证失败怎么办？常见原因与解决方法",
-    "description": "美区 Apple ID 首次登录验证失败时，按提示检查输入、登录入口与验证要求，了解如何保存报错记录并保护个人信息。",
-    "category": "faq",
-    "date": "2026-12-27",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "美区 Apple ID 首次登录验证失败",
-      "美区苹果账号登录",
-      "App Store 验证",
-      "登录失败"
-    ],
-    "url": "/articles/us-apple-id-first-login-verification/",
     "cms": true
   },
   {
