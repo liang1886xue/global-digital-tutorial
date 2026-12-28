@@ -1,5 +1,17 @@
 window.TUTORIALS = [
   {
+    "title": "免费共享美区 Apple ID：账号与登录教程",
+    "description": "了解 iPhone 和 iPad 的 App Store 账户登录、退出、应用下载与常见验证问题处理方法，以及 Apple 账户安全和官方管理入口。",
+    "category": "software",
+    "date": "2026-12-28",
+    "readTime": "约 4 分钟",
+    "keywords": [
+      "免费共享美区 Apple ID：账号与登录教程"
+    ],
+    "url": "/articles/tutorial-20261224-49c0fe32/",
+    "cms": true
+  },
+  {
     "title": "免费共享韩国 Apple ID：账号与 App Store 登录教程",
     "description": "介绍韩区 Apple ID 的商店登录、退出、应用查找与账号安全，说明韩元（KRW）价格、地区设置及常见下载问题。",
     "category": "software",
@@ -136,18 +148,6 @@ window.TUTORIALS = [
       "App Store 重新下载"
     ],
     "url": "/articles/us-apple-id-app-update-device-change/",
-    "cms": true
-  },
-  {
-    "title": "免费共享美区 Apple ID：账号与登录教程",
-    "description": "了解 iPhone 和 iPad 的 App Store 账户登录、退出、应用下载与常见验证问题处理方法，以及 Apple 账户安全和官方管理入口。",
-    "category": "software",
-    "date": "2026-12-25",
-    "readTime": "约 4 分钟",
-    "keywords": [
-      "免费共享美区 Apple ID：账号与登录教程"
-    ],
-    "url": "/articles/tutorial-20261224-49c0fe32/",
     "cms": true
   },
   {
