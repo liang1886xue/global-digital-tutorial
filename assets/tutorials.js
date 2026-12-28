@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "免费共享日本 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍日区 Apple ID 的商店登录、退出、应用查找与账号安全，说明日元（JPY）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-28",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "日本 Apple ID",
+      "日区苹果账号",
+      "日本 App Store",
+      "日区 App Store 登录教程",
+      "日区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-jp-app-store-login/",
+    "cms": true
+  },
+  {
     "title": "免费共享台湾 Apple ID：账号与 App Store 登录教程",
     "description": "介绍台区 Apple ID 的商店登录、退出、应用查找与账号安全，说明新台币（TWD）价格、地区设置及常见下载问题。",
     "category": "software",
@@ -104,22 +120,6 @@ window.TUTORIALS = [
       "App Store 重新下载"
     ],
     "url": "/articles/us-apple-id-app-update-device-change/",
-    "cms": true
-  },
-  {
-    "title": "免费共享日本 Apple ID：账号与 App Store 登录教程",
-    "description": "介绍日区 Apple ID 的商店登录、退出、应用查找与账号安全，说明日元（JPY）价格、地区设置及常见下载问题。",
-    "category": "software",
-    "date": "2026-12-26",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "日本 Apple ID",
-      "日区苹果账号",
-      "日本 App Store",
-      "日区 App Store 登录教程",
-      "日区苹果商店下载"
-    ],
-    "url": "/articles/apple-id-jp-app-store-login/",
     "cms": true
   },
   {
