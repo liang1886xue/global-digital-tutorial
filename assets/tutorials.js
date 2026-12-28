@@ -1,5 +1,21 @@
 window.TUTORIALS = [
   {
+    "title": "免费共享香港 Apple ID：账号与 App Store 登录教程",
+    "description": "介绍港区 Apple ID 的商店登录、退出、应用查找与账号安全，说明港币（HKD）价格、地区设置及常见下载问题。",
+    "category": "software",
+    "date": "2026-12-28",
+    "readTime": "约 5 分钟",
+    "keywords": [
+      "香港 Apple ID",
+      "港区苹果账号",
+      "香港 App Store",
+      "港区 App Store 登录教程",
+      "港区苹果商店下载"
+    ],
+    "url": "/articles/apple-id-hk-app-store-login/",
+    "cms": true
+  },
+  {
     "title": "美区 Apple ID 首次登录验证失败怎么办？常见原因与解决方法",
     "description": "美区 Apple ID 首次登录验证失败时，按提示检查输入、登录入口与验证要求，了解如何保存报错记录并保护个人信息。",
     "category": "faq",
@@ -120,22 +136,6 @@ window.TUTORIALS = [
       "韩区苹果商店下载"
     ],
     "url": "/articles/apple-id-kr-app-store-login/",
-    "cms": true
-  },
-  {
-    "title": "免费共享香港 Apple ID：账号与 App Store 登录教程",
-    "description": "介绍港区 Apple ID 的商店登录、退出、应用查找与账号安全，说明港币（HKD）价格、地区设置及常见下载问题。",
-    "category": "software",
-    "date": "2026-12-26",
-    "readTime": "约 5 分钟",
-    "keywords": [
-      "香港 Apple ID",
-      "港区苹果账号",
-      "香港 App Store",
-      "港区 App Store 登录教程",
-      "港区苹果商店下载"
-    ],
-    "url": "/articles/apple-id-hk-app-store-login/",
     "cms": true
   },
   {
