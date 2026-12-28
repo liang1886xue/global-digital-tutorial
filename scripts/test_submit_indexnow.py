@@ -125,5 +125,159 @@ class PublicationTests(unittest.TestCase):
         with patch.object(app,"fetch",return_value=PAGE.replace("index,follow","noindex, follow")):
             self.assertIsNone(app.verify_changed_page(URL,{}))
 
+
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        import indexnow_recovery as recovery
+        self.r = recovery
+        self.enterContext(patch.dict("os.environ", GITHUB_SHA="head",
+            GITHUB_REF="refs/heads/main", GITHUB_RUN_ATTEMPT="1",
+            GITHUB_REPOSITORY="owner/site", GITHUB_RUN_ID="123"))
+        self.enterContext(patch.object(app.time, "sleep"))
+        self.enterContext(patch.object(app, "ROOT", Path(self.enterContext(tempfile.TemporaryDirectory()))))
+        (app.ROOT / (app.KEY + ".txt")).touch()
+        self.xml = f"<urlset><url><loc>{URL}</loc></url></urlset>"
+        self.git = self.enterContext(patch.object(app, "git", side_effect=self.history))
+        self.wait = self.enterContext(patch.object(app, "wait_for_publication"))
+        self.original = app.notify
+        self.notify = self.enterContext(patch.object(app, "notify"))
+        self.rows = []
+        self.api = self.enterContext(patch.object(recovery, "api", side_effect=self.github))
+
+    def history(self, op, *args):
+        return {"rev-parse": "head", "log": "install", "rev-list": "head\nfailed\ninstall",
+                "show": self.xml, "diff": app.public_to_repo(URL)}[op]
+
+    def github(self, path, data=None):
+        if path == "git/ref/heads/main":
+            return {"object": {"sha": "head"}}
+        if data:
+            self.rows.insert(0, dict(data, creator={"login": "github-actions[bot]"}))
+            return self.rows[0]
+        return self.rows if path.startswith("commits/head/") else []
+
+    def test_preflight_failure_recovers_once(self):
+        self.wait.side_effect = [RuntimeError("not live"), None]
+        with self.assertRaises(RuntimeError):
+            self.r.main()
+        self.assertFalse(self.rows)
+        self.r.main()
+        self.r.main()
+        self.notify.assert_called_once_with([URL])
+        self.assertEqual([r["state"] for r in self.rows], ["success", "pending"])
+
+    def test_pending_blocks_replay(self):
+        self.notify.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            self.r.main()
+        with self.assertRaisesRegex(RuntimeError, "uncertain"):
+            self.r.main()
+        self.notify.assert_called_once()
+
+    def test_older_pending_blocks_new_push(self):
+        self.api.side_effect = lambda p: [{"context": self.r.CONTEXT,
+            "creator": {"login": "github-actions[bot]"}, "state": "pending"}] if "failed" in p else []
+        with self.assertRaisesRegex(RuntimeError, "uncertain"):
+            self.r.checkpoint("head")
+
+    def test_activation_and_previous_success(self):
+        self.assertEqual(self.r.checkpoint("head"), "install^")
+        self.api.side_effect = lambda p: [{"context": self.r.CONTEXT,
+            "creator": {"login": "github-actions[bot]"}, "state": "success"}] if "install" in p else []
+        self.assertEqual(self.r.checkpoint("head"), "install")
+
+    def test_empty_diff(self):
+        with patch.object(self.r, "plan", return_value=({}, [])):
+            self.r.main()
+        self.notify.assert_not_called()
+        self.assertEqual(self.rows[0]["state"], "success")
+
+    def test_stale_head(self):
+        with patch.object(self.r, "current", side_effect=[True, False]):
+            self.r.main()
+        self.notify.assert_not_called()
+        self.assertFalse(self.rows)
+
+    def test_history_unavailable(self):
+        self.api.side_effect = OSError("403")
+        with self.assertRaises(OSError):
+            self.r.main()
+        self.notify.assert_not_called()
+
+    def test_http_202_and_200_do_not_retry(self):
+        for status in (202, 200):
+            self.rows.clear()
+            response = MagicMock()
+            response.__enter__.return_value.status = status
+            with patch.object(app.urllib.request, "urlopen", return_value=response) as post:
+                self.notify.side_effect = self.original
+                self.r.main()
+                self.r.main()
+                post.assert_called_once()
+
+    def test_http_429_stops(self):
+        self.notify.side_effect = self.original
+        with patch.object(app.urllib.request, "urlopen",
+                          side_effect=urllib.error.HTTPError(URL, 429, "quota", {}, None)) as post:
+            for _ in range(2):
+                with self.assertRaises(RuntimeError):
+                    self.r.main()
+            post.assert_called_once()
+
+    def test_large_batch_verified_in_groups_but_sent_once(self):
+        urls = [URL + str(n) for n in range(10)]
+        with patch.object(self.r, "plan", return_value=({}, urls)):
+            self.r.main()
+        self.assertEqual(self.wait.call_count, 2)
+        self.notify.assert_called_once_with(urls)
+
+    def test_history_and_batch_limits(self):
+        self.api.side_effect = lambda path: [{}] * 100
+        with self.assertRaises(RuntimeError):
+            self.r.checkpoint("head")
+        with patch.object(self.r, "current", return_value=True), patch.object(
+                self.r, "checkpoint", return_value="base"), patch.object(
+                self.r, "plan", return_value=({}, [URL] * 10001)):
+            with self.assertRaises(RuntimeError):
+                self.r.main()
+        self.notify.assert_not_called()
+
+    def test_refuse_rerun(self):
+        with patch.dict("os.environ", GITHUB_RUN_ATTEMPT="2"):
+            with self.assertRaises(RuntimeError):
+                self.r.main()
+        self.notify.assert_not_called()
+
+    def test_sitemap_and_file_dedup_and_removal(self):
+        old = {URL: "1", URL + "removed/": "1"}
+        self.assertEqual(app.changed_urls(old, {URL: "2"}, {app.public_to_repo(URL)}),
+                         [URL, URL + "removed/"])
+
+
+    def test_marker_failure_before_post(self):
+        with patch.object(self.r, "mark", side_effect=OSError("forbidden")):
+            with self.assertRaises(OSError):
+                self.r.main()
+        self.notify.assert_not_called()
+
+    def test_receipt_write_loss_holds(self):
+        real = self.r.mark
+        def write(head, state, count):
+            if state == "success":
+                raise OSError("receipt lost")
+            real(head, state, count)
+        with patch.object(self.r, "mark", side_effect=write):
+            with self.assertRaises(OSError):
+                self.r.main()
+        with self.assertRaisesRegex(RuntimeError, "uncertain"):
+            self.r.main()
+        self.notify.assert_called_once()
+
+    def test_missing_anchor(self):
+        self.git.side_effect = lambda *args: ""
+        with self.assertRaises(RuntimeError):
+            self.r.checkpoint("head")
+        self.notify.assert_not_called()
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,13 +10,22 @@ on:
       - 'privacy.html'
       - 'disclaimer.html'
       - '.github/workflows/indexnow.yml'
+      - 'scripts/indexnow_recovery.py'
+      - 'scripts/submit_indexnow.py'
   workflow_dispatch:
+  schedule:
+    - cron: '23 3,15 * * *'
 
 permissions:
   contents: read
+  statuses: write
 
 jobs:
   submit:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: indexnow-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -24,6 +33,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -36,7 +46,7 @@ jobs:
           python scripts/check_site.py
       - name: Test IndexNow publication safeguards
         run: python -m unittest discover -s scripts -p 'test_submit_indexnow.py' -v
-      - name: Wait for live site and notify IndexNow
+      - name: Verify latest publication and recover outstanding changes
         env:
-          PRIOR_HEAD: ${{ github.event.before }}
-        run: python scripts/submit_indexnow.py --base "${PRIOR_HEAD:-HEAD^}"
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/indexnow_recovery.py
