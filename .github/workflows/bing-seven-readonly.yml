@@ -74,8 +74,11 @@ jobs:
               if not isinstance(d,dict): return False
               report('result',url==d.get('Url'),date(d.get('DiscoveryDate')),date(d.get('LastCrawledDate')),number(d.get('HttpStatus')),number(d.get('DocumentSize')),number(d.get('IsPage')),number(d.get('IsIndexed')))
               return bool(d.get('HttpStatus') or d.get('DocumentSize') or date(d.get('LastCrawledDate')) not in ['-','unset'])
-          targets=[www,site,www+paths[6],www+paths[1],site+paths[1],www+paths[7],www+paths[2],site+paths[2],www+paths[8],www+paths[9]]
-          for k,url in enumerate(targets):
+          crawl = call('GetCrawlStats',siteUrl=site)
+          if isinstance(crawl,list):
+              for v in sorted(crawl,key=lambda row:date(row.get('Date')))[-7:]:
+                  report('site snapshot',date(v.get('Date')),number(v.get('InIndex')),number(v.get('CrawledPages')))
+          for k,p in enumerate(paths[3:]):
               if k: time.sleep(8)
-              inspect(url)
+              inspect(site+p)
           PY
