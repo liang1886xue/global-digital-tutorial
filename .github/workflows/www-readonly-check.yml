@@ -1,0 +1,84 @@
+name: Host and canonical audit
+on:
+  push:
+    branches: ['audit/bing-seven-20261229']
+    paths: ['.github/workflows/www-readonly-check.yml']
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Compare public URLs
+        run: |
+          python3 -I - <<'PY'
+          import http.client, urllib.parse as U, threading, time, json, collections, re
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          prefixes=['https://misheng88.cn','https://www.misheng88.cn','http://www.misheng88.cn','http://misheng88.cn']
+          root=prefixes[0]
+          local=threading.local()
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canon=[]
+                  self.links=0
+                  self.no=False
+              def handle_starttag(self,t,a):
+                  d={k:(v or '') for k,v in a}
+                  if t=='link' and 'canonical' in d.get('rel','').lower().split(): self.canon.append(d.get('href',''))
+                  if t=='meta' and d.get('name','').lower() in ('robots','bingbot') and re.search(r'\b(noindex|none)\b',d.get('content',''),re.I): self.no=True
+                  if t=='a' and d.get('href','').startswith(('https://www.misheng88.cn/','http://www.misheng88.cn/')): self.links+=1
+          def get(url):
+              x=U.urlsplit(url)
+              base=x.scheme+'://'+x.netloc
+              assert base in prefixes
+              if not hasattr(local,'pool'): local.pool={}
+              for attempt in range(2):
+                  try:
+                      if base not in local.pool:
+                          local.pool[base]=(http.client.HTTPSConnection if x.scheme=='https' else http.client.HTTPConnection)(x.netloc,timeout=12)
+                      c=local.pool[base]
+                      c.request('GET',x.path+('?' +x.query if x.query else ''),headers={'User-Agent':'Misheng-ReadOnly-Site-Audit/1.0'})
+                      r=c.getresponse()
+                      b=r.read(2500000).decode('utf8','replace')
+                      return r.status,U.urljoin(url,r.getheader('location','')) if r.getheader('location') else '',b,r.getheader('x-robots-tag','')
+                  except Exception:
+                      local.pool.pop(base,None)
+                      time.sleep(.6)
+              return 0,'','',''
+          s,_,xml,_=get(root+'/sitemap.xml')
+          assert s==200,s
+          paths=[n.text[len(root):] for n in ET.fromstring(xml).findall('.//{*}loc') if n.text.startswith(root+'/')]
+          assert len(paths)==len(set(paths)) and 0<len(paths)<400
+          print('COUNT',len(paths))
+          for host in prefixes[:2]:
+              st,loc,b,_=get(host+'/robots.txt')
+              print('ROBOTS',host,st,loc[:100],b[:250] if st==200 else '')
+              st,loc,b,_=get(host+'/sitemap.xml')
+              print('SITEMAP',host,st,loc[:100],b.count('<loc>'+root+'/'),b.count('www.misheng88.cn'))
+          def test(job):
+              i,path=job
+              host=prefixes[i]
+              url=host+path
+              goal=root+path
+              st,loc,b,xr=get(url)
+              dest=prefixes.index(loc[:-len(path)]) if loc.endswith(path) and loc[:-len(path)] in prefixes else -1
+              m=Meta()
+              if st==200: m.feed(b)
+              good=m.canon==[goal.split('?')[0]]
+              no=m.no or 'noindex' in xr.lower()
+              time.sleep(.12)
+              return (i,path,st,dest,good,no,m.links,loc[:155],str(m.canon)[:140])
+          with ThreadPoolExecutor(5) as ex:
+              rows=list(ex.map(test,[(i,p) for p in paths for i in range(4)]))
+              for i in range(4):
+                  subset=[r for r in rows if r[0]==i]
+                  print('GROUP',i,collections.Counter(r[2:6] for r in subset),'links',sum(r[6] for r in subset))
+                  for row in [r for r in subset if (r[2:6]!=(200,-1,True,False) if i==0 else r[2:4]!=(301,0))][:5]: print('SAMPLE',row)
+              for p in ['/','/articles/','/articles/overseas-apps/claude/','/articles/telegram/telegram-web/']:
+                  for i in range(4):
+                      print('QUERY',test((i,p+'?utm_source=seo_check&item=1%2F2'))[:8])
+          for r in rows: print('ROW',json.dumps(r,ensure_ascii=True))
+          PY
