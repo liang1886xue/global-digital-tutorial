@@ -1,0 +1,81 @@
+name: Bing seven URL check
+on:
+  push:
+    branches: ['audit/bing-seven-20261229']
+    paths: ['.github/workflows/bing-seven-readonly.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Read Bing URL metadata
+        shell: bash
+        env:
+          BW_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+        run: |
+          python3 -I - <<'PY'
+          import os, json, re, time, http.client
+          from urllib.parse import urlencode
+          from datetime import datetime, timezone
+          key = os.environ.pop('BW_KEY', '').strip()
+          if not key:
+              raise SystemExit('Missing BING_WEBMASTER_API_KEY')
+          site = 'https://misheng88.cn/'
+          urls = [
+              "https://misheng88.cn/articles/telegram/telegram-web/",
+              "https://misheng88.cn/articles/telegram/telegram-android/",
+              "https://misheng88.cn/articles/overseas-apps/x/download/",
+              "https://misheng88.cn/articles/overseas-apps/netflix/register/",
+              "https://misheng88.cn/articles/gemini-first-chat/",
+              "https://misheng88.cn/articles/iphone-find-installed-app/",
+              "https://misheng88.cn/articles/telegram-change-number/"
+          ]
+          def check(url):
+              params = urlencode(dict(siteUrl=site, url=url, apikey=key))
+              for attempt in range(2):
+                  conn = http.client.HTTPSConnection('ssl.bing.com', timeout=15)
+                  try:
+                      conn.request('GET','/webmaster/api.svc/json/GetUrlInfo?'+params,headers={'Accept':'application/json'})
+                      res = conn.getresponse()
+                      body = res.read(262144)
+                      status = res.status
+                      if status == 200:
+                          d = json.loads(body).get('d')
+                          if not isinstance(d,dict) or not ('HttpStatus' in d or 'IsPage' in d):
+                              return 'schema', {}
+                          return '200', d
+                      if status not in (429,500,502,503,504):
+                          return str(status), {}
+                  except (OSError, http.client.HTTPException):
+                      status = 'network'
+                  except Exception:
+                      return 'invalid-data', {}
+                  finally:
+                      conn.close()
+                  if not attempt:
+                      time.sleep(4)
+              return str(status), {}
+          def date(s):
+              m = re.fullmatch(r'/Date\((\d+)(?:[+-]\d+)?\)/',str(s))
+              if not m or not 0 < int(m[1]) < 4102444800000:
+                  return '-'
+              return datetime.fromtimestamp(int(m[1])/1000,timezone.utc).strftime('%Y-%m-%d %H:%M')
+          def safe(v):
+              return str(v) if type(v) in (int,bool) else '-'
+          failed = 0
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              print('## Bing GetUrlInfo (UTC)\n|URL|API|URL match|Discovery|Last crawl|Page HTTP|IsPage|Bytes|Indexed|\n|---|---|---|---|---|---|---|---|---|',file=out)
+              for url in urls:
+                  status,d = check(url)
+                  match = d.get('Url') == url
+                  failed += int(not d)
+                  indexed = next((safe(d[k]) for k in ('IsIndexed','InIndex','IsInIndex') if type(d.get(k)) is bool and match),'unknown')
+                  row = ' | '.join([url,status,str(match) if d else '-',date(d.get('DiscoveryDate')),date(d.get('LastCrawledDate')),safe(d.get('HttpStatus')),safe(d.get('IsPage')),safe(d.get('DocumentSize')),indexed])
+                  print('BW_RESULT',row,flush=True)
+                  print('| '+row+' |',file=out)
+                  time.sleep(1)
+          if failed:
+              raise SystemExit(f'{failed} API requests without usable data')
+          PY
