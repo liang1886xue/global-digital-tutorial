@@ -1,0 +1,72 @@
+name: Verify public redirect exclusions
+on:
+  push:
+    branches: ['audit/bing-seven-20261229']
+    paths: ['.github/workflows/verify-www-exclusions.yml']
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read status and Location headers
+        run: |
+          python3 -I - <<'PY'
+          import http.client, urllib.parse as U, threading, time, json, collections, re
+          import xml.etree.ElementTree as ET
+          from html.parser import HTMLParser
+          from concurrent.futures import ThreadPoolExecutor
+          prefixes=['https://misheng88.cn','https://www.misheng88.cn','http://www.misheng88.cn','http://misheng88.cn']
+          root=prefixes[0]
+          local=threading.local()
+          class Meta(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.canon=[]
+                  self.links=0
+                  self.no=False
+              def handle_starttag(self,t,a):
+                  d={k:(v or '') for k,v in a}
+                  if t=='link' and 'canonical' in d.get('rel','').lower().split(): self.canon.append(d.get('href',''))
+                  if t=='meta' and d.get('name','').lower() in ('robots','bingbot') and re.search(r'\b(noindex|none)\b',d.get('content',''),re.I): self.no=True
+                  if t=='a' and d.get('href','').startswith(('https://www.misheng88.cn/','http://www.misheng88.cn/')): self.links+=1
+          def get(url,method='HEAD'):
+              x=U.urlsplit(url)
+              base=x.scheme+'://'+x.netloc
+              assert base in prefixes
+              if not hasattr(local,'pool'): local.pool={}
+              for attempt in range(2):
+                  try:
+                      if base not in local.pool:
+                          local.pool[base]=(http.client.HTTPSConnection if x.scheme=='https' else http.client.HTTPConnection)(x.netloc,timeout=12)
+                      c=local.pool[base]
+                      c.request(method,x.path+('?' +x.query if x.query else ''),headers={'User-Agent':'Misheng-ReadOnly-Site-Audit/1.0'})
+                      r=c.getresponse()
+                      b=r.read(2500000).decode('utf8','replace')
+                      return r.status,U.urljoin(url,r.getheader('location','')) if r.getheader('location') else '',b,r.getheader('x-robots-tag','')
+                  except Exception:
+                      local.pool.pop(base,None)
+                      time.sleep(.6)
+              return 0,'','',''
+          s,_,xml,_=get(root+'/sitemap.xml','GET')
+          assert s==200,s
+          paths=[n.text[len(root):] for n in ET.fromstring(xml).findall('.//{*}loc') if n.text.startswith(root+'/')]
+          assert len(paths)==len(set(paths)) and 0<len(paths)<400
+          print('COUNT',len(paths))
+          for host in prefixes[:2]:
+              st,loc,b,_=get(host+'/robots.txt')
+              print('ROBOTS',host,st,loc[:100],b[:250] if st==200 else '')
+              st,loc,b,_=get(host+'/sitemap.xml')
+              print('SITEMAP',host,st,loc[:100],b.count('<loc>'+root+'/'),b.count('www.misheng88.cn'))
+          for p in ['/admin/','/admin-api/','/public-api/apple-id-status','/api/','/auth/']:
+              for base in prefixes[:2]:
+                  s,loc,_,_=get(base+p)
+                  print('EXEMPT',base+p,s,'redirect target host',U.urlsplit(loc).netloc or '-')
+          def verify(p):
+              q=p+'?utm_source=seo_check&item=1%2F2&item=3'
+              s,loc,_,_=get(prefixes[1]+q)
+              time.sleep(.15)
+              return s,loc==root+q
+          with ThreadPoolExecutor(3) as ex:
+              print('HEADTEST',collections.Counter(ex.map(verify,paths)))
+          PY
