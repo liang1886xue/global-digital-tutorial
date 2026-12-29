@@ -17,74 +17,65 @@ jobs:
         run: |
           python3 -I - <<'PY'
           import os, json, re, time, http.client
-          from urllib.parse import urlencode
+          from urllib.parse import urlencode, urlsplit
           from datetime import datetime, timezone
           key = os.environ.pop('BW_KEY', '').strip()
           if not key:
               raise SystemExit('Missing BING_WEBMASTER_API_KEY')
           site = 'https://misheng88.cn/'
-          urls = [
-              "https://misheng88.cn/articles/telegram/telegram-web/",
-              "https://misheng88.cn/articles/telegram/telegram-android/",
-              "https://misheng88.cn/articles/overseas-apps/x/download/",
-              "https://misheng88.cn/articles/overseas-apps/netflix/register/",
-              "https://misheng88.cn/articles/gemini-first-chat/",
-              "https://misheng88.cn/articles/iphone-find-installed-app/",
-              "https://misheng88.cn/articles/telegram-change-number/"
-          ]
-          def check(url):
-              params = urlencode(dict(siteUrl=site, url=url, apikey=key))
-              for attempt in range(2):
-                  conn = http.client.HTTPSConnection('ssl.bing.com', timeout=15)
-                  try:
-                      conn.request('GET','/webmaster/api.svc/json/GetUrlInfo?'+params,headers={'Accept':'application/json'})
-                      res = conn.getresponse()
-                      body = res.read(262144)
-                      status = res.status
-                      if status == 200:
-                          d = json.loads(body).get('d')
-                          if not isinstance(d,dict) or not ('HttpStatus' in d or 'IsPage' in d):
-                              return 'schema', {}
-                          return '200', d
-                      if status not in (429,500,502,503,504):
-                          return str(status), {}
-                  except (OSError, http.client.HTTPException):
-                      status = 'network'
-                  except Exception:
-                      return 'invalid-data', {}
-                  finally:
-                      conn.close()
-                  if not attempt:
-                      time.sleep(4)
-              return str(status), {}
+          www = 'https://www.misheng88.cn/'
+          paths = ["","articles/","articles/overseas-apps/claude/","articles/telegram/telegram-web/","articles/telegram/telegram-android/","articles/overseas-apps/x/download/","articles/overseas-apps/netflix/register/","articles/gemini-first-chat/","articles/iphone-find-installed-app/","articles/telegram-change-number/"]
+          def report(*args):
+              print('BING_DIAG',*args,flush=True)
+          def call(method, **params):
+              conn = http.client.HTTPSConnection('ssl.bing.com',timeout=20)
+              try:
+                  conn.request('GET','/webmaster/api.svc/json/'+method+'?'+urlencode(dict(params,apikey=key)),headers={'Accept':'application/json'})
+                  resp = conn.getresponse()
+                  data = resp.read(8388608)
+                  if resp.status != 200:
+                      try:
+                          error = json.loads(data)
+                          code = error.get('ErrorCode',error.get('errorCode'))
+                      except Exception:
+                          code = None
+                      tags = [s for s in ['ThrottleHost','throttle','quota','invalid','access denied','not authorized','not verified','not found','rate limit'] if s.lower() in data.decode('utf8','ignore').lower()]
+                      wait = resp.getheader('Retry-After','')
+                      report(method,resp.status,'code',code if str(code).isdigit() else '-',tags,'retry',wait if wait.isdigit() else '-')
+                      if resp.status in (429,401,403) or code in [5,'5'] or 'throttle' in tags or 'quota' in tags:
+                          raise SystemExit('Stopped on access or rate limit')
+                      return None
+                  return json.loads(data)['d']
+              except Exception as e:
+                  report(method,type(e).__name__)
+                  return None
+              finally:
+                  conn.close()
           def date(s):
-              m = re.fullmatch(r'/Date\((\d+)(?:[+-]\d+)?\)/',str(s))
-              if not m or not 0 < int(m[1]) < 4102444800000:
-                  return '-'
-              return datetime.fromtimestamp(int(m[1])/1000,timezone.utc).strftime('%Y-%m-%d %H:%M')
-          def safe(v):
-              return str(v) if type(v) in (int,bool) else '-'
-          def diagnostic(d):
-              names = ('DiscoveryDate', 'LastCrawledDate')
-              def label(v):
-                  if v is None:
-                      return 'null'
-                  if re.fullmatch(r'[/Date()0-9:+.TZ -]{1,45}', str(v)):
-                      return str(v)
-                  return 'other'
-              return ','.join(label(d.get(k)) for k in names)
-          failed = 0
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
-              print('## Bing GetUrlInfo (UTC)\n|URL|API|URL match|Discovery|Last crawl|Page HTTP|IsPage|Bytes|Indexed|\n|---|---|---|---|---|---|---|---|---|',file=out)
-              for url in urls + [u.replace('https://misheng88.cn/', 'https://www.misheng88.cn/') for u in urls]:
-                  status,d = check(url)
-                  match = d.get('Url') == url
-                  failed += int(not d and url in urls)
-                  indexed = next((safe(d[k]) for k in ('IsIndexed','InIndex','IsInIndex') if type(d.get(k)) is bool and match),'unknown')
-                  row = ' | '.join([url,status,str(match) if d else '-',date(d.get('DiscoveryDate')),date(d.get('LastCrawledDate')),safe(d.get('HttpStatus')),safe(d.get('IsPage')),safe(d.get('DocumentSize')),indexed])
-                  print('BW_RESULT',row,diagnostic(d),flush=True)
-                  print('| '+row+' |',file=out)
-                  time.sleep(1)
-          if failed:
-              raise SystemExit(f'{failed} API requests without usable data')
+              m = re.fullmatch(r'/Date\((-?\d+)(?:[+-]\d+)?\)/',str(s))
+              if not m: return '-'
+              n=int(m[1])
+              return datetime.fromtimestamp(n/1000,timezone.utc).isoformat()[:10] if 0<n<4102444800000 else 'unset'
+          def number(n):
+              return n if type(n) in (int,bool) else '-'
+          sites=call('GetUserSites')
+          if isinstance(sites,list):
+              report('properties',[(x,d.get('IsVerified') is True) for x in [site,www,site[:-1],www[:-1]] for d in sites if d.get('Url')==x])
+          stats=call('GetPageStats',siteUrl=site)
+          if isinstance(stats,list):
+              report('stats',len(stats))
+              for host in (site,www):
+                  for i,p in enumerate(paths):
+                      rows=[v for v in stats if v.get('Query',v.get('Url'))==host+p]
+                      if rows: report('traffic',host,i,sum(int(v.get('Impressions',0)) for v in rows),sum(int(v.get('Clicks',0)) for v in rows))
+          def inspect(url):
+              report('request',url)
+              d=call('GetUrlInfo',siteUrl=site,url=url)
+              if not isinstance(d,dict): return False
+              report('result',url==d.get('Url'),date(d.get('DiscoveryDate')),date(d.get('LastCrawledDate')),number(d.get('HttpStatus')),number(d.get('DocumentSize')),number(d.get('IsPage')),number(d.get('IsIndexed')))
+              return bool(d.get('HttpStatus') or d.get('DocumentSize') or date(d.get('LastCrawledDate')) not in ['-','unset'])
+          targets=[www,site,www+paths[6],www+paths[1],site+paths[1],www+paths[7],www+paths[2],site+paths[2],www+paths[8],www+paths[9]]
+          for k,url in enumerate(targets):
+              if k: time.sleep(8)
+              inspect(url)
           PY
