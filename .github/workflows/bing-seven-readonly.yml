@@ -8,7 +8,7 @@ permissions: {}
 jobs:
   inspect:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 10
     steps:
       - name: Read Bing URL metadata
         shell: bash
@@ -64,16 +64,25 @@ jobs:
               return datetime.fromtimestamp(int(m[1])/1000,timezone.utc).strftime('%Y-%m-%d %H:%M')
           def safe(v):
               return str(v) if type(v) in (int,bool) else '-'
+          def diagnostic(d):
+              names = ('DiscoveryDate', 'LastCrawledDate')
+              def label(v):
+                  if v is None:
+                      return 'null'
+                  if re.fullmatch(r'[/Date()0-9:+.TZ -]{1,45}', str(v)):
+                      return str(v)
+                  return 'other'
+              return ','.join(label(d.get(k)) for k in names)
           failed = 0
           with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
               print('## Bing GetUrlInfo (UTC)\n|URL|API|URL match|Discovery|Last crawl|Page HTTP|IsPage|Bytes|Indexed|\n|---|---|---|---|---|---|---|---|---|',file=out)
-              for url in urls:
+              for url in urls + [u.replace('https://misheng88.cn/', 'https://www.misheng88.cn/') for u in urls]:
                   status,d = check(url)
                   match = d.get('Url') == url
-                  failed += int(not d)
+                  failed += int(not d and url in urls)
                   indexed = next((safe(d[k]) for k in ('IsIndexed','InIndex','IsInIndex') if type(d.get(k)) is bool and match),'unknown')
                   row = ' | '.join([url,status,str(match) if d else '-',date(d.get('DiscoveryDate')),date(d.get('LastCrawledDate')),safe(d.get('HttpStatus')),safe(d.get('IsPage')),safe(d.get('DocumentSize')),indexed])
-                  print('BW_RESULT',row,flush=True)
+                  print('BW_RESULT',row,diagnostic(d),flush=True)
                   print('| '+row+' |',file=out)
                   time.sleep(1)
           if failed:
