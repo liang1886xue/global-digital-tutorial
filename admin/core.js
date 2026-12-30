@@ -74,7 +74,7 @@ const regionPilots={
    [4, "登录、下载或更新失败怎么办？", "更新时又要验证", "先确认最初用哪个账号下载"]
   ],
   tip:"下载新应用和更新旧应用，可能需要不同的账号。",
-  limit:"先备份重要数据。不要为了更新而直接删除存有草稿的应用。",
+  limit:"Apple 建议不要共用账户。请使用本人账户，不向他人提供密码或验证码。只切换 App Store，保留本人 iCloud 登录。先备份重要数据，不要直接删除存有草稿的应用。",
   figure:"<!-- P0-FIG tutorial-20261224-49c0fe32.webp | 标注更新时提示的账户位置，遮住完整邮箱、头像和验证码。 -->",
   scene:"确认目标应用在美区上架后，再对照账号的使用范围和更新要求。",
   shop:"https://haiwaizhanghao.cn/products/apple-id-us-private",
